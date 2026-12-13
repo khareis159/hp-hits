@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIT — Redação Indispensável para Todos</title>
+<meta name="description" content="Curso interativo de redação em língua portuguesa: 10 aulas, laboratório de análise com WebAssembly, quiz, bancos editáveis, backup e checklist de revisão.">
+<meta name="author" content="Carlos Alberto Reis">
+<style>
+:root{
+  --bg:#f6f7f4;--surface:#ffffff;--surface2:#eef1ec;--ink:#1d2421;--muted:#5b6761;--line:#d9dfd8;
+  --brand:#1f6f5c;--brand-ink:#ffffff;--brand-soft:#dff0ea;--accent:#b4531f;--accent-soft:#f8e6da;
+  --ok:#1f7a45;--ok-soft:#dcf1e3;--warn:#946200;--warn-soft:#fbefcf;--bad:#b3261e;--bad-soft:#f9dedc;
+  --hl-con:#cfe9d8;--hl-rep:#fbe9a8;--hl-inf:#f6c9c4;--hl-cli:#f4d3a8;--hl-err:#f1b7c4;--hl-pes:#d9cdf0;
+  --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);--radius:12px;
+  --fs:16px;
+}
+:root[data-theme="dark"]{
+  --bg:#111613;--surface:#1a211d;--surface2:#222b26;--ink:#e8eee9;--muted:#9aa8a0;--line:#2f3a34;
+  --brand:#4fc3a1;--brand-ink:#08241b;--brand-soft:#1d3a30;--accent:#f0a06a;--accent-soft:#3a2819;
+  --ok:#62d08a;--ok-soft:#1a3a27;--warn:#e8b84a;--warn-soft:#3b3014;--bad:#ff8a80;--bad-soft:#40201e;
+  --hl-con:#25503a;--hl-rep:#5a4c14;--hl-inf:#5a2a26;--hl-cli:#5a3a16;--hl-err:#5a1f30;--hl-pes:#3d2f66;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+}
+@media (prefers-color-scheme:dark){
+  :root[data-theme="auto"]{
+    --bg:#111613;--surface:#1a211d;--surface2:#222b26;--ink:#e8eee9;--muted:#9aa8a0;--line:#2f3a34;
+    --brand:#4fc3a1;--brand-ink:#08241b;--brand-soft:#1d3a30;--accent:#f0a06a;--accent-soft:#3a2819;
+    --ok:#62d08a;--ok-soft:#1a3a27;--warn:#e8b84a;--warn-soft:#3b3014;--bad:#ff8a80;--bad-soft:#40201e;
+    --hl-con:#25503a;--hl-rep:#5a4c14;--hl-inf:#5a2a26;--hl-cli:#5a3a16;--hl-err:#5a1f30;--hl-pes:#3d2f66;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.55}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em}
+a{color:var(--brand)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+.top-in{max-width:1220px;margin:0 auto;padding:.6rem 1rem;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink)}
+.logo b{display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:10px;background:var(--brand);color:var(--brand-ink);font-weight:800;letter-spacing:.5px}
+.logo span{display:block;font-size:.8rem;color:var(--muted);font-weight:500}
+.logo strong{display:block;font-size:1.05rem}
+.top .sp{flex:1}
+nav.tabs{max-width:1220px;margin:0 auto;padding:0 1rem .5rem;display:flex;gap:.3rem;overflow-x:auto;scrollbar-width:thin}
+nav.tabs button{white-space:nowrap;border:1px solid transparent;background:transparent;padding:.45rem .8rem;border-radius:999px;cursor:pointer;color:var(--muted);font-weight:600}
+nav.tabs button:hover{background:var(--surface2)}
+nav.tabs button[aria-selected="true"]{background:var(--brand);color:var(--brand-ink)}
+main{max-width:1220px;margin:0 auto;padding:1rem}
+footer{max-width:1220px;margin:2rem auto 1rem;padding:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between;align-items:center}
+
+/* controls */
+.btn{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.5rem .85rem;border-radius:9px;cursor:pointer;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--surface2)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.danger:hover{background:var(--bad-soft)}
+.btn.small{padding:.3rem .6rem;font-size:.85rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end}
+.grow{flex:1}
+input[type=text],input[type=number],input[type=search],select,textarea{width:100%;padding:.55rem .7rem;border:1px solid var(--line);border-radius:9px;background:var(--surface);}
+textarea{resize:vertical;min-height:90px}
+label{display:block;font-weight:600;font-size:.88rem;margin:.6rem 0 .25rem}
+label.inline{display:inline-flex;gap:.4rem;align-items:center;font-weight:500;margin:0}
+input[type=range]{width:100%}
+input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:var(--brand)}
+
+/* cards & grid */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow)}
+.card h2,.card h3{margin-top:0}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+.stat{display:flex;flex-direction:column;gap:.15rem}
+.stat b{font-size:1.8rem;line-height:1.1}
+.stat span{color:var(--muted);font-size:.85rem}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.pill{display:inline-block;padding:.1rem .55rem;border-radius:999px;background:var(--surface2);font-size:.78rem;font-weight:600;color:var(--muted)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.bar{height:10px;border-radius:999px;background:var(--surface2);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--brand)}
+.empty{padding:1.2rem;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius)}
+h2.sec{font-size:1.25rem}
+
+/* lessons */
+.lessons{display:grid;grid-template-columns:270px minmax(0,1fr);gap:1rem;align-items:start}
+.lsidebar{position:sticky;top:7.4rem;display:flex;flex-direction:column;gap:.35rem;max-height:calc(100vh - 9rem);overflow:auto}
+.lsidebar button{display:flex;gap:.55rem;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--surface);padding:.55rem .7rem;border-radius:10px;cursor:pointer}
+.lsidebar button[aria-current="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.lsidebar .n{flex:none;display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--surface2);font-weight:700;font-size:.85rem}
+.lsidebar .done .n{background:var(--ok);color:#fff}
+.lesson h2{font-size:1.5rem}
+.lesson h3{margin-top:1.6em;font-size:1.15rem;color:var(--brand);border-bottom:2px solid var(--brand-soft);padding-bottom:.2rem}
+.lesson ul,.lesson ol{padding-left:1.3rem}
+.lesson li{margin:.25rem 0}
+.callout{border-left:4px solid var(--brand);background:var(--brand-soft);padding:.7rem .9rem;border-radius:0 10px 10px 0;margin:1rem 0}
+.callout.warn{border-color:var(--warn);background:var(--warn-soft)}
+.callout b.t{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.15rem}
+.example{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--accent-soft);padding:.8rem 1rem;border-radius:0 10px 10px 0;margin:1rem 0}
+.example .et{font-weight:700;color:var(--accent);margin-bottom:.4rem}
+.example p{margin:.5rem 0}
+.tablewrap{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:.5rem .65rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.obj li::marker{color:var(--brand)}
+details.ans{margin:.5rem 0;border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;background:var(--surface)}
+details.ans summary{cursor:pointer;font-weight:600}
+.lnav{display:flex;justify-content:space-between;gap:.5rem;margin-top:1.2rem;flex-wrap:wrap}
+
+/* lab */
+.editor{width:100%;min-height:380px;font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;line-height:1.7;padding:1rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);resize:vertical}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.5rem}
+.metric{background:var(--surface2);border-radius:10px;padding:.5rem .7rem}
+.metric b{display:block;font-size:1.3rem;line-height:1.2}
+.metric span{font-size:.75rem;color:var(--muted)}
+.metric.ok b{color:var(--ok)}.metric.bad b{color:var(--bad)}.metric.warn b{color:var(--warn)}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.3rem;padding:.2rem .7rem;border-radius:9px;background:var(--surface2)}
+.timer.low{background:var(--bad-soft);color:var(--bad)}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{display:flex;gap:.55rem;padding:.4rem 0;border-bottom:1px dashed var(--line)}
+.checks li:last-child{border-bottom:0}
+.dot{flex:none;width:1.25rem;height:1.25rem;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:800;color:#fff;margin-top:.15rem}
+.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}
+.textmap{white-space:pre-wrap;font-family:Georgia,serif;line-height:1.8;max-height:360px;overflow:auto;padding:.8rem;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.textmap mark{padding:.05em .15em;border-radius:4px;color:inherit}
+mark.c{background:var(--hl-con)}mark.r{background:var(--hl-rep)}mark.informal{background:var(--hl-inf)}mark.cliche{background:var(--hl-cli)}mark.erro{background:var(--hl-err)}mark.pessoal{background:var(--hl-pes)}
+.legend{display:flex;gap:.4rem;flex-wrap:wrap;font-size:.75rem;margin:.4rem 0}
+.legend mark{padding:.1em .5em;border-radius:999px}
+.chips{display:flex;gap:.35rem;flex-wrap:wrap}
+.chip{padding:.15rem .55rem;border-radius:999px;background:var(--surface2);font-size:.8rem}
+.comp{display:grid;grid-template-columns:3rem minmax(0,1fr) 3.4rem;gap:.5rem;align-items:center;margin:.35rem 0}
+.comp b{font-size:.9rem}
+
+/* quiz */
+.opt{display:block;width:100%;text-align:left;padding:.7rem .9rem;margin:.4rem 0;border:2px solid var(--line);background:var(--surface);border-radius:10px;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--brand)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+
+/* crud */
+.sub{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:1rem}
+.sub button{border:1px solid var(--line);background:var(--surface);padding:.4rem .8rem;border-radius:999px;cursor:pointer;font-weight:600}
+.sub button[aria-selected="true"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.item{display:flex;gap:.6rem;align-items:flex-start;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .body{min-width:0;flex:1;overflow-wrap:anywhere}
+.item .acts{display:flex;gap:.3rem;flex:none}
+.sparkline{width:100%;height:120px}
+
+/* modal / toast */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:100;padding:1rem}
+.modal{background:var(--surface);border-radius:14px;padding:1.2rem;max-width:460px;width:100%;box-shadow:var(--shadow)}
+#toasts{position:fixed;right:1rem;bottom:1rem;display:flex;flex-direction:column;gap:.4rem;z-index:120}
+.toast{background:var(--ink);color:var(--bg);padding:.6rem .9rem;border-radius:10px;box-shadow:var(--shadow);max-width:340px;font-size:.9rem}
+.toast.err{background:var(--bad);color:#fff}
+.pix{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.8rem 1rem;border:2px dashed var(--brand);border-radius:12px;background:var(--brand-soft)}
+.pix code{font-size:1.15rem;font-weight:800;letter-spacing:.5px}
+.sr{position:absolute;left:-9999px}
+
+#printArea{display:none}
+@media (max-width:900px){
+  .split,.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}
+  .lessons{grid-template-columns:minmax(0,1fr)}
+  .lsidebar{position:static;flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:.3rem}
+  .lsidebar button{min-width:190px}
+  .editor{min-height:300px}
+}
+@media (max-width:520px){
+  main{padding:.7rem}
+  .top-in{padding:.5rem .7rem}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .top,main,footer,#toasts,.overlay{display:none!important}
+  #printArea{display:block;padding:0;color:#000;font-size:12pt}
+  #printArea h2{font-size:18pt;margin-top:1.2em;page-break-after:avoid}
+  #printArea h3{font-size:13pt;page-break-after:avoid;color:#000;border:0}
+  #printArea .lesson-pg{page-break-before:always}
+  #printArea .lesson-pg:first-child{page-break-before:auto}
+  #printArea table{font-size:10pt}
+  #printArea th{background:#eee}
+  #printArea .example,#printArea .callout{background:#f5f5f5;border-color:#999;color:#000}
+  #printArea .coverpg{text-align:center;margin-top:30vh}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root[data-rm="1"] *{animation:none!important;transition:none!important}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#/painel" aria-label="RIT — início"><b>RIT</b><div><strong>Redação Indispensável para Todos</strong><span>Curso interativo de redação em língua portuguesa</span></div></a>
+    <span class="sp"></span>
+    <div class="row">
+      <button class="btn small" data-act="theme" id="btnTheme" title="Alternar tema claro/escuro/automático">🌓 Tema</button>
+      <button class="btn small" data-act="quick-save" title="Salvar agora (estado do app)">💾 Salvar</button>
+      <button class="btn small" data-act="quick-backup" title="Baixar backup JSON">⬇ Backup</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Seções do curso"></nav>
+</header>
+<main id="view" tabindex="-1" aria-live="polite"></main>
+<div id="printArea"></div>
+<footer>
+  <div>© Carlos Alberto Reis 2026 — RIT · Todos os direitos reservados.</div>
+  <div>Apoie o projeto · chave Pix: <strong id="pixKey">61999487649</strong> <button class="btn small" data-act="copy-pix">Copiar</button></div>
+  <div class="small" id="statusLine"></div>
+</footer>
+<div id="toasts" aria-live="polite"></div>
+<input type="file" id="fileImport" accept="application/json,.json" class="sr" tabindex="-1">
+
+<script type="application/json" id="rit-data">{"lessons":[{"id":1,"titulo":"Introdução à redação","resumo":"O que é redação, as fases de produção, tipos e gêneros textuais, estrutura do texto dissertativo-argumentativo e as competências de correção.","objetivos":["Definir redação e explicar sua importância acadêmica, profissional e cidadã.","Diferenciar tipo textual, gênero textual, assunto e tema.","Reconhecer a estrutura básica do texto dissertativo-argumentativo.","Conhecer as cinco competências usadas como referência de correção no Enem."],"blocos":[{"t":"h","x":"1. O que é redação e por que ela importa"},{"t":"p","x":"**Redação** é a produção de um texto escrito com propósito definido, para um leitor definido, em um gênero e em uma variedade da língua adequados à situação. Nas escolas e nos exames, o termo costuma designar o texto dissertativo-argumentativo; em sentido amplo, porém, redigir é qualquer ato consciente de organizar ideias por escrito: um e-mail profissional, um relatório, um requerimento, um artigo de opinião, uma carta."},{"t":"p","x":"Saber redigir é uma competência de cidadania. Quem escreve bem consegue defender um ponto de vista com argumentos, compreender e produzir documentos formais, ser levado a sério em processos seletivos, comunicar-se com clareza no trabalho e participar do debate público com autonomia. Exames como o Enem, vestibulares e concursos atribuem grande peso à redação porque ela revela, ao mesmo tempo, domínio da língua, leitura de mundo, raciocínio lógico e capacidade de organização."},{"t":"tip","x":"Escrever não é dom: é **processo** e **treino**. Todo texto bom passa por três fases — planejar, escrever e revisar — e a maioria dos erros graves nasce de pular a primeira ou a última."},{"t":"h","x":"2. As três fases da produção textual"},{"t":"ul","x":["**Planejamento** (cerca de 20% do tempo): ler o tema e os textos de apoio, sublinhar palavras-chave, definir a tese, escolher dois argumentos e o repertório, esboçar a proposta de intervenção.","**Redação** (cerca de 60% do tempo): transformar o esboço em parágrafos, cuidando de coesão, registro e clareza.","**Revisão** (cerca de 20% do tempo): reler em camadas — conteúdo, estrutura, coesão, gramática e legibilidade."]},{"t":"h","x":"3. Texto, tipo textual e gênero textual"},{"t":"p","x":"São conceitos diferentes e muito confundidos. **Tipo textual** é a estrutura predominante do texto (como ele se organiza). **Gênero textual** é a forma concreta que o texto assume em uma situação social (para que e para quem ele circula)."},{"t":"table","head":["Tipo textual","Objetivo","Características","Gêneros comuns"],"rows":[["Narração","Contar fatos reais ou fictícios","Personagens, tempo, espaço, enredo; verbos de ação, geralmente no passado","Conto, crônica, notícia, romance, relato"],["Descrição","Caracterizar seres, lugares, objetos","Adjetivos, comparações, verbos de estado, detalhes sensoriais","Retrato, anúncio de imóvel, relato de viagem"],["Exposição","Explicar e informar sobre um assunto","Objetividade, definições, exemplos, 3ª pessoa","Verbete, seminário, reportagem, resumo"],["Argumentação (dissertação-argumentativa)","Defender um ponto de vista","Tese, argumentos, contra-argumentos, conclusão","Artigo de opinião, editorial, carta argumentativa, redação do Enem"],["Injunção (instrução)","Orientar, instruir, ordenar","Imperativo ou infinitivo; sequência de passos","Receita, manual, bula, regulamento"]]},{"t":"tip","x":"Um mesmo gênero mistura tipos: uma notícia narra e descreve; um artigo de opinião expõe e argumenta. Por isso fala-se em tipo **predominante**."},{"t":"h","x":"4. O texto dissertativo-argumentativo"},{"t":"p","x":"É o texto em prosa que **defende uma tese** (uma posição sobre um problema) com **argumentos** sustentados por **repertório** (conhecimento de mundo), em linguagem formal. Diferencia-se da dissertação *expositiva*, que apenas explica um tema sem tomar posição. No dissertativo-argumentativo você responde, no fundo, a três perguntas: *qual é o problema? por que ele existe? o que fazer a respeito?*"},{"t":"ul","x":["Tema delimitado, com recorte claro (tema não é o assunto geral).","Tese explícita, em geral na introdução.","Argumentos coerentes, apoiados em exemplos, dados, causas e consequências.","Linguagem na norma-padrão, impessoal e objetiva.","Conclusão que retoma a tese e, em exames como o Enem, apresenta proposta de intervenção detalhada."]},{"t":"warn","x":"**Tema ≠ assunto.** \"Saúde\" é assunto; \"Desafios para o acesso à saúde mental entre os jovens no Brasil\" é tema. Tratar só do assunto geral, sem atender ao recorte, configura *tangenciamento* e perde pontos; fugir totalmente do tema pode anular a prova."},{"t":"h","x":"5. Estrutura básica"},{"t":"table","head":["Parte","Função","Conteúdo","Tamanho sugerido"],"rows":[["Introdução","Apresentar o tema e a tese","Contextualização ou repertório, problematização, tese (e, se quiser, antecipação dos argumentos)","1 parágrafo, 5 a 8 linhas"],["Desenvolvimento","Sustentar a tese","Dois parágrafos: tópico frasal, argumento, repertório, fechamento","2 parágrafos de 7 a 10 linhas"],["Conclusão","Fechar o raciocínio","Retomada da tese + proposta de intervenção (agente, ação, meio, finalidade, detalhamento)","1 parágrafo, 6 a 9 linhas"]]},{"t":"p","x":"O modelo de **quatro parágrafos** é o mais usado por ser equilibrado e fácil de controlar no tempo de prova; é estratégia, não lei. Textos com três ou cinco parágrafos também podem ser excelentes, desde que cada parágrafo tenha função clara."},{"t":"ex","title":"Exemplo anotado — tema: \"Desafios para combater a desinformação na era digital\"","x":["**[Introdução]** Na sociedade contemporânea, a internet ampliou o acesso à informação, mas também facilitou a circulação de conteúdos falsos. Nesse contexto, a desinformação deixou de ser um problema restrito ao ambiente virtual e passou a afetar decisões de saúde, de consumo e de participação política. Dessa forma, o combate a esse fenômeno enfrenta dois obstáculos principais: a lógica de funcionamento das plataformas digitais e a carência de educação midiática.","**[Desenvolvimento 1 — argumento: plataformas]** Em primeiro lugar, as plataformas digitais costumam favorecer conteúdos que geram engajamento, e mensagens emotivas ou alarmistas tendem a circular mais rápido que as checadas. Essa dinâmica, somada ao anonimato, dificulta a responsabilização de quem produz mentiras. Cabe lembrar que a Constituição Federal de 1988 assegura a liberdade de expressão, mas também protege a honra e a imagem das pessoas, o que demonstra que tal direito deve ser exercido com responsabilidade. Assim, sem regras claras de transparência, o ambiente digital continua favorável à propagação de falsidades.","**[Desenvolvimento 2 — argumento: educação midiática]** Além disso, a falta de educação midiática agrava o quadro. Muitos usuários compartilham notícias sem verificar a fonte, seja por desconhecerem critérios básicos de checagem, seja por confiarem apenas em grupos que pensam como eles. Consequentemente, formam-se bolhas de opinião nas quais a mentira se repete até parecer verdade, o que enfraquece o debate público e a confiança nas instituições.","**[Conclusão + proposta]** Portanto, é necessário enfrentar a desinformação por meio de ações conjuntas. O Ministério da Educação deve incluir, de forma transversal, a educação midiática no currículo escolar, por meio de oficinas de checagem de fatos e de análise de fontes, a fim de formar cidadãos capazes de avaliar criticamente o que leem. Paralelamente, o Congresso Nacional, em parceria com as plataformas digitais, deve aprimorar a regulamentação de transparência dos algoritmos e dos mecanismos de denúncia, com o objetivo de reduzir a circulação de conteúdos falsos. Assim, a internet poderá cumprir seu papel de ampliar o acesso ao conhecimento."]},{"t":"tip","x":"Cole o exemplo acima no **Laboratório** e veja como o analisador identifica estrutura, conectivos, repertório e proposta de intervenção."},{"t":"h","x":"6. A redação nos exames: competências do Enem (referência)"},{"t":"p","x":"O Enem é a principal referência de correção de redação no Brasil. O texto é avaliado por dois corretores independentes, com nota de 0 a 1000, somando **cinco competências de 0 a 200 pontos**. Outros vestibulares usam critérios próprios, mas os princípios são muito semelhantes."},{"t":"table","head":["Competência","O que avalia","Em linguagem simples"],"rows":[["C1","Domínio da modalidade escrita formal da língua portuguesa","Gramática, ortografia, pontuação e registro formal"],["C2","Compreensão da proposta e aplicação de conceitos de várias áreas do conhecimento, dentro do tipo dissertativo-argumentativo","Entender o tema, não fugir dele, usar repertório, respeitar o formato"],["C3","Seleção, relação, organização e interpretação de informações, fatos, opiniões e argumentos em defesa de um ponto de vista","Projeto de texto: argumentos bem escolhidos e ligados à tese"],["C4","Conhecimento dos mecanismos linguísticos necessários para a construção da argumentação","Coesão: conectivos, retomadas, encadeamento"],["C5","Elaboração de proposta de intervenção para o problema abordado, respeitando os direitos humanos","Solução detalhada: agente, ação, meio, finalidade e detalhamento"]]},{"t":"warn","x":"Entre as situações que levam à **nota zero** no Enem estão, em geral: fuga total ao tema, texto que não seja dissertativo-argumentativo, texto insuficiente (até 7 linhas próprias — trechos copiados dos textos motivadores não contam), texto em branco, parte deliberadamente desconectada do tema e impropérios. Desrespeito aos direitos humanos compromete gravemente a Competência 5. As regras mudam conforme o edital: **confira sempre o documento oficial da edição** (Cartilha do Participante)."},{"t":"h","x":"7. Redação além da prova"},{"t":"p","x":"Fora do exame, a redação aparece em **cartas de apresentação, e-mails formais, requerimentos, resumos, resenhas, relatórios e pareceres**. Cada gênero tem convenções próprias (vocativo, fecho, seções), mas todos exigem finalidade clara, conhecimento do leitor, objetividade, registro adequado e revisão."},{"t":"h","x":"8. Erros frequentes de quem está começando"},{"t":"ul","x":["Começar a escrever sem planejar e descobrir a tese só na conclusão.","Confundir assunto com tema e escrever \"sobre tudo\" em vez de responder ao recorte.","Copiar trechos dos textos motivadores em vez de usá-los como ponto de partida.","Usar clichês (\"desde os primórdios\", \"nos dias de hoje\") no lugar de contextualização real.","Terminar com frases vagas (\"é preciso conscientizar\") sem agente, meio e finalidade.","Não reservar tempo para a revisão."]}],"exercicios":[{"q":"Classifique por tipo textual: (a) \"Misture a farinha e os ovos até obter uma massa lisa.\" (b) \"A casa, de paredes azuis desbotadas, tinha um jardim abandonado.\" (c) \"Na manhã seguinte, Marta saiu cedo e nunca mais voltou.\" (d) \"É preciso ampliar o acesso à educação, pois ela reduz desigualdades.\"","r":"(a) injunção; (b) descrição; (c) narração; (d) argumentação."},{"q":"Transforme o assunto \"meio ambiente\" em um tema com recorte.","r":"Resposta possível: \"Desafios para o consumo consciente de água nas grandes cidades brasileiras\"."},{"q":"Escreva uma tese de uma frase para o tema \"Desafios para a valorização da leitura no Brasil\".","r":"Modelo: \"A valorização da leitura no Brasil é prejudicada pela desigualdade de acesso a livros e pela falta de incentivo desde a infância, o que exige ação conjunta de escola e Estado.\""},{"q":"No Laboratório, monte um esboço de quatro parágrafos (uma linha para cada função) para o tema que você escolher.","r":"Esboço: P1 contexto + tese; P2 argumento 1 + repertório; P3 argumento 2 + repertório; P4 retomada + proposta com os cinco elementos."}],"sintese":["Redação é um processo em três fases: planejar, escrever e revisar.","Tipo textual é a estrutura; gênero é a forma social do texto; tema é um recorte do assunto.","O dissertativo-argumentativo defende uma tese com argumentos e, nos exames, fecha com proposta de intervenção.","O Enem avalia cinco competências de 0 a 200 pontos: norma, tema e repertório, projeto de texto, coesão e proposta."]},{"id":2,"titulo":"O parágrafo","resumo":"Estrutura T-D-F, unidade temática, tamanho, estratégias de desenvolvimento e ligação entre parágrafos.","objetivos":["Construir parágrafos com tópico frasal, desenvolvimento e fechamento.","Escolher a estratégia de desenvolvimento adequada a cada ideia.","Ligar um parágrafo ao outro com transições naturais."],"blocos":[{"t":"h","x":"1. Definição e função"},{"t":"p","x":"O parágrafo é a unidade do texto que desenvolve **uma ideia central**. Visualmente, é marcado por um recuo na primeira linha (cerca de 2 cm, ou dois dedos) e pela mudança de linha; logicamente, é marcado pela mudança de ideia. Pense nele como uma \"mini-redação\": tem começo, meio e fim."},{"t":"h","x":"2. Estrutura ideal: tópico, desenvolvimento e fechamento (T-D-F)"},{"t":"ul","x":["**Tópico frasal**: um ou dois períodos que anunciam a ideia do parágrafo.","**Desenvolvimento**: explicação, exemplos, dados, causas, consequências, repertório.","**Fechamento**: retoma a ideia, mostra sua consequência ou prepara o parágrafo seguinte."]},{"t":"ex","title":"Parágrafo anotado — tema: \"Saneamento básico e saúde pública\"","x":["**[Tópico]** A ausência de saneamento básico compromete diretamente a saúde da população. **[Desenvolvimento]** Em locais sem água tratada e sem coleta de esgoto, doenças como diarreias e verminoses se disseminam com facilidade, sobretudo entre crianças, o que sobrecarrega as unidades de saúde e provoca faltas escolares e no trabalho. **[Fechamento]** Logo, investir em saneamento é também uma forma de prevenir doenças e reduzir gastos públicos com tratamento."]},{"t":"h","x":"3. Tamanho e equilíbrio"},{"t":"p","x":"Parágrafos muito curtos (uma ou duas linhas) soam incompletos; muito longos (mais de 12 linhas) perdem o foco. Em uma redação de 30 linhas, procure parágrafos de **5 a 10 linhas**, com **dois a quatro períodos** bem desenvolvidos."},{"t":"h","x":"4. Estratégias de desenvolvimento"},{"t":"table","head":["Estratégia","Como funciona","Operadores típicos"],"rows":[["Definição","Explica o que algo é","consiste em, entende-se por, define-se como"],["Enumeração","Lista aspectos em sequência","primeiramente, em seguida, além disso"],["Causa e consequência","Mostra origem e efeito","porque, pois, uma vez que, consequentemente"],["Comparação / contraste","Aproxima ou opõe ideias","assim como, tal qual, ao contrário de, enquanto"],["Exemplificação","Ilustra com caso concreto","por exemplo, tais como, a saber"],["Dados / citação","Apoia em fonte confiável","segundo, de acordo com, conforme"],["Problema e solução","Aponta falha e saída","diante disso, para solucionar, é preciso"]]},{"t":"h","x":"5. Coesão entre parágrafos"},{"t":"p","x":"A abertura de cada parágrafo deve **retomar algo do anterior** e **apontar uma novidade**. Operadores úteis: \"em primeiro lugar\", \"além disso\", \"por outro lado\", \"nesse sentido\", \"consequentemente\", \"portanto\". Não use o mesmo operador em todos os parágrafos: a repetição empobrece o texto e denuncia fórmula decorada."},{"t":"warn","x":"Evite começar parágrafo com conectivo que não faz sentido lógico. \"Além disso\" só cabe se você realmente está **somando** um argumento; \"porém\" só se há **oposição**."},{"t":"h","x":"6. Erros comuns"},{"t":"ul","x":["Parágrafo com duas ideias diferentes (deveria ser dividido).","Tópico frasal sem desenvolvimento (\"promessa\" sem entrega).","Parágrafo-lista: só enumera, não explica.","Período gigante de dez linhas, sem pontuação adequada.","Parágrafo sem fechamento ou sem relação com a tese."]},{"t":"ex","title":"Reescrita — antes e depois","x":["**Antes:** A internet é boa. Tem muita informação. Os jovens usam muito e isso é um problema.","**Depois:** A internet ampliou o acesso à informação, mas seu uso excessivo entre os jovens traz riscos. Isso ocorre porque a permanência prolongada nas redes reduz o tempo de sono e de convivência presencial, o que prejudica o desempenho escolar. Portanto, o uso da tecnologia exige equilíbrio."]}],"exercicios":[{"q":"Identifique tópico frasal, desenvolvimento e fechamento em um parágrafo de jornal ou de livro didático que você tenha à mão.","r":"O tópico costuma estar no início; o fechamento, na última frase. Se não achar um deles, reescreva o parágrafo."},{"q":"Escreva um tópico frasal para o argumento \"o excesso de telas prejudica o sono\".","r":"Modelo: \"O uso excessivo de telas à noite compromete a qualidade do sono dos adolescentes.\""},{"q":"Desenvolva o tópico acima com a estratégia causa-consequência em duas frases.","r":"Modelo: \"A luz emitida pelos aparelhos inibe a produção de melatonina, hormônio que regula o sono. Consequentemente, os jovens dormem menos e rendem menos na escola.\""}],"sintese":["Um parágrafo = uma ideia central, com tópico, desenvolvimento e fechamento.","Varie as estratégias de desenvolvimento conforme o argumento.","Conecte o início de cada parágrafo ao anterior, sem repetir fórmulas."]},{"id":3,"titulo":"A introdução","resumo":"Elementos da introdução, estratégias de abertura, fórmula contexto + problematização + tese e erros a evitar.","objetivos":["Escrever introduções com contexto, problematização e tese.","Dominar ao menos quatro estratégias de abertura.","Evitar clichês, cópia de textos motivadores e fuga ao tema."],"blocos":[{"t":"h","x":"1. Para que serve a introdução"},{"t":"p","x":"A introdução apresenta o **tema**, mostra por que ele é um **problema** e declara a **tese**: a posição que será defendida. É o primeiro contato do leitor com seu raciocínio; por isso deve ser clara, delimitada e direta, sem rodeios."},{"t":"h","x":"2. Fórmula básica"},{"t":"ol","x":["**Contextualização**: situação, fato, dado, citação ou alusão que introduz o tema.","**Problematização**: qual é o problema e por que ele importa.","**Tese**: sua posição, de forma objetiva.","**Antecipação dos argumentos** (opcional, mas útil): os dois eixos que serão desenvolvidos."]},{"t":"h","x":"3. Estratégias de abertura"},{"t":"table","head":["Estratégia","Como começar","Exemplo curto"],"rows":[["Alusão histórica","Retomar um fato ou período relevante","Desde a Revolução Industrial, a tecnologia redefine as relações de trabalho."],["Citação / repertório","Mencionar obra, lei ou pensador pertinente","A Constituição Federal de 1988 estabelece a educação como direito de todos, mas a prática ainda destoa da teoria."],["Dado ou fato atual","Partir de uma informação verificável","Nos últimos anos, cresceu o debate sobre o uso de inteligência artificial em empregos."],["Definição","Explicar um conceito-chave do tema","Segurança alimentar significa acesso regular e permanente a alimentos de qualidade."],["Comparação / contraste","Opor duas realidades","Enquanto a tecnologia avança rapidamente, o acesso a ela ainda é desigual."],["Questionamento","Formular uma pergunta que a tese responde","Como garantir direitos básicos em um país de dimensões continentais?"]]},{"t":"tip","x":"Use dados e citações **somente se tiver certeza** de que são verdadeiros. Atribuição errada ou número inventado prejudica a credibilidade. Na dúvida, prefira repertório legal ou histórico que você domine."},{"t":"h","x":"4. Três introduções para o mesmo tema"},{"t":"p","x":"Tema: *\"Desafios para a valorização da leitura no Brasil\"*."},{"t":"ex","title":"Introdução com alusão histórica","x":["Desde a invenção da imprensa, o livro simboliza o acesso ao conhecimento. No Brasil, entretanto, a leitura ainda enfrenta barreiras que a afastam do cotidiano de muitos cidadãos. Nesse sentido, a desigualdade de acesso a livros e a falta de incentivo desde a infância dificultam a formação de leitores."]},{"t":"ex","title":"Introdução com repertório legal","x":["A Constituição Federal de 1988 assegura a todos o direito à educação e à cultura. Contudo, a distância entre o que a lei garante e a realidade se evidencia na dificuldade de transformar a leitura em hábito. Tal cenário decorre, sobretudo, da escassez de bibliotecas e da pouca mediação de leitura na escola."]},{"t":"ex","title":"Introdução com contraste","x":["Enquanto o mundo digital multiplica textos a cada segundo, grande parte dos brasileiros lê pouco ou lê superficialmente. Esse paradoxo revela que o acesso à informação não garante a formação de leitores. Assim, é preciso discutir a influência da desigualdade social e da carência de políticas de incentivo."]},{"t":"h","x":"5. Erros a evitar"},{"t":"ul","x":["Clichês de abertura: \"desde os primórdios\", \"nos dias de hoje\", \"em pleno século XXI\", \"cada vez mais\".","Copiar o enunciado ou os textos motivadores.","Introdução longa demais, que \"gasta\" o argumento antes do desenvolvimento.","Falar de outro assunto (fuga ou tangenciamento).","Primeira pessoa e opiniões soltas: \"eu acho que\", \"na minha opinião\".","Tese ausente ou vaga: \"o problema é complexo e tem muitos lados\"."]}],"exercicios":[{"q":"Reescreva sem clichê: \"Nos dias de hoje, a tecnologia está cada vez mais presente na vida das pessoas.\"","r":"Modelo: \"A tecnologia digital transformou a rotina de estudo, trabalho e lazer da população brasileira.\""},{"q":"Escreva uma introdução de 4 períodos para \"Desafios do trabalho por aplicativos no Brasil\", usando contraste.","r":"Critério: contexto, problema, tese e antecipação de dois argumentos (precarização e ausência de proteção social)."},{"q":"Qual é a diferença entre tese e tema?","r":"Tema é o recorte proposto; tese é a posição que você defende sobre ele."}],"sintese":["Introdução = contexto + problematização + tese (+ antecipação).","Escolha uma estratégia de abertura que você domine.","Evite clichês, cópia e primeira pessoa."]},{"id":4,"titulo":"O desenvolvimento","resumo":"Projeto de texto, hierarquização de argumentos, estrutura dos parágrafos de desenvolvimento, progressão das ideias.","objetivos":["Montar um projeto de texto antes de escrever.","Construir parágrafos de desenvolvimento com argumento + repertório + fechamento.","Garantir progressão: cada parágrafo acrescenta algo novo."],"blocos":[{"t":"h","x":"1. O projeto de texto"},{"t":"p","x":"Antes de escrever, defina em poucas linhas: **tema (recorte)**, **tese**, **argumento 1**, **argumento 2**, **repertório de cada um** e **proposta**. Esse esboço evita desvios, repetição e o famoso \"branco\" no meio da prova."},{"t":"table","head":["Etapa","Pergunta-guia","Exemplo (tema: desinformação)"],"rows":[["Tese","Qual é minha posição?","A desinformação persiste por falhas das plataformas e da educação midiática."],["Argumento 1","Qual causa/consequência mais forte?","Lógica de engajamento das plataformas."],["Argumento 2","Qual segunda causa complementar?","Falta de educação midiática."],["Repertório","Que lei, obra, fato ou conceito sustenta cada um?","Constituição (liberdade de expressão × honra); conceito de bolha de opinião."],["Proposta","Quem faz o quê, como e para quê?","MEC → oficinas de checagem; Congresso → transparência de algoritmos."]]},{"t":"h","x":"2. Estrutura do parágrafo de desenvolvimento"},{"t":"ol","x":["**Tópico frasal** que anuncia o argumento (ligado à tese).","**Explicação** do porquê o argumento é válido (causa, consequência, comparação).","**Repertório ou exemplo** que sustenta a explicação.","**Fechamento** que retoma a ideia e a liga à tese."]},{"t":"h","x":"3. Tipos de argumento úteis"},{"t":"ul","x":["**Causa e consequência**: mostra de onde vem o problema e o que ele provoca.","**Exemplificação**: ilustra com caso concreto, histórico ou atual.","**Autoridade**: apoia-se em lei, pesquisa ou especialista reconhecido.","**Comparação**: compara realidades, períodos ou países.","**Princípio**: recorre a valores (dignidade, igualdade, cidadania)."]},{"t":"h","x":"4. Hierarquização e progressão"},{"t":"p","x":"Coloque primeiro o argumento **mais forte ou mais abrangente**, ou organize por lógica (causa → consequência; individual → coletivo). O segundo parágrafo precisa **acrescentar**, não repetir: se o leitor puder trocar a ordem dos parágrafos sem perder nada, falta progressão."},{"t":"ex","title":"Desenvolvimento modelo — tema: \"Saneamento básico e saúde pública\"","x":["**[D1]** Em primeiro lugar, a precariedade do saneamento básico favorece a propagação de doenças. Sem água tratada e coleta de esgoto, aumentam os casos de diarreia e de verminoses, especialmente entre crianças, o que sobrecarrega o sistema de saúde. Essa realidade contraria o princípio da dignidade da pessoa humana, previsto na Constituição Federal de 1988, e revela que o direito à saúde depende de infraestrutura urbana adequada.","**[D2]** Além disso, a falta de investimento contínuo agrava o problema. Obras de saneamento exigem planejamento de longo prazo, mas a descontinuidade administrativa interrompe projetos e mantém regiões periféricas sem atendimento. Consequentemente, a desigualdade territorial se perpetua, e as populações mais pobres continuam expostas a riscos evitáveis."]},{"t":"warn","x":"Evite: parágrafos que apenas \"concordam\" com a tese; exemplos genéricos (\"muitas pessoas sofrem\"); repetição de ideias com palavras diferentes; repertório sem relação com o argumento."}],"exercicios":[{"q":"Monte o projeto de texto (tese, 2 argumentos, repertório, proposta) para \"Inteligência artificial e o futuro do trabalho\".","r":"Verifique se cada argumento tem repertório próprio e se a proposta responde às causas apontadas."},{"q":"Escreva um parágrafo de desenvolvimento (6–8 linhas) com tópico, explicação, repertório e fechamento.","r":"Use o analisador do Laboratório para checar conectivos e repetições."}],"sintese":["Planeje antes de escrever: tese + 2 argumentos + repertório + proposta.","Cada parágrafo de desenvolvimento: tópico, explicação, repertório, fechamento.","Garanta progressão: o segundo parágrafo acrescenta, não repete."]},{"id":5,"titulo":"A conclusão e a proposta de intervenção","resumo":"Retomada da tese, cinco elementos da proposta (agente, ação, meio, finalidade, detalhamento) e erros comuns.","objetivos":["Escrever conclusões que retomam a tese e fecham o raciocínio.","Elaborar propostas com agente, ação, meio/modo, finalidade e detalhamento.","Identificar propostas vagas e corrigi-las."],"blocos":[{"t":"h","x":"1. Função da conclusão"},{"t":"p","x":"A conclusão **fecha o ciclo**: retoma a tese, sintetiza o raciocínio e, nos exames que pedem, apresenta uma **proposta de intervenção**. Não traz argumentos novos nem pede desculpas por \"não ter dado conta\" do assunto."},{"t":"h","x":"2. Os cinco elementos da proposta"},{"t":"table","head":["Elemento","Pergunta","Exemplo"],"rows":[["Agente","Quem executa?","O Ministério da Educação"],["Ação","O que será feito?","incluir educação midiática no currículo"],["Meio / modo","Como, por qual instrumento?","por meio de oficinas de checagem de fatos"],["Finalidade / efeito","Para quê?","a fim de formar cidadãos críticos"],["Detalhamento","Que informação adicional explica ou exemplifica?","como análise de fontes e identificação de manipulação de imagens"]]},{"t":"p","x":"Uma proposta completa articula os cinco elementos, de preferência para **dois agentes distintos**, cada um respondendo a um dos argumentos do desenvolvimento."},{"t":"h","x":"3. Fórmula da conclusão"},{"t":"ol","x":["**Retomada**: \"Portanto, fica evidente que...\" — retoma a tese com palavras novas.","**Proposta 1**: agente + ação + meio + finalidade (+ detalhamento).","**Proposta 2**: outro agente, outra ação, meio e finalidade.","**Fecho** (opcional): frase que retome o repertório da introdução ou projete o resultado."]},{"t":"ex","title":"Conclusão modelo","x":["Portanto, o desafio da valorização da leitura no Brasil exige ação articulada. Cabe ao Ministério da Educação, em parceria com as secretarias estaduais e municipais, ampliar e equipar bibliotecas escolares, por meio de repasses específicos e de formação de mediadores de leitura, a fim de garantir livros acessíveis a todos os estudantes. Ademais, as escolas devem promover rodas de leitura semanais, com títulos escolhidos pelos próprios alunos, tais como crônicas e histórias em quadrinhos, com o objetivo de despertar o prazer de ler. Dessa maneira, a leitura deixará de ser obrigação e se tornará hábito."]},{"t":"h","x":"4. Propostas fracas × fortes"},{"t":"table","head":["Fraca","Por quê","Forte"],"rows":[["\"É preciso conscientizar a população.\"","Sem agente, meio ou finalidade","A mídia deve veicular campanhas educativas em horário nobre, com linguagem acessível, para estimular o consumo consciente."],["\"O governo deve resolver.\"","Agente genérico, ação vaga","O Ministério da Saúde deve ampliar o número de equipes de saúde da família, mediante concursos públicos, a fim de reduzir filas de atendimento."],["\"Todos devem fazer sua parte.\"","Não é proposta","As empresas devem oferecer programas de qualificação aos trabalhadores, por meio de parcerias com escolas técnicas."]]},{"t":"warn","x":"Não proponha medidas que desrespeitem direitos humanos (violência, censura, discriminação). Prefira ações educativas, estruturais e fiscalizatórias. Evite também \"criar uma lei\" sem dizer o conteúdo, e o agente \"todos\"."},{"t":"h","x":"5. Erros frequentes"},{"t":"ul","x":["Concluir só com resumo, sem proposta.","Trazer argumento novo na conclusão.","Propor solução que não dialoga com os argumentos do desenvolvimento.","Usar apenas verbos genéricos: \"conscientizar\", \"melhorar\", \"combater\".","Fechar com frase de efeito vazia (\"só assim teremos um futuro melhor\")."]}],"exercicios":[{"q":"Complete a proposta: \"A escola deve ___ (ação), por meio de ___ (meio), a fim de ___ (finalidade).\" Tema: cyberbullying.","r":"Modelo: \"A escola deve promover rodas de conversa sobre convivência digital, por meio de projetos conduzidos por psicólogos, a fim de prevenir agressões virtuais.\""},{"q":"Reescreva a proposta fraca: \"O governo precisa fazer algo sobre a poluição.\"","r":"Exemplo: \"O Ministério do Meio Ambiente deve ampliar a fiscalização de indústrias poluentes, mediante multas proporcionais e monitoramento por satélite, a fim de reduzir emissões.\""},{"q":"Escreva uma conclusão com dois agentes para \"Violência contra a mulher no Brasil\".","r":"Verifique no Laboratório se o analisador reconhece os cinco elementos."}],"sintese":["Conclusão = retomada da tese + proposta completa.","Proposta ideal: agente, ação, meio, finalidade e detalhamento, para dois agentes.","Nada de argumentos novos nem de propostas vagas."]},{"id":6,"titulo":"Coesão e coerência","resumo":"Mecanismos de coesão referencial e sequencial, tabela de conectivos por relação lógica e princípios da coerência.","objetivos":["Distinguir coesão (costura linguística) de coerência (sentido lógico).","Usar conectivos com precisão semântica.","Evitar contradição, repetição e saltos lógicos."],"blocos":[{"t":"h","x":"1. Coesão × coerência"},{"t":"p","x":"**Coesão** é a ligação **formal** entre as partes do texto (conectivos, pronomes, retomadas). **Coerência** é a ligação de **sentido**: ideias compatíveis, relevantes e organizadas logicamente. Um texto pode ter muitos conectivos e ser incoerente; pode também ser coerente com pouca coesão aparente. O objetivo é ter ambas."},{"t":"h","x":"2. Coesão referencial (retomadas)"},{"t":"ul","x":["**Pronomes**: \"ele\", \"esse\", \"tal\", \"o qual\".","**Sinônimos e hiperônimos**: \"o problema\" → \"essa questão\"; \"a internet\" → \"a rede\".","**Elipse**: omissão de termo já conhecido.","**Expressões resumitivas**: \"Esse cenário\", \"Tal fenômeno\", \"Essa realidade\"."]},{"t":"h","x":"3. Coesão sequencial (conectivos)"},{"t":"table","head":["Relação","Conectivos","Exemplo"],"rows":[["Adição","e, além disso, ademais, também","Além disso, a falta de recursos agrava o quadro."],["Oposição","mas, porém, contudo, entretanto, no entanto","A tecnologia avança; entretanto, o acesso é desigual."],["Concessão","embora, ainda que, apesar de, mesmo que","Embora existam leis, falta fiscalização."],["Causa","porque, pois, visto que, uma vez que, já que","Uma vez que faltam recursos, as obras param."],["Consequência","logo, portanto, por conseguinte, de modo que","Os preços subiram; consequentemente, o consumo caiu."],["Conclusão","portanto, em suma, dessa forma, assim","Dessa forma, a educação é a chave da mudança."],["Explicação","isto é, ou seja, a saber, em outras palavras","Há desigualdade, ou seja, oportunidades distintas."],["Condição","se, caso, desde que, a menos que","Caso haja investimento, o cenário mudará."],["Finalidade","para que, a fim de, com o objetivo de","A fim de reduzir riscos, é preciso fiscalizar."],["Comparação","assim como, tal qual, da mesma forma","Assim como na saúde, na educação faltam investimentos."],["Exemplificação","por exemplo, como, tais como","Há muitos obstáculos, tais como a distância e o custo."]]},{"t":"warn","x":"Cuidados: \"embora\" pede verbo no subjuntivo (\"embora existam\"); \"porém\", \"contudo\", \"todavia\" e \"entretanto\" podem vir **depois** do primeiro termo da oração; \"através de\" indica atravessamento, e não \"por meio de\" (muitos corretores aceitam, mas prefira \"por meio de\"); \"mas\" exige oposição real."},{"t":"h","x":"4. Coerência: quatro princípios"},{"t":"ul","x":["**Não contradição**: não afirme algo e o contrário no mesmo texto.","**Relevância**: toda informação deve se ligar à tese.","**Progressão**: cada parte acrescenta algo novo.","**Continuidade**: o tema se mantém ao longo do texto."]},{"t":"h","x":"5. Problemas que quebram a coerência"},{"t":"ul","x":["**Salto lógico**: conclusão que não decorre da premissa.","**Circularidade**: repetir a mesma ideia com outras palavras (\"a violência é violenta\").","**Tangenciamento**: desviar para assunto próximo, mas diferente.","**Generalização**: \"todos\", \"ninguém\", \"sempre\", \"nunca\".","**Conectivo errado**: usar \"porém\" onde não há oposição."]},{"t":"ex","title":"Antes e depois","x":["**Antes:** O governo não investe em educação. Porém as escolas têm problemas. Ademais, o Brasil é um país grande.","**Depois:** A falta de investimento em educação compromete a qualidade do ensino. Consequentemente, as escolas enfrentam carência de professores e de infraestrutura, o que amplia a desigualdade educacional entre as regiões."]},{"t":"tip","x":"Use o Laboratório: ele mostra que conectivos você usou, quais repetiu mais de três vezes e quantos parágrafos começam com articulador."}],"exercicios":[{"q":"Una as orações com o conectivo adequado: \"O Brasil possui leis ambientais rigorosas. O desmatamento continua.\"","r":"Concessão/oposição: \"Embora o Brasil possua leis ambientais rigorosas, o desmatamento continua.\""},{"q":"Substitua \"porém\" por um conectivo de adição onde cabe: \"A fome persiste. Porém a miséria cresce.\"","r":"\"A fome persiste e a miséria cresce\" ou \"Além disso, a miséria cresce\" — o \"porém\" estava incorreto."},{"q":"Reescreva evitando repetição: \"O problema é grave. O problema atinge todos. O problema precisa de solução.\"","r":"Modelo: \"O problema é grave, atinge toda a sociedade e exige solução urgente.\""}],"sintese":["Coesão é forma; coerência é sentido; ambas são necessárias.","Escolha o conectivo pela relação lógica, não pelo \"som\" formal.","Evite salto lógico, circularidade e generalizações absolutas."]},{"id":7,"titulo":"Tipos de argumento e falácias","resumo":"Argumentos de autoridade, exemplificação, causalidade, comparação, dados; falácias comuns e refutação de argumentos contrários.","objetivos":["Escolher o tipo de argumento mais adequado à tese.","Reconhecer e evitar falácias argumentativas.","Refutar contra-argumentos com concessão + refutação."],"blocos":[{"t":"h","x":"1. Argumentar é justificar"},{"t":"p","x":"Argumentar é apresentar **razões** que sustentem uma tese. Um bom argumento é **verdadeiro ou plausível**, **relevante** para a tese e **suficiente**. Opiniões soltas (\"eu acho\") não são argumentos."},{"t":"h","x":"2. Tipos de argumento"},{"t":"table","head":["Tipo","Como funciona","Exemplo"],"rows":[["Exemplificação","Apoia a tese com caso concreto","A reciclagem em certas cidades reduz o lixo em aterros."],["Autoridade","Cita lei, pesquisa ou especialista","A Constituição Federal de 1988 assegura o direito à saúde."],["Causa e consequência","Relaciona origem e efeito","A falta de moradia provoca aumento da ocupação irregular."],["Comparação / analogia","Compara realidades","Assim como o analfabetismo restringe direitos, o analfabetismo digital limita oportunidades."],["Dados / estatística","Usa números verificáveis","Pesquisas oficiais mostram desigualdade de acesso à internet entre regiões."],["Princípio / valores","Apela à dignidade, igualdade, justiça","Como direito de todos, a educação não pode ser privilégio."]]},{"t":"tip","x":"Prefira **argumentos de causa e consequência** combinados com **repertório de autoridade**: são os mais seguros e fáceis de desenvolver."},{"t":"h","x":"3. Falácias (raciocínios falhos) a evitar"},{"t":"table","head":["Falácia","O que é","Exemplo"],"rows":[["Ad hominem","Ataca a pessoa, não o argumento","\"Esse especialista é velho; ignore.\""],["Generalização apressada","Conclui de poucos casos para todos","\"Conheci um jovem preguiçoso; todos os jovens são.\""],["Falso dilema","Apresenta só duas opções quando há mais","\"Ou se aceita a tecnologia, ou se volta à Idade da Pedra.\""],["Ladeira escorregadia","Prevê sequência catastrófica sem prova","\"Se permitirem isso, depois permitirão tudo.\""],["Post hoc","Confunde sucessão com causa","\"Choveu depois do protesto, logo o protesto causou a chuva.\""],["Apelo à emoção","Substitui razões por comoção","\"Pense nas crianças!\" sem argumento concreto."],["Petição de princípio","Usa a conclusão como premissa","\"É seguro porque não é perigoso.\""],["Espantalho","Distorce a posição oposta para refutá-la","\"Quem critica o aplicativo quer acabar com a tecnologia.\""]]},{"t":"h","x":"4. Refutação: concessão + contra-argumento"},{"t":"p","x":"Prever objeções e respondê-las mostra maturidade. A estrutura clássica é: **reconhecer** o ponto contrário (concessão), **refutar** (oposição) e **retomar** a tese."},{"t":"ex","title":"Exemplo de refutação","x":["Embora alguns defendam que a regulamentação das plataformas ameaça a liberdade de expressão, essa visão ignora que direitos como honra e imagem também são protegidos por lei. Dessa forma, regras de transparência não eliminam a liberdade, mas a equilibram com a responsabilidade."]},{"t":"ul","x":["Fórmulas úteis: \"Embora alguns afirmem que...\", \"Apesar de haver quem defenda que...\", \"Contudo, tal visão desconsidera...\".","Refute com **dados, lógica ou lei**, nunca com ataque pessoal.","Use contra-argumento no máximo uma ou duas vezes no texto."]}],"exercicios":[{"q":"Identifique a falácia: \"Se limitarmos o tempo de tela, em breve proibirão a internet.\"","r":"Ladeira escorregadia."},{"q":"Transforme em argumento de causa e consequência: \"O desemprego é grave.\"","r":"Modelo: \"A baixa qualificação profissional dificulta a inserção no mercado, o que eleva o desemprego e reduz a renda das famílias.\""},{"q":"Escreva uma refutação (concessão + oposição) ao argumento \"tecnologia sempre piora a vida\".","r":"Modelo: \"Embora a tecnologia traga riscos, ela também amplia o acesso à informação e à saúde, o que mostra que seus efeitos dependem do uso.\""}],"sintese":["Argumento = razão relevante e suficiente; opinião solta não conta.","Combine causa-consequência com repertório de autoridade.","Falácias enfraquecem o texto; refute com concessão e razões, nunca com ataque."]},{"id":8,"titulo":"Modalizadores, repertório e citação de fontes","resumo":"Modalizadores de certeza, possibilidade e obrigatoriedade; repertório sociocultural produtivo; como citar e integrar fontes.","objetivos":["Usar modalizadores para dosar certeza e posicionamento.","Escolher repertório legítimo, pertinente e produtivo.","Citar fontes de forma correta e integrada ao argumento."],"blocos":[{"t":"h","x":"1. Modalizadores"},{"t":"p","x":"**Modalizadores** são recursos que revelam a atitude do autor diante do que diz: grau de certeza, obrigatoriedade, avaliação. Dosá-los dá ao texto precisão e evita afirmações absolutas."},{"t":"table","head":["Tipo","Função","Exemplos"],"rows":[["Certeza","Afirmar com firmeza","evidentemente, sem dúvida, é inegável que, de fato"],["Possibilidade","Atenuar","possivelmente, talvez, pode ser que, tende a, costuma"],["Obrigatoriedade","Indicar dever","é necessário, deve, cabe a, é fundamental"],["Apreciação","Avaliar","infelizmente, felizmente, lamentavelmente"],["Delimitação","Restringir o alcance","em certa medida, no contexto brasileiro, sobretudo"]]},{"t":"tip","x":"Em vez de \"todos os jovens\", escreva \"grande parte dos jovens\" ou \"os jovens tendem a\". Isso evita generalização."},{"t":"h","x":"2. Repertório sociocultural"},{"t":"p","x":"É o **conhecimento de mundo** que você mobiliza para sustentar o argumento: leis, obras, filósofos, fatos históricos, dados, filmes, músicas. Para valer pontos, deve ser **legítimo** (verdadeiro), **pertinente** ao tema e **produtivo** (usado para sustentar o argumento, não só citado)."},{"t":"table","head":["Tipo","Exemplos"],"rows":[["Legislação","Constituição Federal de 1988; Marco Civil da Internet (Lei 12.965/2014); Lei Maria da Penha (Lei 11.340/2006); Estatuto da Criança e do Adolescente (Lei 8.069/1990)"],["Filosofia e sociologia","Hannah Arendt (banalidade do mal); Zygmunt Bauman (modernidade líquida); Paulo Freire (educação libertadora)"],["Literatura e arte","Carolina Maria de Jesus, \"Quarto de Despejo\"; Graciliano Ramos, \"Vidas Secas\"; Machado de Assis"],["Fatos históricos","Revolução Industrial; Declaração Universal dos Direitos Humanos (1948); abolição da escravatura (1888)"],["Documentos e dados","Agenda 2030 da ONU (ODS); relatórios do IBGE e de órgãos oficiais"]]},{"t":"warn","x":"Nunca invente citação, número ou autoria. Se não tem certeza, use paráfrase e repertório que você domina. **Repertório decorado** e encaixado à força (\"de bolso\") é penalizado."},{"t":"h","x":"3. Como citar e integrar fontes"},{"t":"ul","x":["**Discurso indireto** (preferido): \"Segundo Paulo Freire, a educação é um ato de libertação.\"","**Discurso direto** (curto, entre aspas): Como afirma a Constituição, \"a educação é direito de todos\".","**Verbos de citação**: afirma, defende, destaca, argumenta, evidencia, propõe, sustenta.","**Marcadores**: \"segundo\", \"de acordo com\", \"conforme\", \"para o filósofo\"."]},{"t":"p","x":"Depois de citar, **explique** a relação com o tema: \"Nessa perspectiva, a realidade brasileira...\", \"Isso se reflete em...\". A citação sem explicação é apenas enfeite."},{"t":"ex","title":"Repertório integrado ao argumento","x":["O sociólogo Zygmunt Bauman descreve a modernidade como \"líquida\", marcada por relações fugazes e instáveis. Nessa perspectiva, a pressão por visibilidade nas redes sociais fragiliza vínculos e amplia o sofrimento emocional dos jovens, o que evidencia a necessidade de debater o uso da internet."]},{"t":"h","x":"4. Onde colocar o repertório"},{"t":"ul","x":["**Introdução**: para contextualizar e atrair o leitor.","**Desenvolvimento**: para sustentar cada argumento (um repertório por parágrafo).","**Conclusão**: opcionalmente, para retomar e fechar o ciclo."]}],"exercicios":[{"q":"Reescreva atenuando: \"Todos os políticos são corruptos.\"","r":"Modelo: \"Casos recorrentes de corrupção evidenciam a necessidade de maior fiscalização das instituições públicas.\""},{"q":"Escolha um repertório (lei, obra ou fato) para o tema \"Violência contra a mulher\" e explique sua relação.","r":"Exemplo: Lei Maria da Penha (11.340/2006), que prevê mecanismos de proteção; sua efetividade depende de fiscalização e de rede de apoio."},{"q":"Integre a citação: \"Segundo a Constituição, a educação é direito de todos\" ao argumento sobre evasão escolar.","r":"Modelo: \"Embora a Constituição assegure a educação como direito de todos, a evasão escolar revela a distância entre a lei e a prática.\""}],"sintese":["Modalizadores dosam a certeza e evitam generalizações absolutas.","Repertório bom é legítimo, pertinente e produtivo.","Citar é só o começo: explique a relação com o argumento."]},{"id":9,"titulo":"Impessoalidade, objetividade e registro","resumo":"Norma-padrão e registro formal, uso da 3ª pessoa, evitar gírias, clichês, vícios de linguagem e ambiguidades.","objetivos":["Escrever em registro formal, sem gírias nem oralidade.","Manter impessoalidade e foco no conteúdo.","Eliminar clichês, pleonasmos e imprecisões."],"blocos":[{"t":"h","x":"1. Norma-padrão e adequação"},{"t":"p","x":"A redação dissertativa pede **registro formal** e **norma-padrão**. Isso não é \"difícil\": é adequar a linguagem ao leitor e à situação. Oralidade, gírias e abreviações de internet (\"vc\", \"pq\", \"tbm\", \"blz\") não cabem."},{"t":"h","x":"2. Impessoalidade"},{"t":"p","x":"Em geral, evite a **primeira pessoa do singular** (\"eu acho\", \"na minha opinião\", \"meu ponto de vista\"). Não é erro gramatical, mas costuma ser desaconselhada porque reduz a objetividade: o argumento deve convencer por razões, não por preferência pessoal. Use:"},{"t":"ul","x":["**3ª pessoa**: \"Observa-se que...\", \"Percebe-se que...\".","**Voz passiva sintética**: \"Constata-se que...\", \"Faz-se necessário...\".","**Sujeito indeterminado/impessoal**: \"É necessário que...\", \"Há indícios de que...\".","**1ª pessoa do plural** com parcimônia: \"Nós, como sociedade...\" só quando fizer sentido."]},{"t":"h","x":"3. Gírias, coloquialismos e expressões a evitar"},{"t":"table","head":["Evite","Prefira"],"rows":[["a gente","nós / as pessoas"],["tipo assim, né, tá","por exemplo; (suprimir)"],["coisa","fato, aspecto, situação, elemento"],["muito","bastante, consideravelmente, significativamente"],["pra / pro","para / para o"],["a nível de","em nível de / quanto a"],["haja visto","haja vista"],["afim de","a fim de"],["fazem dois anos","faz dois anos"],["houveram problemas","houve problemas"],["vc, pq, tbm","você, porque/por que, também"]]},{"t":"h","x":"4. Clichês e vícios"},{"t":"ul","x":["**Clichês**: \"desde os primórdios\", \"nos dias de hoje\", \"em pleno século XXI\", \"mundo globalizado\", \"cada vez mais\", \"é inegável que\" usado em todo parágrafo.","**Pleonasmos viciosos**: \"subir para cima\", \"entrar para dentro\", \"planejar antecipadamente\".","**Gerundismo**: \"vou estar enviando\" → \"enviarei\".","**Generalizações**: \"sempre\", \"nunca\", \"todo mundo\", \"ninguém\".","**Ambiguidade**: \"O ministro disse ao presidente que seu plano era ruim\" (de quem?).","**Excesso de exclamações e perguntas retóricas**: o tom deve ser analítico."]},{"t":"h","x":"5. Objetividade e precisão"},{"t":"p","x":"Escreva períodos **curtos e médios** (15 a 25 palavras em média), com sujeito claro e verbo preciso. Prefira o **termo específico** ao genérico: não \"melhorar a educação\", mas \"ampliar a carga horária de leitura nas escolas públicas\"."},{"t":"ex","title":"Antes e depois","x":["**Antes:** Eu acho que a gente tem que fazer alguma coisa pra resolver o lance do lixo, né, porque tá muito ruim.","**Depois:** É necessário que a sociedade e o poder público adotem medidas eficazes para reduzir o descarte inadequado de resíduos, pois o acúmulo de lixo compromete a saúde pública e o meio ambiente."]},{"t":"tip","x":"Cadastre no banco **Armadilhas** os vícios que você mais comete. O Laboratório vai destacá-los em seus próximos textos."}],"exercicios":[{"q":"Reescreva em registro formal: \"Muita gente não liga pro meio ambiente.\"","r":"Modelo: \"Parte significativa da população demonstra pouca preocupação com a preservação ambiental.\""},{"q":"Corrija: \"Houveram muitos problemas, afim de resolver precisamos de ajuda.\"","r":"\"Houve muitos problemas; a fim de resolvê-los, é necessária ajuda.\""},{"q":"Elimine o pleonasmo: \"A população deve entrar para dentro do debate.\"","r":"\"A população deve entrar no debate.\""}],"sintese":["Registro formal, norma-padrão, sem gírias nem abreviações.","Prefira a 3ª pessoa e construções impessoais.","Elimine clichês, pleonasmos, generalizações e ambiguidades."]},{"id":10,"titulo":"Revisão e correção","resumo":"Revisão em camadas, pontuação, concordância, regência, crase, paralelismo, ortografia, ferramentas e plano de treino.","objetivos":["Aplicar um método de revisão em camadas.","Corrigir os erros gramaticais mais frequentes.","Montar um plano de treino semanal."],"blocos":[{"t":"h","x":"1. Revisão em camadas"},{"t":"p","x":"Revisar não é reler uma vez: é percorrer o texto várias vezes, cada uma com **um foco**. Assim você enxerga erros que passariam despercebidos."},{"t":"ol","x":["**Conteúdo**: o texto responde ao tema? A tese está clara? O repertório é verdadeiro e pertinente?","**Estrutura**: introdução, desenvolvimento e conclusão têm função clara? A proposta está completa?","**Coesão e coerência**: conectivos adequados, retomadas, ausência de contradição.","**Gramática**: pontuação, concordância, regência, crase, ortografia.","**Legibilidade**: letra, margens, parágrafos, rasuras mínimas."]},{"t":"tip","x":"Deixe o texto \"descansar\" alguns minutos (ou um dia, em treino) e **leia em voz alta**: o ouvido detecta repetições, cortes de ritmo e frases longas demais."},{"t":"h","x":"2. Pontuação: regras essenciais da vírgula"},{"t":"ul","x":["**Use** vírgula para separar elementos de uma **enumeração**: \"saúde, educação e segurança\".","**Use** para isolar **vocativo**, **aposto** e **orações explicativas**: \"O Brasil, país de dimensões continentais, ...\".","**Use** para isolar **adjunto adverbial deslocado** longo: \"Nos últimos anos, ...\".","**Use** antes de conjunções adversativas e conclusivas: \"mas\", \"porém\", \"logo\".","**Use** para isolar expressões intercaladas: \"o problema, entretanto, persiste\".","**Não use** vírgula entre **sujeito e verbo**, nem entre verbo e complemento: ✗ \"Os jovens, buscam emprego.\""]},{"t":"h","x":"3. Concordância"},{"t":"ul","x":["**Verbal**: o verbo concorda com o sujeito: \"Os resultados mostram...\" / \"A maioria dos jovens busca (ou buscam)...\"","**Verbos haver e fazer** (tempo): impessoais: \"Há dois anos\", \"Faz dois anos\", \"Houve problemas\".","**Nominal**: adjetivo concorda com o substantivo: \"Os problemas sociais são graves.\"","**Sujeito composto** posposto: \"Faltam recursos e planejamento.\""]},{"t":"h","x":"4. Regência e crase"},{"t":"table","head":["Verbo","Regência","Exemplo"],"rows":[["assistir (ver)","a","Os alunos assistiram ao filme."],["aspirar (desejar)","a","Aspiro a uma vida digna."],["preferir","a","Prefiro ler a escrever."],["visar (objetivar)","a","A medida visa à redução da pobreza."],["obedecer","a","Todos devem obedecer às leis."],["chegar / ir","a (lugar)","Cheguei à escola."],["implicar (acarretar)","direto","A seca implica prejuízos."]]},{"t":"p","x":"**Crase** = preposição *a* + artigo *a(s)*. Teste prático: troque a palavra feminina por uma masculina; se aparecer \"ao\", há crase (\"Vou à escola\" → \"Vou ao colégio\"). Não há crase antes de verbos, pronomes de tratamento ou palavras masculinas."},{"t":"h","x":"5. Paralelismo, ortografia e ABNT"},{"t":"ul","x":["**Paralelismo**: mantenha a mesma estrutura em listas: ✗ \"garantir saúde, educar e moradia\" → ✓ \"garantir saúde, educação e moradia\".","**Ortografia**: siga o Acordo Ortográfico em vigor (1990, obrigatório desde 2016). Cuidado com **mas/mais**, **a/há**, **porque/por que/porquê/por quê**, **mal/mau**, **onde/aonde**.","**ABNT** regula trabalhos acadêmicos (citações, referências, formatação); a redação de prova segue a **norma-padrão** e as regras do exame."]},{"t":"h","x":"6. Ferramentas e uso responsável de IA"},{"t":"p","x":"Corretores ortográficos e gramaticais ajudam a detectar erros de digitação, mas não avaliam argumentação, repertório ou coerência. Se usar inteligência artificial para estudar, use-a para **receber feedback** e **comparar versões** — a autoria e a aprendizagem continuam sendo suas. Em provas presenciais, essas ferramentas não estarão disponíveis: treine sem elas."},{"t":"h","x":"7. Plano de treino de 4 semanas"},{"t":"table","head":["Semana","Foco","Tarefas"],"rows":[["1","Estrutura","Leia aulas 1 a 5; escreva 2 redações curtas; use o Laboratório."],["2","Coesão e argumentos","Aulas 6 e 7; refaça uma redação com conectivos variados e uma refutação."],["3","Repertório e registro","Aulas 8 e 9; monte 10 repertórios no banco; elimine clichês."],["4","Revisão e simulado","Aula 10; escreva 2 redações cronometradas (60 min) e autoavalie nas 5 competências."]]},{"t":"ex","title":"Checklist final de 60 segundos","x":["Tema respeitado? Tese clara? Dois argumentos com repertório? Proposta com cinco elementos? Conectivos variados? Sem 1ª pessoa, gíria ou clichê? Vírgulas, concordância e crase revisadas? Letra legível?"]}],"exercicios":[{"q":"Corrija a pontuação: \"Os jovens, buscam emprego mas encontram dificuldades.\"","r":"\"Os jovens buscam emprego, mas encontram dificuldades.\""},{"q":"Crase: \"Fui a escola\" ou \"Fui à escola\"? Justifique.","r":"\"Fui à escola\": ir a + a escola (teste: \"Fui ao colégio\")."},{"q":"Faça um simulado cronometrado no Laboratório (60 min) e preencha a autoavaliação das 5 competências.","r":"Compare seu resultado com o indicador automático e registre o que melhorar na próxima versão."}],"sintese":["Revise em camadas: conteúdo → estrutura → coesão → gramática → legibilidade.","Domine vírgula, concordância, regência, crase e paralelismo.","Treine com regularidade, cronometre e autoavalie."]}],"quiz":[{"aula":1,"q":"Qual é a diferença entre tipo textual e gênero textual?","opts":["Não há diferença","Tipo é a estrutura predominante; gênero é a forma social concreta do texto","Tipo é o assunto; gênero é o tema","Gênero é a estrutura; tipo é o suporte"],"ans":1,"exp":"Tipo textual (narração, descrição etc.) refere-se à estrutura; gênero (notícia, receita, carta) é a forma social."},{"aula":1,"q":"Qual das opções é um TEMA (e não apenas um assunto)?","opts":["Meio ambiente","Saúde","Desafios para o acesso à saúde mental entre jovens no Brasil","Educação"],"ans":2,"exp":"Tema tem recorte; os demais são assuntos amplos."},{"aula":1,"q":"Na estrutura básica do dissertativo-argumentativo, a conclusão deve:","opts":["Trazer argumentos novos","Retomar a tese e, nos exames, apresentar proposta de intervenção","Repetir a introdução palavra por palavra","Ser opcional"],"ans":1,"exp":"A conclusão fecha o ciclo retomando a tese e propondo solução."},{"aula":1,"q":"No Enem, cada competência da redação vale até:","opts":["100 pontos","200 pontos","250 pontos","500 pontos"],"ans":1,"exp":"São cinco competências de 0 a 200 pontos, totalizando 1000."},{"aula":2,"q":"O tópico frasal tem a função de:","opts":["Encerrar o parágrafo","Anunciar a ideia central do parágrafo","Citar uma fonte","Propor solução"],"ans":1,"exp":"O tópico frasal anuncia a ideia que o parágrafo desenvolve."},{"aula":2,"q":"Um parágrafo ideal em redação dissertativa:","opts":["Tem várias ideias independentes","Desenvolve uma ideia central, com tópico, desenvolvimento e fechamento","Tem sempre uma única frase","Não precisa de ligação com o anterior"],"ans":1,"exp":"Unidade temática é a base do parágrafo."},{"aula":3,"q":"Qual é um clichê de introdução a evitar?","opts":["\"Segundo a Constituição Federal de 1988...\"","\"Desde os primórdios da humanidade...\"","\"Enquanto a tecnologia avança...\"","\"A Revolução Industrial redefiniu...\""],"ans":1,"exp":"\"Desde os primórdios\" é expressão genérica e desgastada."},{"aula":3,"q":"A introdução deve conter, no mínimo:","opts":["Citação longa e exemplo","Contextualização, problematização e tese","Apenas a proposta","Somente dados estatísticos"],"ans":1,"exp":"Contexto, problema e tese formam a base."},{"aula":4,"q":"Em um parágrafo de desenvolvimento, o repertório serve para:","opts":["Enfeitar o texto","Sustentar o argumento","Substituir a tese","Aumentar o número de linhas"],"ans":1,"exp":"Repertório produtivo sustenta o argumento."},{"aula":4,"q":"Progressão textual significa que:","opts":["Todos os parágrafos dizem a mesma coisa","Cada parágrafo acrescenta informação nova ligada à tese","O texto deve ser longo","Só a conclusão acrescenta algo"],"ans":1,"exp":"Sem progressão, há repetição."},{"aula":5,"q":"Quais são os cinco elementos da proposta de intervenção?","opts":["Tese, argumento, exemplo, citação e fecho","Agente, ação, meio/modo, finalidade e detalhamento","Contexto, problema, causa, efeito e solução","Início, meio, fim, título e tema"],"ans":1,"exp":"Agente, ação, meio/modo, finalidade e detalhamento."},{"aula":5,"q":"Qual proposta é mais completa?","opts":["\"É preciso conscientizar a população.\"","\"O governo deve resolver o problema.\"","\"O Ministério da Saúde deve ampliar as equipes de saúde da família, mediante concursos, a fim de reduzir filas.\"","\"Todos devem fazer sua parte.\""],"ans":2,"exp":"A terceira tem agente, ação, meio e finalidade."},{"aula":6,"q":"Qual conectivo expressa CONCESSÃO?","opts":["Portanto","Embora","Porque","Ademais"],"ans":1,"exp":"\"Embora\" introduz ideia contrária que não impede a principal."},{"aula":6,"q":"Coesão se refere a:","opts":["Ligação de sentido","Ligação formal entre partes do texto","Escolha do tema","Tamanho do texto"],"ans":1,"exp":"Coesão é a costura linguística; coerência é a ligação de sentido."},{"aula":7,"q":"\"Se limitarem as telas, em breve proibirão a internet\" é exemplo de:","opts":["Argumento de autoridade","Ladeira escorregadia","Causa e consequência válida","Exemplificação"],"ans":1,"exp":"Prevê cadeia catastrófica sem prova."},{"aula":7,"q":"A refutação eficaz geralmente segue o padrão:","opts":["Ataque pessoal","Concessão + contra-argumento + retomada da tese","Repetir a tese","Ignorar a oposição"],"ans":1,"exp":"Reconhecer o ponto contrário e refutá-lo com razões."},{"aula":8,"q":"Qual repertório é mais seguro e legítimo?","opts":["Frase inventada atribuída a um filósofo","Estatística sem fonte","Constituição Federal de 1988, art. 205 (educação como direito)","Frase de cartaz sem autoria"],"ans":2,"exp":"Legislação verificável é legítima e pertinente."},{"aula":9,"q":"Qual forma está correta?","opts":["Houveram muitos problemas","Houve muitos problemas","Haviam muitos problemas","Houveram-se muitos problemas"],"ans":1,"exp":"\"Haver\" no sentido de existir é impessoal: \"houve\"."},{"aula":9,"q":"\"A fim de\" e \"afim de\" — qual é a forma correta de indicar finalidade?","opts":["afim de","a fim de","a-fim de","há fim de"],"ans":1,"exp":"\"A fim de\" = finalidade; \"afim\" é adjetivo (semelhante)."},{"aula":10,"q":"Qual frase está corretamente pontuada?","opts":["Os jovens, buscam emprego mas encontram dificuldades.","Os jovens buscam emprego, mas encontram dificuldades.","Os jovens buscam, emprego mas encontram dificuldades.","Os jovens buscam emprego mas, encontram dificuldades."],"ans":1,"exp":"Vírgula antes de \"mas\"; não se separa sujeito de verbo."},{"aula":10,"q":"Qual é a frase com crase correta?","opts":["Fui a escola.","Fui à escola.","Fui à pé.","Fui à ela."],"ans":1,"exp":"\"Ir a + a escola\" = \"à escola\" (teste: \"ao colégio\")."}],"temas":[{"id":"t1","titulo":"Desafios para combater a desinformação na era digital","eixo":"Tecnologia","nota":""},{"id":"t2","titulo":"Impactos das redes sociais na saúde mental dos jovens","eixo":"Saúde","nota":""},{"id":"t3","titulo":"Caminhos para ampliar o acesso à educação de qualidade no Brasil","eixo":"Educação","nota":""},{"id":"t4","titulo":"Desafios para a valorização da leitura no Brasil","eixo":"Cultura","nota":""},{"id":"t5","titulo":"Consumo consciente e preservação dos recursos hídricos","eixo":"Meio ambiente","nota":""},{"id":"t6","titulo":"Inclusão e invisibilidade das pessoas com deficiência","eixo":"Sociedade","nota":""},{"id":"t7","titulo":"Desafios da mobilidade urbana nas grandes cidades","eixo":"Sociedade","nota":""},{"id":"t8","titulo":"Inteligência artificial e o futuro do trabalho","eixo":"Trabalho","nota":""},{"id":"t9","titulo":"Violência contra a mulher no Brasil","eixo":"Sociedade","nota":""},{"id":"t10","titulo":"Segurança alimentar e combate à fome","eixo":"Sociedade","nota":""},{"id":"t11","titulo":"Envelhecimento da população e proteção à pessoa idosa","eixo":"Saúde","nota":""},{"id":"t12","titulo":"Cyberbullying e proteção de crianças e adolescentes na internet","eixo":"Tecnologia","nota":""},{"id":"t13","titulo":"Saneamento básico e saúde pública","eixo":"Saúde","nota":""},{"id":"t14","titulo":"Desafios do trabalho por aplicativos","eixo":"Trabalho","nota":""},{"id":"t15","titulo":"Democratização do acesso à cultura no Brasil","eixo":"Cultura","nota":""}],"conectivos":[{"id":"c16","termo":"além disso","categoria":"Adição","funcao":"Soma argumento","exemplo":"Além disso, a falta de recursos agrava o quadro."},{"id":"c17","termo":"ademais","categoria":"Adição","funcao":"Soma argumento (formal)","exemplo":"Ademais, a legislação é pouco fiscalizada."},{"id":"c18","termo":"também","categoria":"Adição","funcao":"Soma ideia","exemplo":"O problema também atinge as áreas rurais."},{"id":"c19","termo":"bem como","categoria":"Adição","funcao":"Soma elemento","exemplo":"A saúde, bem como a educação, depende de investimento."},{"id":"c20","termo":"por outro lado","categoria":"Oposição","funcao":"Contrapõe","exemplo":"Por outro lado, há avanços recentes."},{"id":"c21","termo":"entretanto","categoria":"Oposição","funcao":"Contrapõe","exemplo":"Entretanto, as medidas são insuficientes."},{"id":"c22","termo":"contudo","categoria":"Oposição","funcao":"Contrapõe","exemplo":"Contudo, a prática destoa da lei."},{"id":"c23","termo":"todavia","categoria":"Oposição","funcao":"Contrapõe","exemplo":"Todavia, o problema persiste."},{"id":"c24","termo":"no entanto","categoria":"Oposição","funcao":"Contrapõe","exemplo":"No entanto, poucos têm acesso."},{"id":"c25","termo":"porém","categoria":"Oposição","funcao":"Contrapõe","exemplo":"A lei existe, porém não é cumprida."},{"id":"c26","termo":"embora","categoria":"Concessão","funcao":"Admite e contrapõe","exemplo":"Embora existam leis, falta fiscalização."},{"id":"c27","termo":"ainda que","categoria":"Concessão","funcao":"Admite e contrapõe","exemplo":"Ainda que haja avanços, a desigualdade permanece."},{"id":"c28","termo":"apesar de","categoria":"Concessão","funcao":"Admite e contrapõe","exemplo":"Apesar de investimentos, o déficit persiste."},{"id":"c29","termo":"mesmo que","categoria":"Concessão","funcao":"Admite e contrapõe","exemplo":"Mesmo que haja leis, falta efetividade."},{"id":"c30","termo":"porque","categoria":"Causa","funcao":"Explica causa","exemplo":"O consumo caiu porque os preços subiram."},{"id":"c31","termo":"visto que","categoria":"Causa","funcao":"Explica causa","exemplo":"Visto que faltam recursos, as obras param."},{"id":"c32","termo":"uma vez que","categoria":"Causa","funcao":"Explica causa","exemplo":"Uma vez que a renda caiu, o consumo diminuiu."},{"id":"c33","termo":"já que","categoria":"Causa","funcao":"Explica causa","exemplo":"Já que há desigualdade, é preciso agir."},{"id":"c34","termo":"devido a","categoria":"Causa","funcao":"Explica causa","exemplo":"Devido à falta de investimento, a qualidade caiu."},{"id":"c35","termo":"consequentemente","categoria":"Consequência","funcao":"Indica efeito","exemplo":"Consequentemente, a desigualdade aumenta."},{"id":"c36","termo":"por conseguinte","categoria":"Consequência","funcao":"Indica efeito","exemplo":"Por conseguinte, os índices pioram."},{"id":"c37","termo":"de modo que","categoria":"Consequência","funcao":"Indica efeito","exemplo":"Faltam professores, de modo que as aulas diminuem."},{"id":"c38","termo":"portanto","categoria":"Conclusão","funcao":"Fecha raciocínio","exemplo":"Portanto, é necessário agir."},{"id":"c39","termo":"logo","categoria":"Conclusão","funcao":"Fecha raciocínio","exemplo":"A demanda cresce; logo, é preciso investir."},{"id":"c40","termo":"dessa forma","categoria":"Conclusão","funcao":"Fecha raciocínio","exemplo":"Dessa forma, o problema será reduzido."},{"id":"c41","termo":"em suma","categoria":"Conclusão","funcao":"Resume","exemplo":"Em suma, a educação é a base da mudança."},{"id":"c42","termo":"isto é","categoria":"Explicação","funcao":"Esclarece","exemplo":"Há desigualdade, isto é, oportunidades distintas."},{"id":"c43","termo":"ou seja","categoria":"Explicação","funcao":"Esclarece","exemplo":"Há exclusão digital, ou seja, falta de acesso."},{"id":"c44","termo":"por exemplo","categoria":"Exemplificação","funcao":"Ilustra","exemplo":"Há barreiras, por exemplo, o custo do transporte."},{"id":"c45","termo":"tais como","categoria":"Exemplificação","funcao":"Ilustra","exemplo":"Há obstáculos, tais como a distância e o custo."},{"id":"c46","termo":"a fim de","categoria":"Finalidade","funcao":"Indica objetivo","exemplo":"É preciso agir a fim de reduzir riscos."},{"id":"c47","termo":"com o objetivo de","categoria":"Finalidade","funcao":"Indica objetivo","exemplo":"Criou-se o programa com o objetivo de ampliar o acesso."},{"id":"c48","termo":"para que","categoria":"Finalidade","funcao":"Indica objetivo","exemplo":"Investe-se para que todos tenham acesso."},{"id":"c49","termo":"por meio de","categoria":"Meio","funcao":"Indica instrumento","exemplo":"A ação ocorrerá por meio de campanhas."},{"id":"c50","termo":"mediante","categoria":"Meio","funcao":"Indica instrumento","exemplo":"A regulação será feita mediante fiscalização."},{"id":"c51","termo":"caso","categoria":"Condição","funcao":"Estabelece condição","exemplo":"Caso haja investimento, o quadro mudará."},{"id":"c52","termo":"desde que","categoria":"Condição","funcao":"Estabelece condição","exemplo":"Será possível desde que haja planejamento."},{"id":"c53","termo":"assim como","categoria":"Comparação","funcao":"Compara","exemplo":"Assim como na saúde, na educação faltam recursos."},{"id":"c54","termo":"da mesma forma","categoria":"Comparação","funcao":"Compara","exemplo":"Da mesma forma, o setor privado deve colaborar."},{"id":"c55","termo":"em primeiro lugar","categoria":"Sequência","funcao":"Ordena","exemplo":"Em primeiro lugar, destaca-se a falta de verba."},{"id":"c56","termo":"em segundo lugar","categoria":"Sequência","funcao":"Ordena","exemplo":"Em segundo lugar, há a descontinuidade das políticas."},{"id":"c57","termo":"nesse sentido","categoria":"Sequência","funcao":"Retoma e encadeia","exemplo":"Nesse sentido, a escola é fundamental."},{"id":"c58","termo":"nessa perspectiva","categoria":"Sequência","funcao":"Retoma e encadeia","exemplo":"Nessa perspectiva, cabe ao Estado agir."},{"id":"c59","termo":"sobretudo","categoria":"Ênfase","funcao":"Destaca","exemplo":"O problema afeta, sobretudo, os mais pobres."},{"id":"c60","termo":"paralelamente","categoria":"Sequência","funcao":"Introduz ação simultânea","exemplo":"Paralelamente, as empresas devem colaborar."}],"armadilhas":[{"id":"a61","padrao":"a gente","tipo":"informal","sugestao":"nós / as pessoas / a população"},{"id":"a62","padrao":"tipo assim","tipo":"informal","sugestao":"por exemplo"},{"id":"a63","padrao":"né","tipo":"informal","sugestao":"suprimir"},{"id":"a64","padrao":"tá","tipo":"informal","sugestao":"está"},{"id":"a65","padrao":"pra","tipo":"informal","sugestao":"para"},{"id":"a66","padrao":"pro","tipo":"informal","sugestao":"para o"},{"id":"a67","padrao":"coisa","tipo":"informal","sugestao":"fato / aspecto / elemento"},{"id":"a68","padrao":"coisas","tipo":"informal","sugestao":"fatos / aspectos / elementos"},{"id":"a69","padrao":"mano","tipo":"informal","sugestao":"suprimir"},{"id":"a70","padrao":"cara","tipo":"informal","sugestao":"indivíduo / pessoa"},{"id":"a71","padrao":"vc","tipo":"informal","sugestao":"você / o indivíduo"},{"id":"a72","padrao":"pq","tipo":"informal","sugestao":"porque / por que"},{"id":"a73","padrao":"tbm","tipo":"informal","sugestao":"também"},{"id":"a74","padrao":"blz","tipo":"informal","sugestao":"suprimir"},{"id":"a75","padrao":"aí","tipo":"informal","sugestao":"então / nesse caso"},{"id":"a76","padrao":"daí","tipo":"informal","sugestao":"por isso / a partir disso"},{"id":"a77","padrao":"muito legal","tipo":"informal","sugestao":"relevante / significativo"},{"id":"a78","padrao":"desde os primórdios","tipo":"cliche","sugestao":"Use uma contextualização específica"},{"id":"a79","padrao":"desde os tempos remotos","tipo":"cliche","sugestao":"Use uma contextualização específica"},{"id":"a80","padrao":"nos dias de hoje","tipo":"cliche","sugestao":"atualmente / na sociedade contemporânea"},{"id":"a81","padrao":"nos dias atuais","tipo":"cliche","sugestao":"atualmente"},{"id":"a82","padrao":"em pleno século xxi","tipo":"cliche","sugestao":"no contexto atual"},{"id":"a83","padrao":"mundo globalizado","tipo":"cliche","sugestao":"Use um termo mais preciso"},{"id":"a84","padrao":"cada vez mais","tipo":"cliche","sugestao":"Use apenas se for essencial"},{"id":"a85","padrao":"é de conhecimento de todos","tipo":"cliche","sugestao":"Use dado ou fato concreto"},{"id":"a86","padrao":"como todos sabem","tipo":"cliche","sugestao":"Use dado ou fato concreto"},{"id":"a87","padrao":"a nível de","tipo":"erro","sugestao":"em nível de / quanto a"},{"id":"a88","padrao":"à nível de","tipo":"erro","sugestao":"em nível de / quanto a"},{"id":"a89","padrao":"haja visto","tipo":"erro","sugestao":"haja vista"},{"id":"a90","padrao":"afim de","tipo":"erro","sugestao":"a fim de"},{"id":"a91","padrao":"houveram","tipo":"erro","sugestao":"houve (haver impessoal)"},{"id":"a92","padrao":"fazem anos","tipo":"erro","sugestao":"faz anos"},{"id":"a93","padrao":"fazem dias","tipo":"erro","sugestao":"faz dias"},{"id":"a94","padrao":"subir para cima","tipo":"erro","sugestao":"subir (pleonasmo)"},{"id":"a95","padrao":"entrar para dentro","tipo":"erro","sugestao":"entrar (pleonasmo)"},{"id":"a96","padrao":"planejar antecipadamente","tipo":"erro","sugestao":"planejar (pleonasmo)"},{"id":"a97","padrao":"vou estar fazendo","tipo":"erro","sugestao":"farei (gerundismo)"},{"id":"a98","padrao":"eu acho","tipo":"pessoal","sugestao":"Substitua por construção impessoal: \"Observa-se que...\""},{"id":"a99","padrao":"eu acredito","tipo":"pessoal","sugestao":"Substitua por construção impessoal"},{"id":"a100","padrao":"eu penso","tipo":"pessoal","sugestao":"Substitua por construção impessoal"},{"id":"a101","padrao":"na minha opinião","tipo":"pessoal","sugestao":"Substitua por construção impessoal"},{"id":"a102","padrao":"no meu ponto de vista","tipo":"pessoal","sugestao":"Substitua por construção impessoal"},{"id":"a103","padrao":"acho que","tipo":"pessoal","sugestao":"Substitua por construção impessoal"},{"id":"a104","padrao":"todo mundo","tipo":"informal","sugestao":"a maioria / grande parte da população"},{"id":"a105","padrao":"ninguém","tipo":"informal","sugestao":"poucos / quase ninguém (evite generalização)"},{"id":"a106","padrao":"sempre","tipo":"informal","sugestao":"frequentemente (evite generalização)"},{"id":"a107","padrao":"nunca","tipo":"informal","sugestao":"raramente (evite generalização)"}],"glossario":[{"id":"g108","termo":"Tese","def":"Posição que o autor defende sobre o tema."},{"id":"g109","termo":"Tema","def":"Recorte específico de um assunto proposto para a redação."},{"id":"g110","termo":"Assunto","def":"Área geral do conhecimento a que o tema pertence."},{"id":"g111","termo":"Argumento","def":"Razão ou prova que sustenta a tese."},{"id":"g112","termo":"Contra-argumento","def":"Razão contrária à tese, apresentada para ser refutada."},{"id":"g113","termo":"Refutação","def":"Resposta que enfraquece um contra-argumento."},{"id":"g114","termo":"Repertório sociocultural","def":"Conhecimento de mundo (leis, obras, fatos, dados) usado para sustentar argumentos."},{"id":"g115","termo":"Tópico frasal","def":"Frase inicial que anuncia a ideia central do parágrafo."},{"id":"g116","termo":"Coesão","def":"Ligação formal entre as partes do texto por meio de conectivos, pronomes e retomadas."},{"id":"g117","termo":"Coerência","def":"Ligação de sentido: ideias compatíveis, relevantes e organizadas."},{"id":"g118","termo":"Progressão textual","def":"Avanço do texto com acréscimo de informação nova a cada parte."},{"id":"g119","termo":"Tangenciamento","def":"Abordagem apenas parcial do tema, sem atender ao recorte."},{"id":"g120","termo":"Fuga ao tema","def":"Desvio total do tema proposto."},{"id":"g121","termo":"Falácia","def":"Raciocínio aparentemente válido, mas logicamente falho."},{"id":"g122","termo":"Norma-padrão","def":"Variedade da língua prescrita por gramáticas e dicionários, exigida em textos formais."},{"id":"g123","termo":"Registro formal","def":"Uso da linguagem adequado a situações oficiais, acadêmicas ou profissionais."},{"id":"g124","termo":"Modalizador","def":"Recurso linguístico que indica atitude do autor (certeza, dever, possibilidade)."},{"id":"g125","termo":"Proposta de intervenção","def":"Solução detalhada com agente, ação, meio, finalidade e detalhamento."},{"id":"g126","termo":"Texto motivador","def":"Textos de apoio que contextualizam o tema; não devem ser copiados."},{"id":"g127","termo":"Paralelismo","def":"Uso de estruturas gramaticais equivalentes em elementos coordenados."}],"repertorios":[{"id":"r128","titulo":"Constituição Federal de 1988","tipo":"Legislação","uso":"Direitos fundamentais (art. 5º), direitos sociais (art. 6º), educação como direito de todos e dever do Estado e da família (art. 205).","eixo":"Educação; Saúde; Direitos humanos; Sociedade"},{"id":"r129","titulo":"Declaração Universal dos Direitos Humanos (1948)","tipo":"Documento","uso":"Princípios de dignidade, liberdade e igualdade.","eixo":"Direitos humanos; Sociedade"},{"id":"r130","titulo":"Marco Civil da Internet (Lei 12.965/2014)","tipo":"Legislação","uso":"Estabelece princípios, direitos e deveres para o uso da internet no Brasil.","eixo":"Tecnologia"},{"id":"r131","titulo":"Lei Maria da Penha (Lei 11.340/2006)","tipo":"Legislação","uso":"Mecanismos de proteção contra a violência doméstica e familiar contra a mulher.","eixo":"Sociedade; Violência"},{"id":"r132","titulo":"Estatuto da Criança e do Adolescente (Lei 8.069/1990)","tipo":"Legislação","uso":"Proteção integral a crianças e adolescentes.","eixo":"Educação; Sociedade"},{"id":"r133","titulo":"Hannah Arendt — banalidade do mal","tipo":"Filosofia","uso":"Reflexão sobre como pessoas comuns podem colaborar com injustiças ao não refletir criticamente.","eixo":"Ética; Sociedade"},{"id":"r134","titulo":"Zygmunt Bauman — modernidade líquida","tipo":"Sociologia","uso":"Relações e instituições fluidas e instáveis na sociedade contemporânea.","eixo":"Tecnologia; Saúde mental; Consumo"},{"id":"r135","titulo":"Paulo Freire — educação libertadora","tipo":"Educação","uso":"Educação como prática da liberdade, com diálogo e consciência crítica.","eixo":"Educação"},{"id":"r136","titulo":"Carolina Maria de Jesus — Quarto de Despejo (1960)","tipo":"Literatura","uso":"Diário sobre a fome e a desigualdade social na favela.","eixo":"Fome; Desigualdade"},{"id":"r137","titulo":"Graciliano Ramos — Vidas Secas","tipo":"Literatura","uso":"Retrato da seca, da miséria e da exclusão no sertão nordestino.","eixo":"Desigualdade; Meio ambiente"},{"id":"r138","titulo":"Revolução Industrial","tipo":"Fato histórico","uso":"Transformou produção, trabalho e urbanização; base para debates sobre automação.","eixo":"Trabalho; Tecnologia"},{"id":"r139","titulo":"Agenda 2030 da ONU (ODS)","tipo":"Documento","uso":"Objetivos de Desenvolvimento Sustentável: erradicação da pobreza, educação de qualidade, ação climática etc.","eixo":"Meio ambiente; Sociedade"}],"checklist":[{"g":"Conteúdo","items":[{"id":"k140","t":"O texto responde exatamente ao tema proposto, sem tangenciar."},{"id":"k141","t":"A tese está clara na introdução."},{"id":"k142","t":"Há pelo menos um repertório legítimo e pertinente."},{"id":"k143","t":"Não copiei trechos dos textos motivadores."}]},{"g":"Estrutura","items":[{"id":"k144","t":"Introdução com contexto, problematização e tese."},{"id":"k145","t":"Dois parágrafos de desenvolvimento, cada um com um argumento."},{"id":"k146","t":"Conclusão retoma a tese."},{"id":"k147","t":"A proposta traz agente, ação, meio, finalidade e detalhamento."}]},{"g":"Coesão e coerência","items":[{"id":"k148","t":"Cada parágrafo se liga ao anterior por articulador adequado."},{"id":"k149","t":"Não repeti o mesmo conectivo mais de duas vezes."},{"id":"k150","t":"Não há contradições nem saltos lógicos."},{"id":"k151","t":"Retomei termos com pronomes e sinônimos para evitar repetição."}]},{"g":"Gramática e registro","items":[{"id":"k152","t":"Sem gírias, abreviações ou marcas de oralidade."},{"id":"k153","t":"Evitei primeira pessoa e clichês."},{"id":"k154","t":"Revisei vírgulas (não separei sujeito e verbo)."},{"id":"k155","t":"Revisei concordância, regência e crase."},{"id":"k156","t":"Conferi ortografia e acentuação."}]},{"g":"Forma","items":[{"id":"k157","t":"Parágrafos recuados e bem delimitados."},{"id":"k158","t":"Letra legível e margens respeitadas."},{"id":"k159","t":"Texto dentro do limite de linhas (7 a 30)."}]}]}</script>
+<script>
+(function () {
+'use strict';
+/* ===================================================================
+   RIT — Redação Indispensável para Todos
+   © Carlos Alberto Reis 2026 — arquivo único (HTML + CSS + JS + JSON + WebAssembly)
+   =================================================================== */
+const WASM_B64 = 'AGFzbQEAAAABDgJgAn9/AX9gA39/fwF/AwMCAAEFAwEAAQcUAwZtZW1vcnkCAAJ3YwAAAmNiAAEKdAJAAQN/AkADQCACIAFPDQEgACACai0AAEEhSQRAQQAhAwUgA0UEQCAEQQFqIQQLQQEhAwsgAkEBaiECDAALCyAECzEBAn8CQANAIAMgAU8NASAAIANqLQAAIAJGBEAgBEEBaiEECyADQQFqIQMMAAsLIAQL';
+const APP_VERSION = '1.0.0';
+const DATA = JSON.parse(document.getElementById('rit-data').textContent);
+const KEY = 'rit.v1.state', SNAPKEY = 'rit.v1.snaps';
+const PIX = '61999487649';
+
+/* ------------------------------------------------------------ helpers */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const clone = o => JSON.parse(JSON.stringify(o));
+const fmtDate = ts => { try { return new Date(ts).toLocaleString('pt-BR'); } catch (e) { return ''; } };
+const fmtBytes = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(2) + ' MB';
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const num = (v, d) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
+function download(name, text, mime) {
+  const blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+const slug = s => String(s || 'arquivo').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase().slice(0, 40) || 'arquivo';
+
+/* ------------------------------------------------------------ storage */
+const memStore = {};
+let storageOK = true;
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { storageOK = false; return memStore[k] == null ? null : memStore[k]; } },
+  set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { storageOK = false; memStore[k] = v; return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) { storageOK = false; } delete memStore[k]; }
+};
+
+/* -------------------------------------------------------------- state */
+const ARR = ['temas', 'conectivos', 'armadilhas', 'glossario', 'repertorios', 'questoes', 'redacoes', 'quizHist'];
+function defaults() {
+  return {
+    v: 1,
+    params: { theme: 'auto', fontSize: 16, wpl: 10, minLines: 7, maxLines: 30, repeatMin: 4, timerMin: 60, autoSnap: true, snapEvery: 8, highlight: true, reduceMotion: false },
+    progress: {},
+    temas: clone(DATA.temas), conectivos: clone(DATA.conectivos), armadilhas: clone(DATA.armadilhas),
+    glossario: clone(DATA.glossario), repertorios: clone(DATA.repertorios), questoes: [],
+    redacoes: [], quizHist: [],
+    checklist: { checked: {}, custom: [] },
+    draft: { titulo: '', tema: '', texto: '', auto: null, editingId: null },
+    meta: { created: Date.now(), saves: 0, lastSave: 0 }
+  };
+}
+function sanitize(o) {
+  const d = defaults();
+  if (!o || typeof o !== 'object') return d;
+  d.params = Object.assign(d.params, o.params && typeof o.params === 'object' ? o.params : {});
+  ARR.forEach(k => {
+    if (Array.isArray(o[k])) d[k] = o[k].filter(x => x && typeof x === 'object').map(x => Object.assign({}, x, { id: x.id || uid() }));
+  });
+  if (o.progress && typeof o.progress === 'object') d.progress = o.progress;
+  if (o.checklist && typeof o.checklist === 'object') {
+    d.checklist.checked = o.checklist.checked && typeof o.checklist.checked === 'object' ? o.checklist.checked : {};
+    d.checklist.custom = Array.isArray(o.checklist.custom) ? o.checklist.custom.filter(x => x && x.t).map(x => ({ id: x.id || uid(), t: String(x.t) })) : [];
+  }
+  if (o.draft && typeof o.draft === 'object') d.draft = Object.assign(d.draft, o.draft);
+  if (o.meta && typeof o.meta === 'object') d.meta = Object.assign(d.meta, o.meta);
+  return d;
+}
+let st;
+try { const raw = store.get(KEY); st = sanitize(raw ? JSON.parse(raw) : null); } catch (e) { st = defaults(); }
+let changeCount = 0;
+function saveNow() {
+  st.meta.saves++; st.meta.lastSave = Date.now();
+  const ok = store.set(KEY, JSON.stringify(st));
+  updateStatus();
+  return ok;
+}
+const saveSoon = debounce(saveNow, 400);
+function commit(countForSnap = true) {
+  saveSoon();
+  if (countForSnap && st.params.autoSnap) {
+    changeCount++;
+    if (changeCount >= st.params.snapEvery) { changeCount = 0; takeSnapshot('automático'); }
+  }
+}
+function getSnaps() { try { return JSON.parse(store.get(SNAPKEY) || '[]'); } catch (e) { return []; } }
+function takeSnapshot(label) {
+  const snaps = getSnaps();
+  const data = JSON.stringify(st);
+  snaps.unshift({ id: uid(), ts: Date.now(), label: label || 'manual', size: data.length, data });
+  while (snaps.length > 6) snaps.pop();
+  if (!store.set(SNAPKEY, JSON.stringify(snaps))) {
+    // cota estourada: tenta com menos cópias
+    while (snaps.length > 1) { snaps.pop(); if (store.set(SNAPKEY, JSON.stringify(snaps))) return true; }
+    toast('Não foi possível guardar o ponto de restauração (armazenamento cheio).', 'err');
+    return false;
+  }
+  return true;
+}
+function updateStatus() {
+  const el = $('#statusLine'); if (!el) return;
+  el.textContent = (storageOK ? 'Armazenamento local ativo' : 'Armazenamento indisponível: dados só na memória — faça backup!') +
+    ' · Motor ' + (wasm ? 'WebAssembly' : 'JS') + (st.meta.lastSave ? ' · salvo ' + new Date(st.meta.lastSave).toLocaleTimeString('pt-BR') : '');
+}
+
+/* ------------------------------------------------- WebAssembly engine */
+let wasm = null;
+async function initWasm() {
+  try {
+    if (!window.WebAssembly) throw new Error('sem WebAssembly');
+    const bin = Uint8Array.from(atob(WASM_B64), c => c.charCodeAt(0));
+    const { instance } = await WebAssembly.instantiate(bin, {});
+    wasm = instance.exports;
+    if (wasmSelfTest().ok !== true) wasm = null;
+  } catch (e) { wasm = null; }
+  updateStatus();
+}
+function jsMeasure(t) {
+  const c = ch => { let n = 0; for (let i = 0; i < t.length; i++) if (t[i] === ch) n++; return n; };
+  return { words: (t.match(/\S+/g) || []).length, commas: c(','), periods: c('.'), semis: c(';'), colons: c(':'), quest: c('?'), excl: c('!'), nl: c('\n') };
+}
+function measure(text) {
+  const t = text.replace(/ /g, ' ');
+  if (!wasm) return jsMeasure(t);
+  try {
+    const enc = new TextEncoder().encode(t);
+    const len = enc.length;
+    let buf = wasm.memory.buffer;
+    if (buf.byteLength < len + 8) { wasm.memory.grow(Math.ceil((len + 8 - buf.byteLength) / 65536)); buf = wasm.memory.buffer; }
+    new Uint8Array(buf, 0, len).set(enc);
+    return { words: wasm.wc(0, len), commas: wasm.cb(0, len, 44), periods: wasm.cb(0, len, 46), semis: wasm.cb(0, len, 59), colons: wasm.cb(0, len, 58), quest: wasm.cb(0, len, 63), excl: wasm.cb(0, len, 33), nl: wasm.cb(0, len, 10) };
+  } catch (e) { return jsMeasure(t); }
+}
+function wasmSelfTest() {
+  const samples = ['olá mundo  bonito\n x, y, z.', 'Uma frase. Outra? Sim! Talvez; quem sabe: não.', '', '   ', 'a'.repeat(70000) + ' b, c'];
+  let ok = true;
+  const details = [];
+  for (const s of samples) {
+    const a = measure(s), b = jsMeasure(s.replace(/ /g, ' '));
+    const same = ['words', 'commas', 'periods', 'semis', 'colons', 'quest', 'excl', 'nl'].every(k => a[k] === b[k]);
+    details.push(same);
+    if (!same) ok = false;
+  }
+  return { ok, details };
+}
+
+/* ------------------------------------------------------------ UI utils */
+function toast(msg, kind) {
+  const d = document.createElement('div');
+  d.className = 'toast' + (kind === 'err' ? ' err' : '');
+  d.textContent = msg;
+  $('#toasts').appendChild(d);
+  setTimeout(() => d.remove(), kind === 'err' ? 6000 : 3200);
+}
+function confirmDlg(msg, opt = {}) {
+  return new Promise(resolve => {
+    const ov = document.createElement('div');
+    ov.className = 'overlay';
+    ov.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-label="Confirmação">
+      <p style="margin-top:0">${esc(msg)}</p>
+      ${opt.typed ? `<label for="cfType">Digite <b>${esc(opt.typed)}</b> para confirmar</label><input type="text" id="cfType" autocomplete="off">` : ''}
+      <div class="row end" style="margin-top:1rem">
+        <button class="btn" data-r="0">Cancelar</button>
+        <button class="btn ${opt.danger === false ? 'primary' : 'danger'}" data-r="1" ${opt.typed ? 'disabled' : ''}>${esc(opt.ok || 'Confirmar')}</button>
+      </div></div>`;
+    const done = v => { document.removeEventListener('keydown', onKey, true); ov.remove(); resolve(v); };
+    const onKey = e => { if (e.key === 'Escape') { e.preventDefault(); done(false); } };
+    ov.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) done(b.dataset.r === '1'); else if (e.target === ov) done(false); });
+    document.addEventListener('keydown', onKey, true);
+    document.body.appendChild(ov);
+    const inp = $('#cfType', ov);
+    if (inp) { inp.addEventListener('input', () => { $('[data-r="1"]', ov).disabled = inp.value.trim().toUpperCase() !== opt.typed; }); inp.focus(); }
+    else $('[data-r="0"]', ov).focus();
+  });
+}
+function applyParams() {
+  const p = st.params, r = document.documentElement;
+  r.dataset.theme = ['auto', 'light', 'dark'].includes(p.theme) ? p.theme : 'auto';
+  r.style.setProperty('--fs', clamp(num(p.fontSize, 16), 12, 24) + 'px');
+  r.dataset.rm = p.reduceMotion ? '1' : '0';
+}
+
+/* ------------------------------------------------------------- router */
+const TABS = [['painel', 'Painel'], ['aulas', 'Aulas'], ['lab', 'Laboratório'], ['redacoes', 'Redações'], ['quiz', 'Quiz'], ['bancos', 'Bancos'], ['revisao', 'Checklist'], ['params', 'Parâmetros'], ['backup', 'Backup & Reset'], ['sobre', 'Sobre & Apoio']];
+let route = { tab: 'painel', arg: null };
+function parseHash() {
+  const h = location.hash.replace(/^#\/?/, '').split('/');
+  route = { tab: TABS.some(x => x[0] === h[0]) ? h[0] : 'painel', arg: h[1] || null };
+}
+function go(tab, arg) { const h = '#/' + tab + (arg ? '/' + arg : ''); if (location.hash === h) { render(); } else location.hash = h; }
+function render() {
+  $('#tabs').innerHTML = TABS.map(([k, l]) => `<button role="tab" aria-selected="${k === route.tab}" data-act="go" data-tab="${k}">${l}</button>`).join('');
+  const v = $('#view');
+  try { VIEWS[route.tab](v); } catch (e) { v.innerHTML = `<div class="card"><h2>Erro ao exibir</h2><p>${esc(e.message)}</p></div>`; console.error(e); }
+  updateStatus();
+}
+
+/* ======================================================= LESSON RENDER */
+function blockHTML(b) {
+  switch (b.t) {
+    case 'h': return `<h3>${esc(b.x)}</h3>`;
+    case 'p': return `<p>${md(b.x)}</p>`;
+    case 'ul': return `<ul>${b.x.map(i => `<li>${md(i)}</li>`).join('')}</ul>`;
+    case 'ol': return `<ol>${b.x.map(i => `<li>${md(i)}</li>`).join('')}</ol>`;
+    case 'tip': return `<div class="callout"><b class="t">Dica</b>${md(b.x)}</div>`;
+    case 'warn': return `<div class="callout warn"><b class="t">Atenção</b>${md(b.x)}</div>`;
+    case 'ex': return `<div class="example"><div class="et">${esc(b.title)}</div>${b.x.map(p => `<p>${md(p)}</p>`).join('')}</div>`;
+    case 'table': return `<div class="tablewrap"><table><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+  return '';
+}
+function lessonHTML(L, print) {
+  return `<h2>Aula ${L.id} — ${esc(L.titulo)}</h2>
+  <p class="muted">${esc(L.resumo)}</p>
+  <div class="callout"><b class="t">Objetivos</b><ul class="obj">${L.objetivos.map(o => `<li>${esc(o)}</li>`).join('')}</ul></div>
+  ${L.blocos.map(blockHTML).join('')}
+  <h3>Exercícios</h3>
+  ${print ? `<ol>${L.exercicios.map(e => `<li>${esc(e.q)}<br><em>Resposta/orientação:</em> ${esc(e.r)}</li>`).join('')}</ol>`
+      : L.exercicios.map((e, i) => `<div><p><b>${i + 1}.</b> ${esc(e.q)}</p><details class="ans"><summary>Ver resposta / orientação</summary><p>${esc(e.r)}</p></details></div>`).join('')}
+  <h3>Síntese</h3>
+  <ul>${L.sintese.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`;
+}
+function progOf(id) { return st.progress[id] || (st.progress[id] = { done: false, notes: '', opened: 0 }); }
+function doneCount() { return DATA.lessons.filter(l => st.progress[l.id] && st.progress[l.id].done).length; }
+
+/* ============================================================== VIEWS */
+const VIEWS = {};
+
+/* ------------------------------------------------------------ painel */
+function sparkline(points, max) {
+  if (points.length < 2) return '<div class="empty">Salve ao menos 2 redações com nota (autoavaliação ou indicador) para ver sua evolução.</div>';
+  const W = 300, H = 100, pad = 8;
+  const xs = i => pad + i * (W - 2 * pad) / (points.length - 1);
+  const ys = v => H - pad - (v / max) * (H - 2 * pad);
+  const d = points.map((p, i) => (i ? 'L' : 'M') + xs(i).toFixed(1) + ' ' + ys(p).toFixed(1)).join(' ');
+  return `<svg class="sparkline" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolução das notas: ${points.join(', ')}">
+    <line x1="${pad}" y1="${ys(max)}" x2="${W - pad}" y2="${ys(max)}" stroke="var(--line)"/><line x1="${pad}" y1="${ys(0)}" x2="${W - pad}" y2="${ys(0)}" stroke="var(--line)"/>
+    <path d="${d}" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linejoin="round"/>
+    ${points.map((p, i) => `<circle cx="${xs(i).toFixed(1)}" cy="${ys(p).toFixed(1)}" r="3.5" fill="var(--brand)"><title>${p}</title></circle>`).join('')}
+    <text x="${pad}" y="${H - 1}" font-size="8" fill="var(--muted)">0</text><text x="${W - pad}" y="9" font-size="8" fill="var(--muted)" text-anchor="end">${max}</text></svg>`;
+}
+function essayScore(e) {
+  if (e.auto) return Object.values(e.auto).reduce((a, b) => a + num(b, 0), 0);
+  return e.stats && Number.isFinite(e.stats.ind) ? e.stats.ind : null;
+}
+VIEWS.painel = v => {
+  const done = doneCount(), pct = Math.round(done / DATA.lessons.length * 100);
+  const es = st.redacoes.slice().sort((a, b) => a.criado - b.criado);
+  const pts = es.map(essayScore).filter(x => x != null);
+  const avgW = es.length ? Math.round(es.reduce((s, e) => s + (e.stats ? e.stats.words : 0), 0) / es.length) : 0;
+  const bestQ = st.quizHist.length ? Math.max(...st.quizHist.map(h => Math.round(h.hits / h.total * 100))) : null;
+  const next = DATA.lessons.find(l => !(st.progress[l.id] && st.progress[l.id].done));
+  const chk = checklistProgress();
+  v.innerHTML = `
+  <div class="card" style="margin-bottom:1rem">
+    <h2 style="margin-bottom:.2rem">Bem-vindo ao RIT</h2>
+    <p class="muted" style="margin-top:0">Redação Indispensável para Todos — 10 aulas, laboratório de análise de texto, quiz, bancos editáveis e checklist de revisão. Tudo funciona offline neste arquivo.</p>
+    <div class="row">
+      ${next ? `<button class="btn primary" data-act="lesson-open" data-id="${next.id}">▶ ${done ? 'Continuar' : 'Começar'}: Aula ${next.id} — ${esc(next.titulo)}</button>` : '<span class="pill ok">Curso concluído! 🎉</span>'}
+      <button class="btn" data-act="tema-random">🎲 Sortear tema e escrever</button>
+      <button class="btn" data-act="go" data-tab="quiz">Fazer quiz</button>
+    </div>
+  </div>
+  <div class="grid g4" style="margin-bottom:1rem">
+    <div class="card stat"><b>${done}/${DATA.lessons.length}</b><span>aulas concluídas</span><div class="bar"><i style="width:${pct}%"></i></div></div>
+    <div class="card stat"><b>${es.length}</b><span>redações salvas · média de ${avgW} palavras</span></div>
+    <div class="card stat"><b>${bestQ == null ? '—' : bestQ + '%'}</b><span>melhor resultado no quiz (${st.quizHist.length} tentativas)</span></div>
+    <div class="card stat"><b>${chk.done}/${chk.total}</b><span>itens do checklist de revisão</span><div class="bar"><i style="width:${chk.total ? Math.round(chk.done / chk.total * 100) : 0}%"></i></div></div>
+  </div>
+  <div class="split">
+    <div class="card"><h3>Evolução das notas</h3>${sparkline(pts, 1000)}<p class="small muted">Usa a autoavaliação (0–1000) quando existe; senão, o indicador automático (orientativo).</p></div>
+    <div class="card"><h3>Últimas redações</h3>
+      ${es.length ? es.slice(-5).reverse().map(e => `<div class="item"><div class="body"><b>${esc(e.titulo)}</b><div class="small muted">${esc(e.tema || 'tema livre')} · ${e.stats ? e.stats.words : 0} palavras · ${fmtDate(e.atualizado)}</div></div><div class="acts"><button class="btn small" data-act="essay-open" data-id="${e.id}">Abrir</button></div></div>`).join('') : '<div class="empty">Nenhuma redação ainda. Escreva a primeira no Laboratório.</div>'}
+    </div>
+  </div>
+  <div class="card" style="margin-top:1rem"><h3>Plano de estudo sugerido</h3>
+    <div class="tablewrap"><table><thead><tr><th>Etapa</th><th>Aulas</th><th>Prática no app</th></tr></thead><tbody>
+      <tr><td>1</td><td>1 a 3</td><td>Estrutura e introdução; escreva 2 introduções no Laboratório.</td></tr>
+      <tr><td>2</td><td>4 a 5</td><td>Desenvolvimento e proposta; analise o indicador da Competência 5.</td></tr>
+      <tr><td>3</td><td>6 a 8</td><td>Conectivos, argumentos e repertório; alimente os bancos.</td></tr>
+      <tr><td>4</td><td>9 a 10</td><td>Registro e revisão; simulado cronometrado e checklist.</td></tr>
+    </tbody></table></div></div>`;
+};
+
+/* -------------------------------------------------------------- aulas */
+VIEWS.aulas = v => {
+  const id = clamp(num(route.arg, 1), 1, DATA.lessons.length);
+  const L = DATA.lessons[id - 1];
+  const p = progOf(id); p.opened = Date.now(); commit(false);
+  v.innerHTML = `<div class="lessons">
+   <aside class="lsidebar" aria-label="Lista de aulas">
+     ${DATA.lessons.map(l => `<button data-act="lesson-open" data-id="${l.id}" aria-current="${l.id === id}" class="${st.progress[l.id] && st.progress[l.id].done ? 'done' : ''}"><span class="n">${st.progress[l.id] && st.progress[l.id].done ? '✓' : l.id}</span><span><b>${esc(l.titulo)}</b></span></button>`).join('')}
+     <button data-act="book-print" style="justify-content:center;font-weight:700">🖨 Imprimir / salvar apostila em PDF</button>
+   </aside>
+   <section class="card lesson" aria-label="Aula ${id}">
+     ${lessonHTML(L, false)}
+     <h3>Minhas anotações</h3>
+     <textarea data-notes="${id}" placeholder="Escreva aqui suas anotações sobre esta aula…" rows="5">${esc(p.notes)}</textarea>
+     <div class="row" style="margin-top:.5rem">
+       <button class="btn" data-act="lesson-notes-clear" data-id="${id}">Limpar anotações</button>
+       <button class="btn ${p.done ? '' : 'primary'}" data-act="lesson-done" data-id="${id}">${p.done ? '↺ Desmarcar conclusão' : '✓ Marcar como concluída'}</button>
+       <button class="btn" data-act="lesson-print" data-id="${id}">🖨 Imprimir aula</button>
+       <button class="btn" data-act="go" data-tab="lab">✍ Praticar no Laboratório</button>
+     </div>
+     <div class="lnav">
+       ${id > 1 ? `<button class="btn" data-act="lesson-open" data-id="${id - 1}">← Aula ${id - 1}</button>` : '<span></span>'}
+       ${id < DATA.lessons.length ? `<button class="btn primary" data-act="lesson-open" data-id="${id + 1}">Aula ${id + 1} →</button>` : '<button class="btn primary" data-act="go" data-tab="quiz">Ir para o Quiz →</button>'}
+     </div>
+   </section></div>`;
+  window.scrollTo(0, 0);
+};
+
+/* ======================================================= ANALYZER (lab) */
+const STOP = new Set('porque também sobre entre desde ainda quando muito depois mesmo pelos pelas essa esse esta este isso aquele aquela outros outras cada todos todas seria serem sendo qual quais assim dessa desse nesse nessa neste nesta dessas desses grande partir podem pode deve devem fazer forma tanto apenas através contudo entretanto portanto pois mais menos onde como seus suas deles delas numa nunca sempre aqui ali lá então além seja sejam foram eram está estão tinha tinham havia houve temos tenha tenham fosse fossem'.split(' '));
+const reCache = new Map();
+function termRe(term, flags) {
+  flags = flags || 'giu';
+  const k = term + '|' + flags;
+  let r = reCache.get(k);
+  if (!r) {
+    const p = String(term).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+    try { r = new RegExp('(?<![\\p{L}\\p{N}])' + p + '(?![\\p{L}\\p{N}])', flags); } catch (e) { r = /$^/g; }
+    reCache.set(k, r);
+  }
+  r.lastIndex = 0;
+  return r;
+}
+function openerRe(term) {
+  const k = 'op|' + term; let r = reCache.get(k);
+  if (!r) {
+    const p = String(term).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+    try { r = new RegExp('^[\\s"“(]*' + p + '(?![\\p{L}\\p{N}])', 'iu'); } catch (e) { r = /$^/; }
+    reCache.set(k, r);
+  }
+  return r;
+}
+function splitParas(t) {
+  let ps = t.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+  if (ps.length <= 1 && /\n/.test(t)) ps = t.split(/\n/).map(s => s.trim()).filter(Boolean);
+  return ps;
+}
+function splitSents(t) {
+  return t.replace(/\s+/g, ' ').trim().split(/(?<=[.!?…])\s+(?=[A-ZÁÀÂÃÉÊÍÓÔÕÚÇ"“(])/).map(s => s.trim()).filter(Boolean);
+}
+const kw = s => new Set((s.toLowerCase().match(/[\p{L}]{6,}/gu) || []).filter(w => !STOP.has(w)));
+const PROP = {
+  agente: /(?<![\p{L}])(governo|minist[ée]rio|estado|poder p[úu]blico|congresso|secretaria|prefeitura|escolas?|m[íi]dia|meios de comunica[çc][ãa]o|fam[íi]lias?|sociedade|ongs?|empresas?|institui[çc][õo]es|universidades|munic[íi]pios?|poder legislativo|poder executivo|sus|anvisa|ibge|conselho|plataformas|legisladores|educadores)(?![\p{L}])/iu,
+  acao: /(?<![\p{L}])(deve|devem|cabe|cabem|compete|competem|é necess[áa]rio|é preciso|precisa|precisam|deveria|deveriam|urge|faz-se necess[áa]rio|implementar|criar|promover|ampliar|fiscalizar|investir|garantir|desenvolver|instituir|realizar|elaborar|incentivar|fortalecer|estabelecer|aprimorar|incluir|oferecer)(?![\p{L}])/iu,
+  meio: /(por meio d[aeo]s?|por meio de|mediante|por interm[ée]dio|atrav[ée]s d[aeo]s?|atrav[ée]s de|com o aux[íi]lio|a partir d[aeo]s?|por intermédio)/iu,
+  finalidade: /(a fim de|com o intuito de|com o objetivo de|com a finalidade de|para que|de modo a|de forma a|de maneira a|visando|objetivando|com o prop[óo]sito de|com vistas a)/iu,
+  detalhe: /(isto é|ou seja|por exemplo|tais como|a saber|bem como|inclusive|como (?:por|a|o|os|as|oficinas|campanhas)|além de|sendo que|de modo que|incluindo)/iu
+};
+const REP = [
+  /(segundo|de acordo com|conforme|para o (?:fil[óo]sofo|soci[óo]logo|historiador|autor|escritor))\s/iu,
+  /(constitui[çc][ãa]o|lei\s*(?:n[ºo°.]?\s*)?\d|lei maria da penha|estatuto|declara[çc][ãa]o universal|marco civil|agenda 2030|c[óo]digo (?:civil|penal)|lgpd)/iu,
+  /(fil[óo]sof[oa]|soci[óo]log[oa]|historiador|antrop[óo]log[oa]|escritor|obra |livro |document[aá]rio|filme )/iu,
+  /(hannah arendt|bauman|paulo freire|machado de assis|graciliano|carolina maria|foucault|marx|kant|rousseau|hobbes|locke|durkheim|weber|bourdieu|sartre|arist[óo]teles|plat[ãa]o|s[óo]crates|montesquieu|pierre l[ée]vy|milton santos|darcy ribeiro)/iu,
+  /(?<![\d])(1[5-9]\d\d|20[0-2]\d)(?![\d])/u,
+  /(revolu[çc][ãa]o (?:industrial|francesa)|ditadura|escravid[ãa]o|abolição|segunda guerra|idade m[ée]dia|iluminismo)/iu
+];
+function analyze(text, tema) {
+  const P = st.params;
+  const t = text.replace(/ /g, ' ');
+  const m = measure(t);
+  const paras = splitParas(t);
+  const sents = splitSents(t);
+  const toks = t.toLowerCase().match(/[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*/gu) || [];
+  const a = { m, paras, sents, words: m.words, chars: t.length, charsNS: t.replace(/\s/g, '').length };
+  a.lines = Math.ceil(m.words / Math.max(1, num(P.wpl, 10)));
+  a.avgSent = sents.length ? +(m.words / sents.length).toFixed(1) : 0;
+  a.longSents = sents.filter(s => (s.match(/\S+/g) || []).length > 45).length;
+  a.diversity = toks.length ? +(new Set(toks).size / toks.length).toFixed(2) : 0;
+  // repetições
+  const freq = new Map();
+  toks.forEach(w => { if (w.length >= 5 && !STOP.has(w)) freq.set(w, (freq.get(w) || 0) + 1); });
+  a.repeated = [...freq.entries()].filter(([, n]) => n >= Math.max(2, num(P.repeatMin, 4))).sort((x, y) => y[1] - x[1]).slice(0, 12);
+  // conectivos
+  const conn = [];
+  const cats = new Set();
+  st.conectivos.forEach(c => {
+    if (!c.termo) return;
+    const n = (t.match(termRe(c.termo)) || []).length;
+    if (n) { conn.push({ termo: c.termo, cat: c.categoria || '', n }); cats.add(c.categoria || '—'); }
+  });
+  conn.sort((x, y) => y.n - x.n);
+  a.conn = conn; a.connTotal = conn.reduce((s, c) => s + c.n, 0); a.connCats = cats.size;
+  a.overused = conn.filter(c => c.n > 2);
+  let open = 0;
+  paras.slice(1).forEach(p => { if (st.conectivos.some(c => c.termo && openerRe(c.termo).test(p))) open++; });
+  a.openers = open; a.openersRatio = paras.length > 1 ? open / (paras.length - 1) : 0;
+  // armadilhas
+  const traps = [];
+  st.armadilhas.forEach(x => {
+    if (!x.padrao) return;
+    const n = (t.match(termRe(x.padrao)) || []).length;
+    if (n) traps.push({ padrao: x.padrao, tipo: x.tipo || 'informal', sug: x.sugestao || '', n });
+  });
+  a.traps = traps;
+  const sumT = tipo => traps.filter(x => x.tipo === tipo).reduce((s, x) => s + x.n, 0);
+  a.cnt = { informal: sumT('informal'), cliche: sumT('cliche'), erro: sumT('erro'), pessoal: sumT('pessoal') };
+  // proposta
+  const last = paras.length > 1 ? paras[paras.length - 1] : t;
+  a.prop = {};
+  Object.keys(PROP).forEach(k => { const mm = last.match(PROP[k]); a.prop[k] = mm ? mm[0] : null; });
+  a.propCount = Object.values(a.prop).filter(Boolean).length;
+  // retomada da tese
+  const k1 = paras.length > 1 ? kw(paras[0]) : new Set(), k2 = paras.length > 1 ? kw(last) : new Set();
+  a.shared = [...k1].filter(w => k2.has(w));
+  // repertório
+  a.rep = REP.reduce((s, r) => s + (r.test(t) ? 1 : 0), 0);
+  // tema
+  a.temaHit = null;
+  if (tema && tema.trim()) { const tk = [...kw(tema)]; if (tk.length) { const tl = t.toLowerCase(); a.temaHit = tk.filter(w => tl.includes(w.slice(0, Math.max(5, w.length - 2)))).length / tk.length; } }
+  // checagens
+  const chk = [], add = (s, label, detail) => chk.push({ s, label, detail });
+  const minL = num(P.minLines, 7), maxL = num(P.maxLines, 30);
+  add(a.words === 0 ? 'bad' : a.lines < minL ? 'bad' : a.lines > maxL ? 'warn' : 'ok', 'Extensão', `Estimativa de ${a.lines} linhas (${P.wpl} palavras/linha). Faixa configurada: ${minL} a ${maxL}.`);
+  add(paras.length >= 4 && paras.length <= 5 ? 'ok' : paras.length === 3 || paras.length === 6 ? 'warn' : 'bad', 'Parágrafos', `${paras.length} parágrafo(s). Modelo recomendado: 4 (introdução, 2 de desenvolvimento, conclusão).`);
+  add(paras.length >= 4 && sents.length >= 8 ? 'ok' : sents.length >= 5 ? 'warn' : 'bad', 'Desenvolvimento dos argumentos', `${sents.length} períodos no total. Desenvolva pelo menos 2 argumentos com explicação e repertório.`);
+  add(a.propCount >= 4 ? 'ok' : a.propCount >= 3 ? 'warn' : 'bad', 'Proposta de intervenção', `Indícios de ${a.propCount}/5 elementos no último parágrafo (agente, ação, meio, finalidade, detalhamento).`);
+  add(a.shared.length >= 2 ? 'ok' : a.shared.length === 1 ? 'warn' : 'bad', 'Retomada da tese', a.shared.length ? `Palavras-chave em comum entre introdução e conclusão: ${a.shared.slice(0, 6).join(', ')}.` : 'A conclusão não retoma palavras-chave da introdução.');
+  add(a.rep >= 2 ? 'ok' : a.rep === 1 ? 'warn' : 'bad', 'Repertório sociocultural', a.rep ? `${a.rep} tipo(s) de indício (citação, lei, autor, data, fato histórico). Verifique se é verdadeiro e pertinente.` : 'Nenhum indício de repertório (citação, lei, autor, fato histórico).');
+  add(a.connCats >= 4 && a.openersRatio >= 0.6 ? 'ok' : a.connCats >= 3 ? 'warn' : 'bad', 'Variedade de conectivos', `${a.connTotal} conectivos de ${a.connCats} categoria(s); ${a.openers}/${Math.max(0, paras.length - 1)} parágrafos (após o primeiro) iniciam com articulador.`);
+  add(a.overused.length ? 'warn' : 'ok', 'Repetição de conectivos', a.overused.length ? 'Muito repetidos: ' + a.overused.map(c => `${c.termo} (${c.n}×)`).join(', ') : 'Nenhum conectivo usado mais de 2 vezes.');
+  add(a.cnt.pessoal ? 'bad' : 'ok', 'Impessoalidade', a.cnt.pessoal ? `${a.cnt.pessoal} marca(s) de primeira pessoa/opinião pessoal.` : 'Sem marcas de primeira pessoa do banco de armadilhas.');
+  add(a.cnt.informal ? 'bad' : 'ok', 'Registro formal', a.cnt.informal ? `${a.cnt.informal} ocorrência(s) de gíria/coloquialismo/generalização.` : 'Sem coloquialismos do banco de armadilhas.');
+  add(a.cnt.cliche ? 'warn' : 'ok', 'Clichês', a.cnt.cliche ? `${a.cnt.cliche} clichê(s) detectado(s).` : 'Sem clichês do banco.');
+  add(a.cnt.erro ? 'bad' : 'ok', 'Erros e vícios conhecidos', a.cnt.erro ? `${a.cnt.erro} ocorrência(s) de erro/vício do banco.` : 'Nenhum erro conhecido do banco.');
+  add(a.repeated.length > 3 ? 'warn' : 'ok', 'Repetição de palavras', a.repeated.length ? 'Mais repetidas: ' + a.repeated.slice(0, 5).map(([w, n]) => `${w} (${n}×)`).join(', ') : 'Sem repetição excessiva de palavras.');
+  add(a.longSents ? 'warn' : a.avgSent >= 10 && a.avgSent <= 32 ? 'ok' : a.words ? 'warn' : 'bad', 'Tamanho dos períodos', `Média de ${a.avgSent} palavras por período${a.longSents ? '; ' + a.longSents + ' período(s) com mais de 45 palavras' : ''}.`);
+  add(m.commas === 0 && sents.length > 3 ? 'bad' : 'ok', 'Pontuação', `${m.commas} vírgula(s), ${m.semis} ponto(s) e vírgula, ${m.quest} interrogação(ões), ${m.excl} exclamação(ões).` + (m.excl > 0 ? ' Evite exclamações em texto dissertativo.' : ''));
+  if (a.temaHit != null) add(a.temaHit >= 0.6 ? 'ok' : a.temaHit >= 0.3 ? 'warn' : 'bad', 'Aderência ao tema', `${Math.round(a.temaHit * 100)}% das palavras-chave do tema aparecem no texto.`);
+  a.checks = chk;
+  // indicadores (orientativos)
+  const lvl = n => clamp(Math.round(n), 0, 5) * 40;
+  const dem = a.cnt.erro * 2 + a.cnt.informal + a.cnt.cliche * 0.5 + a.cnt.pessoal * 0.5 + (m.commas === 0 && sents.length > 4 ? 1 : 0);
+  const ind = {};
+  ind.c1 = a.words < 30 ? 0 : lvl(5 - Math.ceil(dem / 2));
+  ind.c2 = a.words < 30 ? 0 : lvl((a.lines >= minL && a.lines <= maxL ? 1 : 0) + (paras.length >= 4 ? 1 : 0) + (a.rep >= 1 ? 1 : 0) + (a.rep >= 2 ? 1 : 0) + ((a.temaHit != null ? a.temaHit >= 0.5 : a.words >= 150) ? 1 : 0));
+  ind.c3 = a.words < 30 ? 0 : lvl((paras.length >= 4 ? 1 : 0) + (a.shared.length >= 2 ? 1 : 0) + (paras.length >= 4 ? 1 : 0) + (a.words / Math.max(1, paras.length) >= 40 && a.words / Math.max(1, paras.length) <= 120 ? 1 : 0) + (a.diversity >= 0.45 && a.repeated.length <= 3 ? 1 : 0));
+  ind.c4 = a.words < 30 ? 0 : lvl((a.connCats >= 4 ? 1 : 0) + (a.openersRatio >= 0.6 ? 1 : 0) + (a.overused.length === 0 ? 1 : 0) + (a.repeated.length <= 3 ? 1 : 0) + (a.connTotal >= 6 ? 1 : 0));
+  ind.c5 = a.words < 30 ? 0 : lvl(a.propCount);
+  a.ind = ind; a.indTotal = ind.c1 + ind.c2 + ind.c3 + ind.c4 + ind.c5;
+  return a;
+}
+function buildMap(text, a) {
+  const cand = [];
+  const grab = (re, cls) => { for (const mm of text.matchAll(re)) cand.push([mm.index, mm.index + mm[0].length, cls]); };
+  st.armadilhas.forEach(x => { if (x.padrao) grab(new RegExp(termRe(x.padrao).source, 'giu'), x.tipo || 'informal'); });
+  const rep = new Set(a.repeated.map(r => r[0]));
+  if (rep.size) for (const mm of text.matchAll(/[\p{L}]+/gu)) if (rep.has(mm[0].toLowerCase())) cand.push([mm.index, mm.index + mm[0].length, 'r']);
+  st.conectivos.forEach(c => { if (c.termo) grab(new RegExp(termRe(c.termo).source, 'giu'), 'c'); });
+  const acc = [];
+  cand.forEach(r => { if (!acc.some(q => r[0] < q[1] && r[1] > q[0])) acc.push(r); });
+  acc.sort((x, y) => x[0] - y[0]);
+  let out = '', pos = 0;
+  acc.forEach(([s, e, c]) => { out += esc(text.slice(pos, s)) + `<mark class="${c}">${esc(text.slice(s, e))}</mark>`; pos = e; });
+  return out + esc(text.slice(pos));
+}
+const TIPOS = { informal: 'Coloquial', cliche: 'Clichê', erro: 'Erro/vício', pessoal: '1ª pessoa' };
+function analysisHTML(a, text) {
+  const P = st.params;
+  const inRange = a.lines >= num(P.minLines, 7) && a.lines <= num(P.maxLines, 30);
+  const sc = { ok: '✓', warn: '!', bad: '✕' };
+  const comp = [['C1', 'Norma culta', a.ind.c1], ['C2', 'Tema e repertório', a.ind.c2], ['C3', 'Projeto de texto', a.ind.c3], ['C4', 'Coesão', a.ind.c4], ['C5', 'Proposta', a.ind.c5]];
+  return `
+  <div class="metrics">
+    <div class="metric"><b>${a.words}</b><span>palavras</span></div>
+    <div class="metric ${a.words ? (inRange ? 'ok' : 'bad') : ''}"><b>${a.lines}</b><span>linhas estimadas</span></div>
+    <div class="metric"><b>${a.paras.length}</b><span>parágrafos</span></div>
+    <div class="metric"><b>${a.sents.length}</b><span>períodos</span></div>
+    <div class="metric"><b>${a.avgSent}</b><span>palavras/período</span></div>
+    <div class="metric"><b>${a.m.commas}</b><span>vírgulas</span></div>
+    <div class="metric"><b>${a.chars}</b><span>caracteres (${a.charsNS} sem espaço)</span></div>
+    <div class="metric"><b>${a.diversity}</b><span>diversidade lexical</span></div>
+  </div>
+  <h3 style="margin-top:1rem">Diagnóstico</h3>
+  <ul class="checks">${a.checks.map(c => `<li><span class="dot ${c.s}" aria-label="${c.s}">${sc[c.s]}</span><div><b>${esc(c.label)}</b><div class="small muted">${esc(c.detail)}</div></div></li>`).join('')}</ul>
+  <h3 style="margin-top:1rem">Proposta de intervenção (indícios no último parágrafo)</h3>
+  <div class="chips">${[['agente', 'Agente'], ['acao', 'Ação'], ['meio', 'Meio/modo'], ['finalidade', 'Finalidade'], ['detalhe', 'Detalhamento']].map(([k, l]) => `<span class="pill ${a.prop[k] ? 'ok' : 'bad'}" title="${esc(a.prop[k] || 'não encontrado')}">${a.prop[k] ? '✓' : '✕'} ${l}${a.prop[k] ? ': “' + esc(a.prop[k]) + '”' : ''}</span>`).join('')}</div>
+  <h3 style="margin-top:1rem">Conectivos usados</h3>
+  ${a.conn.length ? `<div class="chips">${a.conn.map(c => `<span class="chip">${esc(c.termo)} ×${c.n} <span class="muted">· ${esc(c.cat)}</span></span>`).join('')}</div>` : '<p class="muted small">Nenhum conectivo do banco foi encontrado.</p>'}
+  <h3 style="margin-top:1rem">Armadilhas encontradas</h3>
+  ${a.traps.length ? `<div class="tablewrap"><table><thead><tr><th>Trecho</th><th>Tipo</th><th>Vezes</th><th>Sugestão</th></tr></thead><tbody>${a.traps.map(x => `<tr><td><mark class="${esc(x.tipo)}">${esc(x.padrao)}</mark></td><td>${esc(TIPOS[x.tipo] || x.tipo)}</td><td>${x.n}</td><td>${esc(x.sug)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted small">Nenhuma armadilha do banco encontrada.</p>'}
+  <h3 style="margin-top:1rem">Indicadores automáticos (orientativos)</h3>
+  ${comp.map(([k, l, v]) => `<div class="comp"><b>${k}</b><div><div class="small">${l}</div><div class="bar"><i style="width:${v / 2}%"></i></div></div><b>${v}</b></div>`).join('')}
+  <div class="row" style="justify-content:space-between;margin-top:.4rem"><b>Total indicativo: ${a.indTotal} / 1000</b><button class="btn small" data-act="lab-use-ind">Usar como ponto de partida na autoavaliação</button></div>
+  <p class="small muted">Heurística baseada em contagens (não lê o sentido do texto): ela não substitui a avaliação de um professor ou corretor, nem prevê nota real em exame.</p>
+  ${P.highlight && text.trim() ? `<h3 style="margin-top:1rem">Mapa do texto</h3>
+   <div class="legend"><mark class="c">conectivo</mark><mark class="r">palavra repetida</mark><mark class="informal">coloquial</mark><mark class="cliche">clichê</mark><mark class="erro">erro/vício</mark><mark class="pessoal">1ª pessoa</mark></div>
+   <div class="textmap">${buildMap(text, a)}</div>` : ''}`;
+}
+
+/* ---------------------------------------------------------- laboratório */
+let lastAnalysis = null, lastClear = null;
+const timer = { left: null, running: false, iv: null };
+function timerReset() { clearInterval(timer.iv); timer.running = false; timer.left = num(st.params.timerMin, 60) * 60; paintTimer(); }
+function paintTimer() {
+  const el = $('#timerBox'); if (!el) return;
+  if (timer.left == null) timer.left = num(st.params.timerMin, 60) * 60;
+  const s = Math.max(0, timer.left), mm = String(Math.floor(s / 60)).padStart(2, '0'), ss = String(s % 60).padStart(2, '0');
+  el.textContent = mm + ':' + ss; el.classList.toggle('low', s <= 300 && (timer.running || s === 0));
+  const b = $('#btnTimer'); if (b) b.textContent = timer.running ? '⏸ Pausar' : '▶ Iniciar cronômetro';
+}
+function timerToggle() {
+  if (timer.left == null) timer.left = num(st.params.timerMin, 60) * 60;
+  if (timer.running) { clearInterval(timer.iv); timer.running = false; }
+  else {
+    if (timer.left <= 0) timer.left = num(st.params.timerMin, 60) * 60;
+    timer.running = true;
+    timer.iv = setInterval(() => {
+      timer.left--;
+      if (timer.left === 300) toast('Restam 5 minutos: comece a revisar!');
+      if (timer.left <= 0) { clearInterval(timer.iv); timer.running = false; timer.left = 0; toast('Tempo esgotado!', 'err'); }
+      paintTimer();
+    }, 1000);
+  }
+  paintTimer();
+}
+const TEMPLATE = `Introdução: contextualização (repertório) + problematização + tese.
+
+Desenvolvimento 1: tópico frasal + argumento + repertório + fechamento.
+
+Desenvolvimento 2: tópico frasal + argumento + repertório + fechamento.
+
+Conclusão: retomada da tese + proposta (agente, ação, meio, finalidade e detalhamento).`;
+function autoTotal() { const x = st.draft.auto; return x ? Object.values(x).reduce((a, b) => a + num(b, 0), 0) : 0; }
+function runAnalysis() {
+  const d = st.draft;
+  lastAnalysis = analyze(d.texto || '', d.tema || '');
+  const out = $('#labOut'); if (out) out.innerHTML = d.texto.trim() ? analysisHTML(lastAnalysis, d.texto) : '<div class="empty">Escreva ou cole um texto à esquerda: a análise aparece aqui em tempo real.</div>';
+  const w = $('#labCount'); if (w) w.textContent = `${lastAnalysis.words} palavras · ~${lastAnalysis.lines} linhas · ${lastAnalysis.paras.length} parágrafo(s)`;
+}
+const runAnalysisSoon = debounce(runAnalysis, 250);
+const COMPS = [['c1', 'C1 — Norma culta'], ['c2', 'C2 — Tema e repertório'], ['c3', 'C3 — Projeto de texto'], ['c4', 'C4 — Coesão'], ['c5', 'C5 — Proposta']];
+VIEWS.lab = v => {
+  const d = st.draft;
+  const auto = d.auto || { c1: 0, c2: 0, c3: 0, c4: 0, c5: 0 };
+  v.innerHTML = `<div class="split">
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Laboratório de redação</h2>
+      <div class="row"><span class="timer" id="timerBox">--:--</span><button class="btn small" id="btnTimer" data-act="timer-toggle">▶ Iniciar cronômetro</button><button class="btn small" data-act="timer-reset">↺</button></div></div>
+    ${d.editingId ? '<p class="small"><span class="pill warn">Editando redação salva</span> Use “Salvar” para atualizar ou “Salvar como nova”.</p>' : ''}
+    <label for="labTitle">Título</label><input type="text" id="labTitle" value="${esc(d.titulo)}" placeholder="Ex.: Simulado 1 — desinformação">
+    <label for="labTema">Tema</label><input type="text" id="labTema" list="dlTemas" value="${esc(d.tema)}" placeholder="Escolha da lista ou digite o tema livre">
+    <datalist id="dlTemas">${st.temas.map(t => `<option value="${esc(t.titulo)}"></option>`).join('')}</datalist>
+    <label for="labText">Texto</label>
+    <textarea id="labText" class="editor" spellcheck="true" lang="pt-BR" placeholder="Escreva sua redação aqui…">${esc(d.texto)}</textarea>
+    <div class="row small muted" style="justify-content:space-between;margin-top:.3rem"><span id="labCount"></span><span>Ctrl+S salva na biblioteca</span></div>
+    <div class="row" style="margin-top:.6rem">
+      <button class="btn primary" data-act="lab-save">💾 Salvar</button>
+      ${d.editingId ? '<button class="btn" data-act="lab-save-new">Salvar como nova</button>' : ''}
+      <button class="btn" data-act="lab-new">＋ Nova</button>
+      <button class="btn" data-act="lab-clear">🧹 Limpar texto</button>
+      ${lastClear ? '<button class="btn" data-act="lab-undo-clear">↶ Desfazer limpeza</button>' : ''}
+      <button class="btn" data-act="lab-field-clear">Limpar título/tema</button>
+    </div>
+    <div class="row" style="margin-top:.5rem">
+      <button class="btn small" data-act="lab-template">Inserir esqueleto</button>
+      <button class="btn small" data-act="tema-random">🎲 Sortear tema</button>
+      <button class="btn small" data-act="lab-export">⬇ .txt</button>
+      <button class="btn small" data-act="lab-copy">Copiar</button>
+      <button class="btn small" data-act="lab-print">🖨 Relatório</button>
+    </div>
+    <h3 style="margin-top:1.2rem">Autoavaliação (5 competências)</h3>
+    <p class="small muted">Atribua de 0 a 200 (de 40 em 40) a cada competência, como numa grade de correção.</p>
+    ${COMPS.map(([k, l]) => `<div class="comp" style="grid-template-columns:minmax(120px,160px) minmax(0,1fr) 3rem"><label for="r_${k}" style="margin:0">${l}</label><input type="range" id="r_${k}" min="0" max="200" step="40" value="${auto[k]}" data-comp="${k}"><b id="v_${k}">${auto[k]}</b></div>`).join('')}
+    <div class="row" style="justify-content:space-between"><b>Total: <span id="autoTotal">${Object.values(auto).reduce((a, b) => a + b, 0)}</span> / 1000</b><button class="btn small" data-act="lab-auto-clear">Zerar autoavaliação</button></div>
+  </div>
+  <div class="card" id="labOut" aria-live="polite"></div></div>`;
+  if (timer.left == null) timer.left = num(st.params.timerMin, 60) * 60;
+  paintTimer(); runAnalysis();
+};
+function labGather() {
+  const d = st.draft;
+  return { titulo: (d.titulo || '').trim() || 'Redação ' + new Date().toLocaleDateString('pt-BR'), tema: d.tema || '', texto: d.texto || '', auto: d.auto ? clone(d.auto) : null };
+}
+function labSave(asNew) {
+  const d = st.draft;
+  if (!d.texto.trim()) { toast('Escreva algo antes de salvar.', 'err'); return; }
+  const a = lastAnalysis || analyze(d.texto, d.tema);
+  const g = labGather();
+  const stats = { words: a.words, lines: a.lines, paras: a.paras.length, ind: a.indTotal };
+  const now = Date.now();
+  const ex = !asNew && d.editingId ? st.redacoes.find(r => r.id === d.editingId) : null;
+  if (ex) { Object.assign(ex, g, { stats, atualizado: now }); toast('Redação atualizada.'); }
+  else { const r = Object.assign({ id: uid(), criado: now, atualizado: now, stats }, g); st.redacoes.push(r); d.editingId = r.id; toast('Redação salva na biblioteca.'); }
+  commit(); render();
+}
+
+/* ------------------------------------------------------------ redações */
+let essayQ = '';
+function essayListHTML() {
+  const q = essayQ.toLowerCase();
+  const list = st.redacoes.filter(r => !q || (r.titulo + ' ' + r.tema + ' ' + r.texto).toLowerCase().includes(q)).sort((a, b) => b.atualizado - a.atualizado);
+  if (!list.length) return `<div class="empty">${st.redacoes.length ? 'Nada encontrado.' : 'Você ainda não salvou redações.'}</div>`;
+  return list.map(r => { const sc = essayScore(r); return `<div class="item"><div class="body"><b>${esc(r.titulo)}</b> ${sc != null ? `<span class="pill ${r.auto ? 'ok' : ''}">${sc}${r.auto ? ' (autoavaliação)' : ' (indicador)'}</span>` : ''}
+    <div class="small muted">${esc(r.tema || 'tema livre')} · ${r.stats ? r.stats.words : 0} palavras · ${r.stats ? r.stats.lines : 0} linhas · ${fmtDate(r.atualizado)}</div>
+    <div class="small">${esc((r.texto || '').slice(0, 160))}${(r.texto || '').length > 160 ? '…' : ''}</div></div>
+    <div class="acts"><button class="btn small" data-act="essay-open" data-id="${r.id}">Abrir</button><button class="btn small" data-act="essay-dup" data-id="${r.id}">Duplicar</button><button class="btn small" data-act="essay-export" data-id="${r.id}">.txt</button><button class="btn small danger" data-act="essay-del" data-id="${r.id}">Excluir</button></div></div>`; }).join('');
+}
+VIEWS.redacoes = v => {
+  v.innerHTML = `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Biblioteca de redações</h2>
+    <div class="row"><button class="btn primary" data-act="lab-new">＋ Nova redação</button><button class="btn danger" data-act="essay-delall">Excluir todas</button></div></div>
+    <label for="essaySearch">Buscar</label><input type="search" id="essaySearch" value="${esc(essayQ)}" placeholder="título, tema ou trecho">
+    <div id="essayList" style="margin-top:.6rem">${essayListHTML()}</div></div>`;
+};
+
+/* ---------------------------------------------------------------- quiz */
+let quiz = null;
+function allQuestions() {
+  const b = DATA.quiz.map((q, i) => ({ id: 'b' + i, aula: q.aula, q: q.q, opts: q.opts, ans: q.ans, exp: q.exp, own: false }));
+  const c = st.questoes.map(q => ({ id: q.id, aula: num(q.aula, 0), q: q.q, opts: [q.a, q.b, q.c, q.d], ans: num(q.ans, 0), exp: q.exp || '', own: true }));
+  return { b, c };
+}
+VIEWS.quiz = v => {
+  const best = st.quizHist.length ? Math.max(...st.quizHist.map(h => Math.round(h.hits / h.total * 100))) : null;
+  if (!quiz) {
+    const { b, c } = allQuestions();
+    v.innerHTML = `<div class="split"><div class="card"><h2>Quiz de redação</h2><p class="muted">${b.length} questões do curso + ${c.length} suas (cadastre em Bancos → Questões).</p>
+      <label for="qzAula">Aula</label><select id="qzAula"><option value="0">Todas as aulas</option>${DATA.lessons.map(l => `<option value="${l.id}">Aula ${l.id} — ${esc(l.titulo)}</option>`).join('')}</select>
+      <label for="qzN">Quantidade</label><select id="qzN"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option><option value="999">Todas</option></select>
+      <label class="inline" style="margin-top:.6rem"><input type="checkbox" id="qzOwn" checked> incluir minhas questões</label><br>
+      <label class="inline" style="margin-top:.3rem"><input type="checkbox" id="qzShuf" checked> embaralhar</label>
+      <div class="row" style="margin-top:1rem"><button class="btn primary" data-act="quiz-start">Começar quiz</button></div></div>
+      <div class="card"><h3>Histórico ${best != null ? `<span class="pill ok">melhor ${best}%</span>` : ''}</h3>
+      ${st.quizHist.length ? st.quizHist.slice().reverse().slice(0, 10).map(h => `<div class="item"><div class="body">${fmtDate(h.ts)} · ${h.aula ? 'Aula ' + h.aula : 'Todas'}</div><div class="acts"><b>${h.hits}/${h.total}</b> <span class="pill">${Math.round(h.hits / h.total * 100)}%</span></div></div>`).join('') + '<div class="row" style="margin-top:.6rem"><button class="btn small danger" data-act="quiz-hist-clear">Limpar histórico</button></div>' : '<div class="empty">Sem tentativas ainda.</div>'}</div></div>`;
+    return;
+  }
+  if (quiz.done) {
+    const hits = quiz.ans.filter((a, i) => a === quiz.qs[i].ans).length, pct = Math.round(hits / quiz.qs.length * 100);
+    const wrong = quiz.qs.map((q, i) => ({ q, a: quiz.ans[i] })).filter(x => x.a !== x.q.ans);
+    v.innerHTML = `<div class="card"><h2>Resultado: ${hits}/${quiz.qs.length} (${pct}%)</h2><div class="bar"><i style="width:${pct}%"></i></div>
+      <p>${pct >= 80 ? 'Excelente domínio!' : pct >= 60 ? 'Bom resultado; revise os pontos abaixo.' : 'Vale reler as aulas indicadas e tentar de novo.'}</p>
+      ${wrong.length ? '<h3>Para revisar</h3>' + wrong.map(x => `<div class="item"><div class="body"><b>${esc(x.q.q)}</b><div class="small">Sua resposta: ${esc(x.q.opts[x.a] ?? '—')}</div><div class="small" style="color:var(--ok)">Correta: ${esc(x.q.opts[x.q.ans])}</div><div class="small muted">${esc(x.q.exp)}</div></div><div class="acts">${x.q.aula ? `<button class="btn small" data-act="lesson-open" data-id="${x.q.aula}">Aula ${x.q.aula}</button>` : ''}</div></div>`).join('') : '<p class="pill ok">Sem erros!</p>'}
+      <div class="row" style="margin-top:1rem"><button class="btn primary" data-act="quiz-restart">Novo quiz</button></div></div>`;
+    return;
+  }
+  const q = quiz.qs[quiz.i], ans = quiz.ans[quiz.i], answered = ans !== undefined;
+  v.innerHTML = `<div class="card"><div class="row" style="justify-content:space-between"><b>Questão ${quiz.i + 1} de ${quiz.qs.length}</b><span class="pill">${q.aula ? 'Aula ' + q.aula : 'Geral'}${q.own ? ' · minha' : ''}</span></div>
+    <div class="bar" style="margin:.5rem 0"><i style="width:${(quiz.i + (answered ? 1 : 0)) / quiz.qs.length * 100}%"></i></div>
+    <h3>${esc(q.q)}</h3>
+    ${q.opts.map((o, i) => `<button class="opt ${answered ? (i === q.ans ? 'right' : i === ans ? 'wrong' : '') : ''}" data-act="quiz-pick" data-i="${i}" ${answered ? 'disabled' : ''}>${'ABCD'[i]}) ${esc(o)}</button>`).join('')}
+    ${answered ? `<div class="callout ${ans === q.ans ? '' : 'warn'}"><b class="t">${ans === q.ans ? 'Correto!' : 'Não foi dessa vez'}</b>${esc(q.exp)}</div>
+      <div class="row end"><button class="btn primary" data-act="quiz-next">${quiz.i + 1 < quiz.qs.length ? 'Próxima →' : 'Ver resultado'}</button></div>` : ''}
+    <div class="row" style="margin-top:.6rem"><button class="btn small" data-act="quiz-restart">Abandonar quiz</button></div></div>`;
+};
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* -------------------------------------------------------------- bancos */
+const EIXOS = ['Educação', 'Tecnologia', 'Meio ambiente', 'Saúde', 'Sociedade', 'Trabalho', 'Cultura', 'Outro'];
+const CATS = ['Adição', 'Oposição', 'Concessão', 'Causa', 'Consequência', 'Conclusão', 'Explicação', 'Exemplificação', 'Finalidade', 'Meio', 'Condição', 'Comparação', 'Sequência', 'Ênfase', 'Outro'];
+const F = (n, l, t, req, o) => ({ n, l, t: t || 'text', req: !!req, o });
+const BANKS = {
+  temas: { label: 'Temas', key: 'temas', fields: [F('titulo', 'Tema', 'text', 1), F('eixo', 'Eixo', 'select', 0, EIXOS), F('nota', 'Observações', 'textarea')], line: r => `<b>${esc(r.titulo)}</b> <span class="pill">${esc(r.eixo || '—')}</span>${r.nota ? `<div class="small muted">${esc(r.nota)}</div>` : ''}`, extra: r => `<button class="btn small" data-act="tema-use" data-id="${r.id}">Usar no Lab</button>`, def: () => clone(DATA.temas) },
+  conectivos: { label: 'Conectivos', key: 'conectivos', fields: [F('termo', 'Conectivo / expressão', 'text', 1), F('categoria', 'Categoria', 'select', 0, CATS), F('funcao', 'Função', 'text'), F('exemplo', 'Exemplo', 'textarea')], line: r => `<b>${esc(r.termo)}</b> <span class="pill">${esc(r.categoria || '—')}</span><div class="small muted">${esc(r.funcao || '')}</div><div class="small"><em>${esc(r.exemplo || '')}</em></div>`, def: () => clone(DATA.conectivos) },
+  armadilhas: { label: 'Armadilhas', key: 'armadilhas', fields: [F('padrao', 'Trecho a detectar', 'text', 1), F('tipo', 'Tipo', 'select', 1, ['informal', 'cliche', 'erro', 'pessoal']), F('sugestao', 'Sugestão de correção', 'text')], line: r => `<mark class="${esc(r.tipo)}">${esc(r.padrao)}</mark> <span class="pill">${esc(TIPOS[r.tipo] || r.tipo)}</span><div class="small muted">${esc(r.sugestao || '')}</div>`, def: () => clone(DATA.armadilhas) },
+  glossario: { label: 'Glossário', key: 'glossario', fields: [F('termo', 'Termo', 'text', 1), F('def', 'Definição', 'textarea', 1)], line: r => `<b>${esc(r.termo)}</b><div class="small">${esc(r.def)}</div>`, def: () => clone(DATA.glossario) },
+  repertorios: { label: 'Repertórios', key: 'repertorios', fields: [F('titulo', 'Repertório', 'text', 1), F('tipo', 'Tipo', 'select', 0, ['Legislação', 'Documento', 'Filosofia', 'Sociologia', 'Educação', 'Literatura', 'Fato histórico', 'Dado/pesquisa', 'Outro']), F('uso', 'Como usar', 'textarea'), F('eixo', 'Temas relacionados', 'text')], line: r => `<b>${esc(r.titulo)}</b> <span class="pill">${esc(r.tipo || '—')}</span><div class="small">${esc(r.uso || '')}</div><div class="small muted">${esc(r.eixo || '')}</div>`, def: () => clone(DATA.repertorios) },
+  questoes: { label: 'Questões', key: 'questoes', fields: [F('aula', 'Aula', 'select', 0, DATA.lessons.map(l => String(l.id))), F('q', 'Enunciado', 'textarea', 1), F('a', 'Alternativa A', 'text', 1), F('b', 'Alternativa B', 'text', 1), F('c', 'Alternativa C', 'text', 1), F('d', 'Alternativa D', 'text', 1), F('ans', 'Correta', 'select', 1, ['0', '1', '2', '3'], ['A', 'B', 'C', 'D']), F('exp', 'Explicação', 'textarea')], line: r => `<b>${esc(r.q)}</b> <span class="pill">Aula ${esc(r.aula || '—')}</span><div class="small">A) ${esc(r.a)} · B) ${esc(r.b)} · C) ${esc(r.c)} · D) ${esc(r.d)}</div><div class="small muted">Correta: ${'ABCD'[num(r.ans, 0)] || '?'}</div>`, def: null }
+};
+const crud = { bank: 'temas', editId: null, q: '' };
+function fieldHTML(f, val) {
+  const id = 'f_' + f.n;
+  const lab = `<label for="${id}">${esc(f.l)}${f.req ? ' *' : ''}</label>`;
+  if (f.t === 'textarea') return lab + `<textarea id="${id}" rows="3">${esc(val)}</textarea>`;
+  if (f.t === 'select') return lab + `<select id="${id}">${f.o.map((o, i) => `<option value="${esc(o)}" ${String(val) === String(o) ? 'selected' : ''}>${esc(f.names ? f.names[i] : o)}</option>`).join('')}</select>`;
+  return lab + `<input type="text" id="${id}" value="${esc(val)}">`;
+}
+// rótulos de select para "Correta"
+BANKS.questoes.fields.find(f => f.n === 'ans').names = ['A', 'B', 'C', 'D'];
+function crudListHTML() {
+  const B = BANKS[crud.bank], q = crud.q.toLowerCase();
+  const rows = st[B.key].filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
+  if (!rows.length) return `<div class="empty">${st[B.key].length ? 'Nada encontrado.' : 'Banco vazio.'}</div>`;
+  return rows.map(r => `<div class="item"><div class="body">${B.line(r)}</div><div class="acts">${B.extra ? B.extra(r) : ''}<button class="btn small" data-act="crud-edit" data-id="${r.id}">Editar</button><button class="btn small danger" data-act="crud-del" data-id="${r.id}">Excluir</button></div></div>`).join('');
+}
+VIEWS.bancos = v => {
+  const B = BANKS[crud.bank];
+  const cur = crud.editId ? st[B.key].find(r => r.id === crud.editId) : null;
+  if (crud.editId && !cur) crud.editId = null;
+  v.innerHTML = `<div class="sub" role="tablist">${Object.entries(BANKS).map(([k, b]) => `<button role="tab" aria-selected="${k === crud.bank}" data-act="crud-bank" data-bank="${k}">${b.label} (${st[b.key].length})</button>`).join('')}</div>
+  <div class="split">
+   <div class="card"><h3>${cur ? 'Editar item' : 'Novo item'} — ${B.label}</h3>
+     <form id="crudForm" onsubmit="return false">${B.fields.map(f => fieldHTML(f, cur ? cur[f.n] : (f.t === 'select' ? f.o[0] : ''))).join('')}</form>
+     <div class="row" style="margin-top:.8rem"><button class="btn primary" data-act="crud-save">${cur ? 'Atualizar' : 'Adicionar'}</button><button class="btn" data-act="crud-clear">Limpar campos</button>${cur ? '<button class="btn" data-act="crud-cancel">Cancelar edição</button>' : ''}</div></div>
+   <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Itens</h3>
+       <div class="row"><button class="btn small" data-act="crud-csv">⬇ CSV</button>${B.def ? '<button class="btn small" data-act="crud-defaults">Restaurar padrão</button>' : ''}<button class="btn small danger" data-act="crud-delall">Excluir todos</button></div></div>
+     <label for="crudSearch">Buscar</label><input type="search" id="crudSearch" value="${esc(crud.q)}">
+     <div id="crudList" style="margin-top:.5rem;max-height:70vh;overflow:auto">${crudListHTML()}</div></div></div>`;
+};
+function crudRead() {
+  const B = BANKS[crud.bank], o = {};
+  for (const f of B.fields) { const el = $('#f_' + f.n); o[f.n] = el ? el.value.trim() : ''; if (f.req && !o[f.n]) { toast(`Preencha o campo “${f.l}”.`, 'err'); if (el) el.focus(); return null; } }
+  return o;
+}
+
+/* ----------------------------------------------------------- checklist */
+function allChecklist() {
+  const g = DATA.checklist.map(x => ({ g: x.g, items: x.items }));
+  if (st.checklist.custom.length) g.push({ g: 'Meus itens', items: st.checklist.custom, custom: true });
+  return g;
+}
+function checklistProgress() {
+  const items = allChecklist().flatMap(g => g.items);
+  return { total: items.length, done: items.filter(i => st.checklist.checked[i.id]).length };
+}
+VIEWS.revisao = v => {
+  const p = checklistProgress(), pct = p.total ? Math.round(p.done / p.total * 100) : 0;
+  v.innerHTML = `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Checklist de revisão</h2><div class="row"><button class="btn small" data-act="chk-all">Marcar tudo</button><button class="btn small" data-act="chk-reset">Desmarcar tudo</button></div></div>
+    <p class="muted">Percorra a lista antes de entregar qualquer texto. Seu progresso fica salvo.</p><div class="bar"><i style="width:${pct}%"></i></div><p class="small">${p.done} de ${p.total} (${pct}%)</p>
+    ${allChecklist().map(g => `<h3>${esc(g.g)}</h3>${g.items.map(i => `<div class="item"><label class="inline"><input type="checkbox" data-chk="${i.id}" ${st.checklist.checked[i.id] ? 'checked' : ''}> ${esc(i.t)}</label>${g.custom ? `<button class="btn small danger" data-act="chk-del" data-id="${i.id}">Excluir</button>` : ''}</div>`).join('')}`).join('')}
+    <h3>Adicionar item próprio</h3><div class="row"><input type="text" id="chkNew" class="grow" placeholder="Ex.: Conferir se citei a lei corretamente"><button class="btn primary" data-act="chk-add">Adicionar</button></div></div>`;
+};
+
+/* ----------------------------------------------------------- parâmetros */
+VIEWS.params = v => {
+  const p = st.params;
+  const num_ = (k, l, min, max, step) => `<label for="p_${k}">${l}</label><input type="number" id="p_${k}" data-param="${k}" min="${min}" max="${max}" step="${step || 1}" value="${esc(p[k])}">`;
+  const chk = (k, l) => `<label class="inline" style="margin:.4rem 0"><input type="checkbox" data-param="${k}" ${p[k] ? 'checked' : ''}> ${l}</label><br>`;
+  v.innerHTML = `<div class="split"><div class="card"><h2>Parâmetros</h2>
+    <label for="p_theme">Tema visual</label><select id="p_theme" data-param="theme"><option value="auto" ${p.theme === 'auto' ? 'selected' : ''}>Automático (sistema)</option><option value="light" ${p.theme === 'light' ? 'selected' : ''}>Claro</option><option value="dark" ${p.theme === 'dark' ? 'selected' : ''}>Escuro</option></select>
+    <label for="p_fontSize">Tamanho da fonte: <b id="fsv">${p.fontSize}px</b></label><input type="range" id="p_fontSize" data-param="fontSize" min="13" max="22" value="${p.fontSize}">
+    ${chk('reduceMotion', 'Reduzir animações')}
+    <h3 style="margin-top:1rem">Análise de texto</h3>
+    ${num_('wpl', 'Palavras por linha (sua letra / folha)', 5, 20)}
+    ${num_('minLines', 'Mínimo de linhas', 1, 60)}
+    ${num_('maxLines', 'Máximo de linhas', 5, 80)}
+    ${num_('repeatMin', 'Repetições para alertar (palavra)', 2, 10)}
+    ${num_('timerMin', 'Tempo do cronômetro (min)', 5, 240)}
+    ${chk('highlight', 'Mostrar mapa de destaques do texto')}
+    <h3 style="margin-top:1rem">Segurança dos dados</h3>
+    ${chk('autoSnap', 'Criar pontos de restauração automáticos')}
+    ${num_('snapEvery', 'A cada N alterações', 2, 100)}
+    <div class="row" style="margin-top:1rem"><button class="btn danger" data-act="params-reset">Restaurar parâmetros padrão</button></div></div>
+   <div class="card"><h3>Dica</h3><p>Os limites de linhas e as palavras por linha servem para estimar o tamanho do texto <em>manuscrito</em>. Ajuste conforme o espaçamento da sua letra: escreva um parágrafo à mão, conte as palavras de uma linha média e informe aqui.</p></div></div>`;
+};
+
+/* ------------------------------------------------------------- backup */
+function bytesUsed() { try { return (store.get(KEY) || '').length + (store.get(SNAPKEY) || '').length; } catch (e) { return 0; } }
+VIEWS.backup = v => {
+  const snaps = getSnaps();
+  v.innerHTML = `<div class="split"><div>
+   <div class="card" style="margin-bottom:1rem"><h2>Backup</h2>
+    <p class="muted">Exporte tudo (progresso, redações, bancos, parâmetros) em um arquivo JSON. Guarde em local seguro: é a sua garantia contra limpeza do navegador.</p>
+    <div class="row"><button class="btn primary" data-act="bk-export">⬇ Exportar backup JSON</button><button class="btn" data-act="bk-import">⬆ Importar JSON…</button></div>
+    <div class="row" style="margin-top:.6rem"><label class="inline"><input type="radio" name="impMode" value="replace" checked> substituir tudo</label><label class="inline"><input type="radio" name="impMode" value="merge"> mesclar (adiciona o que falta)</label></div>
+    <p class="small muted">Armazenamento em uso: ${fmtBytes(bytesUsed())} · ${storageOK ? 'localStorage disponível' : '<b>localStorage indisponível — exporte backups!</b>'}</p></div>
+   <div class="card"><h2>Pontos de restauração</h2><div class="row"><button class="btn primary" data-act="snap-new">＋ Criar ponto agora</button></div>
+    ${snaps.length ? snaps.map(s => `<div class="item"><div class="body"><b>${fmtDate(s.ts)}</b> <span class="pill">${esc(s.label)}</span><div class="small muted">${fmtBytes(s.size)}</div></div><div class="acts"><button class="btn small" data-act="snap-restore" data-id="${s.id}">Restaurar</button><button class="btn small danger" data-act="snap-del" data-id="${s.id}">Excluir</button></div></div>`).join('') : '<div class="empty" style="margin-top:.6rem">Nenhum ponto criado.</div>'}</div></div>
+   <div class="card"><h2>Reset</h2><p class="muted">Ações destrutivas. Considere exportar um backup antes.</p>
+    <div class="row" style="flex-direction:column;align-items:stretch">
+     <button class="btn danger" data-act="reset-part" data-part="progress">Zerar progresso das aulas e anotações</button>
+     <button class="btn danger" data-act="reset-part" data-part="redacoes">Excluir todas as redações</button>
+     <button class="btn danger" data-act="reset-part" data-part="quiz">Limpar histórico e questões do quiz</button>
+     <button class="btn danger" data-act="reset-part" data-part="checklist">Zerar checklist</button>
+     <button class="btn danger" data-act="reset-part" data-part="bancos">Restaurar bancos padrão (temas, conectivos, armadilhas, glossário, repertórios)</button>
+     <button class="btn danger" data-act="reset-all" style="font-weight:800">⚠ RESET GERAL (apaga tudo)</button></div></div></div>`;
+};
+function mergeState(cur, inc) {
+  ['temas', 'conectivos', 'armadilhas', 'glossario', 'repertorios', 'questoes', 'redacoes'].forEach(k => {
+    const have = new Set(cur[k].map(x => x.id)); inc[k].forEach(x => { if (!have.has(x.id)) { cur[k].push(x); have.add(x.id); } });
+  });
+  Object.entries(inc.progress || {}).forEach(([id, p]) => {
+    if (!cur.progress[id]) cur.progress[id] = p;
+    else { if (p.done) cur.progress[id].done = true; if (p.notes && !cur.progress[id].notes) cur.progress[id].notes = p.notes; }
+  });
+  const ts = new Set(cur.quizHist.map(x => x.ts)); inc.quizHist.forEach(x => { if (!ts.has(x.ts)) cur.quizHist.push(x); });
+  Object.assign(cur.checklist.checked, inc.checklist.checked);
+  const cc = new Set(cur.checklist.custom.map(x => x.id)); inc.checklist.custom.forEach(x => { if (!cc.has(x.id)) cur.checklist.custom.push(x); });
+}
+
+/* -------------------------------------------------------------- sobre */
+VIEWS.sobre = v => {
+  const t = wasmSelfTest();
+  v.innerHTML = `<div class="split"><div class="card"><h2>RIT — Redação Indispensável para Todos</h2>
+    <p>Curso interativo em arquivo único: 10 aulas completas, laboratório de análise de texto, autoavaliação nas 5 competências, quiz, bancos editáveis (temas, conectivos, armadilhas, glossário, repertórios e questões), checklist de revisão, backup e reset.</p>
+    <h3>Como usar</h3><ol><li>Estude as aulas na ordem e marque como concluídas.</li><li>Pratique no Laboratório: o analisador mostra estrutura, conectivos, repertório, proposta e armadilhas.</li><li>Salve suas redações e acompanhe a evolução no Painel.</li><li>Faça o quiz e revise com o checklist.</li><li>Exporte um <b>backup</b> de vez em quando.</li></ol>
+    <h3>Atalhos</h3><ul><li><b>Ctrl+S</b> — salvar (redação no Laboratório; estado nas demais telas)</li><li><b>Esc</b> — fecha janelas de confirmação</li></ul>
+    <h3>Arquitetura</h3><ul><li>HTML + CSS + JavaScript + JSON embutido em um único arquivo, sem dependências externas.</li><li>Motor de contagem em <b>WebAssembly</b> (módulo binário embutido) com fallback automático em JavaScript. Autoteste: <span class="pill ${wasm ? (t.ok ? 'ok' : 'bad') : 'warn'}">${wasm ? (t.ok ? 'WASM ativo e verificado' : 'divergência detectada') : 'WASM indisponível — usando JS'}</span></li><li>Dados salvos no navegador (localStorage), com pontos de restauração e backup JSON.</li></ul>
+    <p class="small muted">Versão ${APP_VERSION}. As análises automáticas são heurísticas e orientativas; confira regras e critérios oficiais do exame que você vai fazer.</p></div>
+   <div><div class="card" style="margin-bottom:1rem"><h2>Apoie o projeto</h2><p>Se o RIT ajuda nos seus estudos, considere apoiar com qualquer valor via Pix:</p>
+    <div class="pix"><div><div class="small muted">Chave Pix</div><code id="pixBig">${PIX}</code></div><button class="btn primary" data-act="copy-pix">Copiar chave</button></div></div>
+    <div class="card"><h3>Direitos autorais</h3><p>© Carlos Alberto Reis 2026. Todos os direitos reservados.</p></div></div></div>`;
+};
+
+/* ==================================================== EVENT DELEGATION */
+function openLesson(id) { go('aulas', String(id)); }
+function labOpenEssay(r) {
+  st.draft = { titulo: r.titulo, tema: r.tema || '', texto: r.texto || '', auto: r.auto ? clone(r.auto) : null, editingId: r.id };
+  lastClear = null; commit(false); go('lab');
+}
+function printHTML(html) {
+  $('#printArea').innerHTML = html;
+  try { window.print(); } catch (e) { toast('Impressão indisponível neste ambiente.', 'err'); }
+}
+function essayTxt(r) { return `${r.titulo}\nTema: ${r.tema || 'livre'}\n\n${r.texto}\n`; }
+
+const ACT = {
+  go(b) { go(b.dataset.tab); },
+  theme() { const o = ['auto', 'light', 'dark']; st.params.theme = o[(o.indexOf(st.params.theme) + 1) % 3]; applyParams(); commit(false); toast('Tema: ' + { auto: 'automático', light: 'claro', dark: 'escuro' }[st.params.theme]); if (route.tab === 'params') render(); },
+  'quick-save'() { saveNow(); toast('Estado salvo.'); },
+  'quick-backup'() { ACT['bk-export'](); },
+  'copy-pix'() { const done = () => toast('Chave Pix copiada: ' + PIX); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PIX).then(done, () => toast('Chave Pix: ' + PIX)); else toast('Chave Pix: ' + PIX); },
+  /* aulas */
+  'lesson-open'(b) { openLesson(b.dataset.id); },
+  'lesson-done'(b) { const p = progOf(b.dataset.id); p.done = !p.done; commit(); render(); toast(p.done ? 'Aula concluída!' : 'Conclusão desmarcada.'); },
+  async 'lesson-notes-clear'(b) { const p = progOf(b.dataset.id); if (!p.notes) return; if (await confirmDlg('Apagar as anotações desta aula?', { ok: 'Apagar' })) { p.notes = ''; commit(); render(); } },
+  'lesson-print'(b) { const L = DATA.lessons[b.dataset.id - 1]; printHTML(`<div class="lesson">${lessonHTML(L, true)}</div><p style="margin-top:2em;font-size:10pt">© Carlos Alberto Reis 2026 — RIT. Apoio via Pix: ${PIX}</p>`); },
+  'book-print'() { printHTML(`<div class="coverpg"><h1 style="font-size:30pt">RIT</h1><h2>Redação Indispensável para Todos</h2><p>Apostila — 10 aulas de introdução à redação em língua portuguesa</p><p style="margin-top:3em">© Carlos Alberto Reis 2026<br>Apoio via Pix: ${PIX}</p></div>` + DATA.lessons.map(L => `<section class="lesson-pg lesson">${lessonHTML(L, true)}</section>`).join('')); },
+  /* lab */
+  'timer-toggle'() { timerToggle(); },
+  'timer-reset'() { timerReset(); },
+  'lab-save'() { labSave(false); },
+  'lab-save-new'() { labSave(true); },
+  async 'lab-new'() {
+    const d = st.draft;
+    if (d.texto.trim() && !(d.editingId && st.redacoes.some(r => r.id === d.editingId && r.texto === d.texto))) { if (!await confirmDlg('Há texto não salvo. Descartar e começar uma nova redação?', { ok: 'Descartar' })) return; }
+    st.draft = { titulo: '', tema: '', texto: '', auto: null, editingId: null }; lastClear = null; commit(false); go('lab'); render();
+  },
+  async 'lab-clear'() { const d = st.draft; if (!d.texto) return; lastClear = d.texto; d.texto = ''; commit(false); render(); toast('Texto limpo. Você pode desfazer.'); },
+  'lab-undo-clear'() { if (lastClear != null) { st.draft.texto = lastClear; lastClear = null; commit(false); render(); } },
+  'lab-field-clear'() { st.draft.titulo = ''; st.draft.tema = ''; commit(false); render(); },
+  'lab-template'() { const d = st.draft; d.texto = (d.texto ? d.texto + '\n\n' : '') + TEMPLATE; commit(false); render(); },
+  'lab-export'() { const g = labGather(); if (!g.texto.trim()) return toast('Nada para exportar.', 'err'); download(slug(g.titulo) + '.txt', essayTxt(g)); },
+  'lab-copy'() { const t = st.draft.texto; if (!t.trim()) return toast('Nada para copiar.', 'err'); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => toast('Texto copiado.'), () => toast('Não foi possível copiar.', 'err')); else toast('Cópia indisponível.', 'err'); },
+  'lab-print'() {
+    const d = st.draft, a = lastAnalysis || analyze(d.texto, d.tema);
+    if (!d.texto.trim()) return toast('Escreva um texto primeiro.', 'err');
+    printHTML(`<h2>${esc(d.titulo || 'Redação')}</h2><p><b>Tema:</b> ${esc(d.tema || 'livre')} · ${a.words} palavras · ~${a.lines} linhas · ${fmtDate(Date.now())}</p>
+      <div style="white-space:pre-wrap;font-family:Georgia,serif;line-height:1.7;border:1px solid #999;padding:1em">${esc(d.texto)}</div>
+      <h3>Diagnóstico</h3><ul>${a.checks.map(c => `<li>[${{ ok: 'OK', warn: 'Atenção', bad: 'Corrigir' }[c.s]}] <b>${esc(c.label)}</b> — ${esc(c.detail)}</li>`).join('')}</ul>
+      <h3>Competências</h3><table><tr><th>Competência</th><th>Indicador automático</th><th>Autoavaliação</th></tr>${COMPS.map(([k, l]) => `<tr><td>${l}</td><td>${a.ind[k]}</td><td>${d.auto ? d.auto[k] : '—'}</td></tr>`).join('')}<tr><th>Total</th><th>${a.indTotal}</th><th>${d.auto ? autoTotal() : '—'}</th></tr></table>
+      <p style="font-size:9pt">Indicadores automáticos são orientativos. © Carlos Alberto Reis 2026 — RIT.</p>`);
+  },
+  'lab-use-ind'() { if (!lastAnalysis) return; st.draft.auto = clone(lastAnalysis.ind); commit(false); render(); toast('Autoavaliação preenchida com os indicadores. Ajuste conforme seu julgamento.'); },
+  'lab-auto-clear'() { st.draft.auto = null; commit(false); render(); },
+  'tema-random'() { if (!st.temas.length) return toast('Cadastre temas em Bancos → Temas.', 'err'); const t = st.temas[Math.floor(Math.random() * st.temas.length)]; st.draft.tema = t.titulo; commit(false); toast('Tema sorteado!'); go('lab'); render(); },
+  'tema-use'(b) { const t = st.temas.find(x => x.id === b.dataset.id); if (t) { st.draft.tema = t.titulo; commit(false); go('lab'); } },
+  /* redações */
+  'essay-open'(b) { const r = st.redacoes.find(x => x.id === b.dataset.id); if (r) labOpenEssay(r); },
+  'essay-dup'(b) { const r = st.redacoes.find(x => x.id === b.dataset.id); if (!r) return; const c = clone(r); c.id = uid(); c.titulo += ' (cópia)'; c.criado = c.atualizado = Date.now(); st.redacoes.push(c); commit(); render(); toast('Redação duplicada.'); },
+  'essay-export'(b) { const r = st.redacoes.find(x => x.id === b.dataset.id); if (r) download(slug(r.titulo) + '.txt', essayTxt(r)); },
+  async 'essay-del'(b) { const r = st.redacoes.find(x => x.id === b.dataset.id); if (r && await confirmDlg(`Excluir a redação “${r.titulo}”?`, { ok: 'Excluir' })) { st.redacoes = st.redacoes.filter(x => x !== r); if (st.draft.editingId === r.id) st.draft.editingId = null; commit(); render(); } },
+  async 'essay-delall'() { if (st.redacoes.length && await confirmDlg(`Excluir TODAS as ${st.redacoes.length} redações?`, { ok: 'Excluir todas', typed: 'EXCLUIR' })) { st.redacoes = []; st.draft.editingId = null; commit(); render(); } },
+  /* quiz */
+  'quiz-start'() {
+    const aula = num($('#qzAula').value, 0), n = num($('#qzN').value, 10), own = $('#qzOwn').checked, shuf = $('#qzShuf').checked;
+    const { b, c } = allQuestions();
+    let pool = b.concat(own ? c : []).filter(q => !aula || q.aula === aula);
+    if (!pool.length) return toast('Não há questões para essa seleção.', 'err');
+    if (shuf) shuffle(pool);
+    pool = pool.slice(0, n);
+    quiz = { qs: pool, i: 0, ans: [], done: false, aula };
+    render();
+  },
+  'quiz-pick'(b) { if (quiz.ans[quiz.i] === undefined) { quiz.ans[quiz.i] = num(b.dataset.i, 0); render(); } },
+  'quiz-next'() { if (quiz.i + 1 < quiz.qs.length) { quiz.i++; } else { quiz.done = true; const hits = quiz.ans.filter((a, i) => a === quiz.qs[i].ans).length; st.quizHist.push({ id: uid(), ts: Date.now(), total: quiz.qs.length, hits, aula: quiz.aula }); commit(); } render(); },
+  'quiz-restart'() { quiz = null; render(); },
+  async 'quiz-hist-clear'() { if (await confirmDlg('Limpar o histórico do quiz?', { ok: 'Limpar' })) { st.quizHist = []; commit(); render(); } },
+  /* bancos */
+  'crud-bank'(b) { crud.bank = b.dataset.bank; crud.editId = null; crud.q = ''; render(); },
+  'crud-save'() {
+    const B = BANKS[crud.bank], o = crudRead(); if (!o) return;
+    if (crud.editId) { const r = st[B.key].find(x => x.id === crud.editId); if (r) Object.assign(r, o); toast('Item atualizado.'); }
+    else { o.id = uid(); st[B.key].push(o); toast('Item adicionado.'); }
+    crud.editId = null; commit(); render();
+  },
+  'crud-clear'() { $$('#crudForm input, #crudForm textarea').forEach(e => e.value = ''); const f = $('#crudForm input,#crudForm textarea'); if (f) f.focus(); },
+  'crud-cancel'() { crud.editId = null; render(); },
+  'crud-edit'(b) { crud.editId = b.dataset.id; render(); const f = $('#crudForm input,#crudForm textarea'); if (f) f.focus(); },
+  async 'crud-del'(b) { const B = BANKS[crud.bank]; if (await confirmDlg('Excluir este item?', { ok: 'Excluir' })) { st[B.key] = st[B.key].filter(x => x.id !== b.dataset.id); if (crud.editId === b.dataset.id) crud.editId = null; commit(); render(); } },
+  async 'crud-delall'() { const B = BANKS[crud.bank]; if (st[B.key].length && await confirmDlg(`Excluir TODOS os ${st[B.key].length} itens de “${B.label}”?`, { ok: 'Excluir todos', typed: 'EXCLUIR' })) { st[B.key] = []; crud.editId = null; commit(); render(); } },
+  async 'crud-defaults'() { const B = BANKS[crud.bank]; if (await confirmDlg(`Restaurar o padrão de “${B.label}”? Seus itens neste banco serão substituídos.`, { ok: 'Restaurar' })) { st[B.key] = B.def(); crud.editId = null; commit(); render(); } },
+  'crud-csv'() { const B = BANKS[crud.bank]; const cols = B.fields.map(f => f.n); const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; download('rit-' + B.key + '.csv', '﻿' + cols.join(';') + '\n' + st[B.key].map(r => cols.map(c => q(r[c])).join(';')).join('\n'), 'text/csv;charset=utf-8'); },
+  /* checklist */
+  'chk-add'() { const el = $('#chkNew'); const t = el.value.trim(); if (!t) return toast('Digite o item.', 'err'); st.checklist.custom.push({ id: uid(), t }); commit(); render(); },
+  async 'chk-del'(b) { if (await confirmDlg('Excluir este item?', { ok: 'Excluir' })) { st.checklist.custom = st.checklist.custom.filter(x => x.id !== b.dataset.id); delete st.checklist.checked[b.dataset.id]; commit(); render(); } },
+  'chk-all'() { allChecklist().forEach(g => g.items.forEach(i => st.checklist.checked[i.id] = true)); commit(); render(); },
+  async 'chk-reset'() { if (await confirmDlg('Desmarcar todos os itens?', { ok: 'Desmarcar' })) { st.checklist.checked = {}; commit(); render(); } },
+  /* params */
+  async 'params-reset'() { if (await confirmDlg('Restaurar todos os parâmetros ao padrão?', { ok: 'Restaurar' })) { st.params = defaults().params; applyParams(); timerReset(); commit(); render(); } },
+  /* backup */
+  'bk-export'() { download('rit-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ app: 'RIT', version: APP_VERSION, exportedAt: new Date().toISOString(), state: st }, null, 2), 'application/json'); toast('Backup exportado.'); },
+  'bk-import'() { const f = $('#fileImport'); f.value = ''; f.click(); },
+  'snap-new'() { if (takeSnapshot('manual')) { toast('Ponto de restauração criado.'); render(); } },
+  async 'snap-restore'(b) { const s = getSnaps().find(x => x.id === b.dataset.id); if (!s) return; if (await confirmDlg('Restaurar este ponto? O estado atual será substituído (um ponto do estado atual será criado antes).', { ok: 'Restaurar' })) { takeSnapshot('antes de restaurar'); try { st = sanitize(JSON.parse(s.data)); applyParams(); saveNow(); toast('Ponto restaurado.'); render(); } catch (e) { toast('Ponto corrompido.', 'err'); } } },
+  async 'snap-del'(b) { if (await confirmDlg('Excluir este ponto?', { ok: 'Excluir' })) { store.set(SNAPKEY, JSON.stringify(getSnaps().filter(x => x.id !== b.dataset.id))); render(); } },
+  async 'reset-part'(b) {
+    const part = b.dataset.part;
+    const msg = { progress: 'Zerar progresso e anotações das aulas?', redacoes: 'Excluir todas as redações?', quiz: 'Limpar histórico e questões próprias do quiz?', checklist: 'Zerar o checklist (inclui itens próprios)?', bancos: 'Restaurar os bancos padrão? Itens que você criou nesses bancos serão perdidos.' }[part];
+    if (!await confirmDlg(msg, { ok: 'Confirmar' })) return;
+    takeSnapshot('antes de reset parcial');
+    if (part === 'progress') st.progress = {};
+    if (part === 'redacoes') { st.redacoes = []; st.draft.editingId = null; }
+    if (part === 'quiz') { st.quizHist = []; st.questoes = []; }
+    if (part === 'checklist') st.checklist = { checked: {}, custom: [] };
+    if (part === 'bancos') { const d = defaults(); ['temas', 'conectivos', 'armadilhas', 'glossario', 'repertorios'].forEach(k => st[k] = d[k]); }
+    saveNow(); render(); toast('Concluído.');
+  },
+  async 'reset-all'() {
+    if (!await confirmDlg('RESET GERAL: apaga progresso, redações, bancos, parâmetros e pontos de restauração. Não pode ser desfeito. Já exportou um backup?', { ok: 'Apagar tudo', typed: 'RESETAR' })) return;
+    store.del(SNAPKEY); st = defaults(); quiz = null; lastClear = null; applyParams(); timerReset(); saveNow(); toast('Aplicativo restaurado ao estado de fábrica.'); go('painel'); render();
+  }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const fn = ACT[b.dataset.act]; if (!fn) return;
+  e.preventDefault();
+  try { const r = fn(b, e); if (r && r.catch) r.catch(err => { console.error(err); toast('Erro: ' + err.message, 'err'); }); } catch (err) { console.error(err); toast('Erro: ' + err.message, 'err'); }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'labText') { st.draft.texto = t.value; runAnalysisSoon(); commit(false); }
+  else if (t.id === 'labTitle') { st.draft.titulo = t.value; commit(false); }
+  else if (t.id === 'labTema') { st.draft.tema = t.value; runAnalysisSoon(); commit(false); }
+  else if (t.dataset && t.dataset.comp) {
+    const k = t.dataset.comp; if (!st.draft.auto) st.draft.auto = { c1: 0, c2: 0, c3: 0, c4: 0, c5: 0 };
+    st.draft.auto[k] = num(t.value, 0); $('#v_' + k).textContent = t.value; $('#autoTotal').textContent = autoTotal(); commit(false);
+  }
+  else if (t.dataset && t.dataset.notes) { progOf(t.dataset.notes).notes = t.value; commit(false); }
+  else if (t.id === 'essaySearch') { essayQ = t.value; $('#essayList').innerHTML = essayListHTML(); }
+  else if (t.id === 'crudSearch') { crud.q = t.value; $('#crudList').innerHTML = crudListHTML(); }
+  else if (t.id === 'p_fontSize') { st.params.fontSize = num(t.value, 16); applyParams(); const f = $('#fsv'); if (f) f.textContent = t.value + 'px'; commit(false); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.param) {
+    const k = t.dataset.param; let val = t.type === 'checkbox' ? t.checked : t.type === 'number' ? num(t.value, st.params[k]) : t.value;
+    if (t.type === 'number') val = clamp(val, num(t.min, -1e9), num(t.max, 1e9));
+    if (t.type === 'range') val = num(val, 16);
+    st.params[k] = val;
+    if (k === 'minLines' && st.params.maxLines < val) st.params.maxLines = val;
+    if (k === 'maxLines' && st.params.minLines > val) st.params.minLines = val;
+    applyParams(); if (k === 'timerMin' && !timer.running) timerReset(); commit(); render();
+  }
+  else if (t.dataset && t.dataset.chk) { st.checklist.checked[t.dataset.chk] = t.checked; commit(false); const p = checklistProgress(); const b = $('.bar>i'); if (b) b.style.width = (p.total ? Math.round(p.done / p.total * 100) : 0) + '%'; }
+  else if (t.id === 'fileImport') {
+    const f = t.files && t.files[0]; if (!f) return;
+    const mode = ($('input[name="impMode"]:checked') || {}).value || 'replace';
+    const rd = new FileReader();
+    rd.onload = async () => {
+      try {
+        const j = JSON.parse(rd.result);
+        const inc = j && j.state ? j.state : j;
+        if (!inc || typeof inc !== 'object' || (!inc.params && !inc.redacoes && !inc.temas && !inc.progress)) throw new Error('Arquivo não parece um backup do RIT.');
+        const clean = sanitize(inc);
+        if (!await confirmDlg(mode === 'merge' ? 'Mesclar o backup com os dados atuais?' : 'Substituir TODOS os dados atuais pelo backup?', { ok: mode === 'merge' ? 'Mesclar' : 'Substituir', danger: mode !== 'merge' })) return;
+        takeSnapshot('antes de importar');
+        if (mode === 'merge') mergeState(st, clean); else st = clean;
+        applyParams(); saveNow(); toast('Backup importado.'); render();
+      } catch (err) { toast('Falha ao importar: ' + err.message, 'err'); }
+    };
+    rd.onerror = () => toast('Não foi possível ler o arquivo.', 'err');
+    rd.readAsText(f);
+  }
+});
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+    e.preventDefault();
+    if (route.tab === 'lab') labSave(false); else { saveNow(); toast('Estado salvo.'); }
+  }
+});
+window.addEventListener('hashchange', () => { parseHash(); render(); });
+window.addEventListener('beforeunload', () => { try { store.set(KEY, JSON.stringify(st)); } catch (e) { /* ignore */ } });
+
+/* ---------------------------------------------------------------- boot */
+(async function boot() {
+  applyParams();
+  parseHash();
+  await initWasm();
+  render();
+  if (!storageOK) toast('Armazenamento local indisponível: exporte backups com frequência.', 'err');
+  window.__RIT = { get state() { return st; }, analyze, measure, wasmSelfTest, version: APP_VERSION };
+})();
+})();
+
+</script>
+</body>
+</html>
