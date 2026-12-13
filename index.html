@@ -1,0 +1,2752 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F4F0E6">
+<title>Hiper Hits 2026 — Jornalismo Independente</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="CMS jornalístico Hiper Hits 2026 — cobertura local, nacional e internacional com curadoria por IA.">
+<style>
+/* ==========================================================================
+   HIPER HITS 2026 — main.css + themes.css + windows.css + components.css
+   Consolidados em um único arquivo por decisão de arquitetura do projeto.
+   ========================================================================== */
+
+/* ---- Reset básico ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* ---- Design tokens (tema claro) ---- */
+:root {
+  --ink: #171A21;
+  --paper: #F4F0E6;
+  --paper-raised: #FFFFFF;
+  --text-primary: #1B2430;
+  --text-secondary: #5B6472;
+  --accent: #B1272D;
+  --accent-hover: #932025;
+  --gold: #B8912B;
+  --border: #DBD3C1;
+  --border-strong: #B7ACA0;
+  --success: #2E7D4F;
+  --shadow-window: 0 18px 40px -12px rgba(23, 26, 33, 0.35);
+  --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  --font-sans: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --transition-fast: 140ms ease;
+  --transition-med: 260ms cubic-bezier(.2,.7,.3,1);
+}
+
+/* ---- Design tokens (tema escuro) ---- */
+[data-theme="dark"] {
+  --ink: #0D0F13;
+  --paper: #14171D;
+  --paper-raised: #1C2027;
+  --text-primary: #EDEFF3;
+  --text-secondary: #9AA3AF;
+  --accent: #E15258;
+  --accent-hover: #EA6F74;
+  --gold: #D8B44C;
+  --border: #2A2F38;
+  --border-strong: #3A414D;
+  --success: #4FAE79;
+  --shadow-window: 0 18px 44px -10px rgba(0, 0, 0, 0.65);
+}
+
+body {
+  background: var(--paper);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  transition: background-color var(--transition-med), color var(--transition-med);
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  .ticker-track { animation-duration: 30s !important; }
+}
+
+/* ==========================================================================
+   MASTHEAD / NAVEGAÇÃO
+   ========================================================================== */
+.masthead {
+  border-bottom: 3px solid var(--ink);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+[data-theme="dark"] .masthead { border-bottom-color: var(--border-strong); }
+
+.masthead-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+}
+.masthead-top .clock { font-variant-numeric: tabular-nums; }
+.masthead-top .live-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--accent); font-weight: 600;
+}
+.live-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent);
+  animation: pulse-dot 1.8s infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .45; transform: scale(0.8); }
+}
+
+.masthead-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 18px 24px 14px;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.brand {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.brand-title {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-size: 34px;
+  letter-spacing: -0.5px;
+}
+.brand .hiper { color: var(--text-primary); }
+.brand .hits { color: var(--accent); }
+.brand .year { font-family: var(--font-sans); font-size: 13px; color: var(--text-secondary); font-weight: 500; margin-left: 8px; align-self: flex-end; }
+.brand-editor {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.brand-editor strong { color: var(--text-primary); font-weight: 600; }
+
+.masthead-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.icon-btn {
+  border: 1px solid var(--border);
+  background: var(--paper-raised);
+  color: var(--text-primary);
+  width: 38px; height: 38px;
+  border-radius: var(--radius-md);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+.icon-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+.icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.icon-btn.is-active { border-color: var(--accent); color: var(--accent); }
+
+.btn {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 9px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+[data-theme="dark"] .btn { background: var(--text-primary); color: var(--ink); border-color: var(--text-primary); }
+.btn:hover { transform: translateY(-1px); opacity: 0.92; }
+.btn.btn-ghost {
+  background: transparent; color: var(--text-primary); border-color: var(--border);
+}
+.btn.btn-danger { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+.nav-editorias {
+  display: flex;
+  gap: 4px;
+  padding: 0 20px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+}
+.nav-editorias::-webkit-scrollbar { display: none; }
+.nav-editorias > * { scroll-snap-align: start; }
+.nav-chip {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+.nav-chip:hover { color: var(--text-primary); }
+.nav-chip.active {
+  background: var(--paper-raised);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.nav-chip .count {
+  color: var(--text-secondary);
+  font-size: 11px;
+  margin-left: 5px;
+}
+
+/* ==========================================================================
+   LAYOUT PRINCIPAL / FEED
+   ========================================================================== */
+.layout {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 24px 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 40px;
+}
+.feed-column { min-width: 0; }
+
+.feed-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.feed-toolbar h2 {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  margin: 0;
+  font-weight: 700;
+}
+.feed-toolbar-right {
+  display: flex; align-items: center; gap: 8px;
+}
+.scope-toggle { display: flex; gap: 2px; }
+.scope-toggle button {
+  border: none; background: transparent; color: var(--text-secondary);
+  font-size: 12.5px; padding: 6px 10px; border-radius: var(--radius-sm);
+}
+.scope-toggle button.active { background: var(--paper-raised); color: var(--text-primary); font-weight: 600; box-shadow: inset 0 0 0 1px var(--border); }
+
+.view-toggle {
+  display: flex; gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 2px;
+  background: var(--paper-raised);
+}
+.view-toggle button {
+  border: none; background: transparent; color: var(--text-secondary);
+  font-size: 12px; padding: 5px 10px; border-radius: var(--radius-sm);
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.view-toggle button.active { background: var(--ink); color: var(--paper); font-weight: 600; }
+[data-theme="dark"] .view-toggle button.active { background: var(--text-primary); color: var(--ink); }
+.view-toggle button svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+.hit-row {
+  display: grid;
+  grid-template-columns: 108px 1fr auto;
+  gap: 18px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+  cursor: pointer;
+}
+.hit-row:hover .hit-title { color: var(--accent); }
+.hit-row.is-archived .hit-title { color: var(--text-secondary); }
+.hit-row.is-archived .hit-thumb { filter: grayscale(0.5); opacity: 0.8; }
+.hit-thumb {
+  width: 108px; height: 76px; border-radius: var(--radius-sm);
+  background: var(--border) center/cover no-repeat;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-secondary); font-size: 10px;
+}
+.hit-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.hit-body { min-width: 0; }
+.hit-meta-row { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; flex-wrap: wrap; }
+.tag {
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+.tag-cat { background: var(--paper-raised); box-shadow: inset 0 0 0 1px var(--border); color: var(--text-secondary); }
+.tag-hot { background: var(--accent); color: #fff; }
+.tag-archived { background: var(--border-strong); color: var(--paper-raised); }
+.tag-source { background: transparent; color: var(--text-secondary); font-size: 11px; }
+.tag-scope { color: var(--text-secondary); font-size: 11px; }
+
+.expiry-tag {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.expiry-tag.soon { color: var(--gold); font-weight: 600; }
+.expiry-tag.expired { color: var(--accent); font-weight: 600; }
+
+.hit-title {
+  font-family: var(--font-serif);
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 4px;
+  transition: color var(--transition-fast);
+}
+.hit-summary {
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.hit-stats {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+  font-size: 11.5px; color: var(--text-secondary);
+  min-width: 64px;
+}
+.hit-stats span { display: flex; align-items: center; gap: 4px; }
+
+.empty-state {
+  padding: 60px 20px; text-align: center; color: var(--text-secondary);
+}
+.empty-state strong { display: block; color: var(--text-primary); font-size: 16px; margin-bottom: 6px; font-family: var(--font-serif); }
+
+/* ---- Sidebar ---- */
+.sidebar { display: flex; flex-direction: column; gap: 26px; }
+.side-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--paper-raised);
+  padding: 16px;
+}
+.side-card h3 {
+  font-family: var(--font-serif);
+  font-size: 14.5px; margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--ink);
+}
+[data-theme="dark"] .side-card h3 { border-bottom-color: var(--border-strong); }
+.trending-item { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--border); cursor: pointer; }
+.trending-item:last-child { border-bottom: none; }
+.trending-rank { font-family: var(--font-serif); font-weight: 700; color: var(--gold); font-size: 15px; width: 18px; }
+.trending-title { font-size: 12.8px; line-height: 1.35; }
+.trending-title:hover { color: var(--accent); }
+
+/* ==========================================================================
+   JANELAS FLUTUANTES / MODAIS (windows.css)
+   ========================================================================== */
+.window-overlay-layer {
+  position: fixed; inset: 0; pointer-events: none; z-index: 100;
+}
+.floating-window {
+  position: absolute;
+  width: min(680px, 92vw);
+  max-height: 86vh;
+  background: var(--paper-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow-window);
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  transition: opacity var(--transition-med), transform var(--transition-med);
+}
+.floating-window.is-open { opacity: 1; transform: translateY(0) scale(1); }
+.floating-window.is-closing { opacity: 0; transform: translateY(10px) scale(0.98); }
+
+.window-titlebar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  cursor: grab;
+  background: var(--paper);
+  border-radius: 10px 10px 0 0;
+}
+.window-titlebar:active { cursor: grabbing; }
+.window-titlebar .win-title { font-size: 12.5px; color: var(--text-secondary); font-weight: 600; }
+.window-nav-actions { display: flex; gap: 6px; }
+.window-nav-actions button {
+  border: none; background: transparent; color: var(--text-secondary);
+  width: 26px; height: 26px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center;
+}
+.window-nav-actions button:hover { background: var(--border); color: var(--text-primary); }
+.window-nav-actions button.win-close:hover { background: var(--accent); color: #fff; }
+
+.window-body { padding: 26px 30px 34px; overflow-y: auto; }
+.win-article-tag-row { display: flex; gap: 8px; margin-bottom: 10px; align-items: center; flex-wrap: wrap; }
+.win-article-title { font-family: var(--font-serif); font-size: 28px; font-weight: 700; line-height: 1.22; margin: 0 0 10px; }
+.win-article-byline { color: var(--text-secondary); font-size: 12.5px; margin-bottom: 18px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.win-article-cover { width: 100%; border-radius: 8px; margin-bottom: 18px; background: var(--border); min-height: 160px; object-fit: cover; }
+.win-article-body { font-size: 15.5px; line-height: 1.75; color: var(--text-primary); white-space: pre-wrap; }
+.win-article-body p { margin: 0 0 14px; }
+
+.win-article-archived-notice {
+  background: var(--border);
+  border-left: 3px solid var(--border-strong);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+.win-article-source {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+.win-article-source a { color: var(--accent); text-decoration: underline; }
+
+.win-comments { margin-top: 30px; border-top: 1px solid var(--border); padding-top: 20px; }
+.win-comments h4 { font-family: var(--font-serif); font-size: 15px; margin: 0 0 12px; }
+.comment-item { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.comment-item .c-name { font-weight: 700; margin-right: 6px; }
+.comment-item .c-time { color: var(--text-secondary); font-size: 11px; }
+.comment-form { display: flex; gap: 8px; margin-top: 14px; }
+.comment-form input {
+  flex: 1; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 9px 12px; font-size: 13px; background: var(--paper); color: var(--text-primary);
+}
+
+/* Modal genérico (login / confirmação) */
+.modal-scrim {
+  position: fixed; inset: 0; background: rgba(10,12,16,0.55);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 500; opacity: 0; pointer-events: none;
+  transition: opacity var(--transition-med);
+}
+.modal-scrim.is-open { opacity: 1; pointer-events: auto; }
+.modal-box {
+  background: var(--paper-raised); border-radius: 10px; width: min(400px, 90vw);
+  padding: 26px; border: 1px solid var(--border);
+  transform: translateY(10px); transition: transform var(--transition-med);
+}
+.modal-scrim.is-open .modal-box { transform: translateY(0); }
+.modal-box h3 { font-family: var(--font-serif); margin: 0 0 6px; font-size: 19px; }
+.modal-box p.hint { color: var(--text-secondary); font-size: 12.5px; margin: 0 0 16px; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary); }
+.field input, .field select, .field textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); font-size: 13.5px; background: var(--paper); color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+.field textarea { resize: vertical; min-height: 90px; }
+.field input[type="checkbox"] { width: auto; }
+.field-checkbox { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-secondary); }
+.field-checkbox input { margin: 0; }
+.field-error { color: var(--accent); font-size: 12px; margin-top: 6px; display: none; }
+.field-error.show { display: block; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+
+/* ==========================================================================
+   PAINEL ADMIN / CMS DOS JORNALISTAS
+   ========================================================================== */
+.admin-shell {
+  position: fixed; inset: 0; background: var(--paper); z-index: 300;
+  display: none; overflow-y: auto;
+}
+.admin-shell.is-open { display: block; }
+.admin-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 26px; border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; background: var(--paper); z-index: 5;
+}
+.admin-topbar .admin-brand { font-family: var(--font-serif); font-weight: 700; font-size: 18px; }
+.admin-topbar .admin-brand span { color: var(--accent); }
+.admin-wrap { max-width: 1400px; margin: 0 auto; padding: 26px 24px 80px; display: grid; grid-template-columns: 220px 1fr; gap: 30px; }
+.admin-menu button {
+  display: block; width: 100%; text-align: left; border: none; background: transparent;
+  color: var(--text-secondary); padding: 10px 12px; border-radius: var(--radius-sm); font-size: 13.5px; margin-bottom: 2px;
+}
+.admin-menu button.active { background: var(--paper-raised); color: var(--text-primary); font-weight: 600; box-shadow: inset 0 0 0 1px var(--border); }
+.admin-panel { display: none; }
+.admin-panel.active { display: block; }
+.admin-panel h2 { font-family: var(--font-serif); font-size: 21px; margin: 0 0 18px; }
+
+.admin-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.admin-table th { text-align: left; font-size: 11px; color: var(--text-secondary); text-transform: none; padding: 8px 10px; border-bottom: 2px solid var(--border-strong); }
+.admin-table td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.admin-table tr:hover td { background: var(--paper-raised); }
+.row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.row-actions button { border: 1px solid var(--border); background: var(--paper-raised); border-radius: 5px; padding: 5px 9px; font-size: 12px; }
+.row-actions button.danger { color: var(--accent); border-color: var(--accent); }
+.row-actions button.reactivate { color: var(--success); border-color: var(--success); }
+
+.status-badge { font-size: 10.5px; padding: 2px 8px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+.status-badge.hot { background: var(--accent); color: #fff; }
+.status-badge.ok { background: var(--success); color: #fff; }
+.status-badge.archived { background: var(--border-strong); color: var(--paper-raised); }
+
+.editor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.editor-grid .span-2 { grid-column: 1 / -1; }
+@media (max-width: 768px) {
+  .admin-wrap { grid-template-columns: 1fr; gap: 16px; padding: 16px 12px 80px; }
+  .admin-menu { display: flex; flex-wrap: wrap; gap: 6px; }
+  .admin-menu button { width: auto; flex: 1; min-width: 110px; }
+  .editor-grid { grid-template-columns: 1fr; }
+  .editor-grid .span-2 { grid-column: 1; }
+  .admin-content { width: 100%; }
+  #panel-ia { max-width: 100% !important; margin-top: 24px !important; }
+  .ia-row { flex-direction: column; }
+  .ia-row select, .ia-row input { min-width: 100%; }
+  .ia-actions { flex-direction: column; }
+  .ia-actions .btn { width: 100%; min-width: 100%; }
+  .modal-actions { flex-direction: column; align-items: stretch; }
+  .modal-actions .btn { width: 100%; }
+}
+.toast-stack { position: fixed; bottom: 22px; right: 22px; z-index: 600; display: flex; flex-direction: column; gap: 10px; }
+.toast {
+  background: var(--ink); color: var(--paper); padding: 12px 16px; border-radius: 8px; font-size: 13px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+  opacity: 0; transform: translateY(8px); transition: all var(--transition-med);
+  display: flex; align-items: center; gap: 10px;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast.error { background: var(--accent); }
+.toast.success { background: var(--success); }
+
+.stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.stat-card { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; background: var(--paper-raised); }
+.stat-card .num { font-family: var(--font-serif); font-size: 28px; font-weight: 700; }
+.stat-card .label { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+.app-footer {
+  border-top: 3px solid var(--ink);
+  margin-top: 30px;
+  padding: 26px 24px 40px;
+}
+[data-theme="dark"] .app-footer { border-top-color: var(--border-strong); }
+.footer-container {
+  max-width: 1240px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+}
+.copyright-notice p { margin: 0; font-size: 12.5px; color: var(--text-secondary); }
+.support-pix-box { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--text-secondary); }
+.pix-whatsapp-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--success); color: #fff; padding: 9px 14px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 600; text-decoration: none;
+  transition: transform var(--transition-fast);
+}
+.pix-whatsapp-btn:hover { transform: translateY(-1px); }
+
+/* ==========================================================================
+   RESPONSIVO
+   ========================================================================== */
+
+/* Tablet e abaixo */
+@media (max-width: 880px) {
+  .layout { grid-template-columns: 1fr; }
+  .hit-row { grid-template-columns: 84px 1fr; }
+  .admin-wrap { grid-template-columns: 1fr; }
+  .editor-grid { grid-template-columns: 1fr; }
+  .footer-container { flex-direction: column; align-items: flex-start; }
+}
+
+/* Mobile */
+@media (max-width: 719px) {
+  .masthead-main { padding: 14px 16px 10px; gap: 10px; }
+  .brand-title { font-size: 22px; }
+  .brand .year { font-size: 11px; margin-left: 6px; }
+  .brand-editor { font-size: 11px; }
+
+  .masthead-controls { gap: 6px; }
+  .icon-btn { width: 34px; height: 34px; border-radius: 5px; }
+  .icon-btn svg { width: 16px; height: 16px; }
+  .masthead-controls .btn { padding: 7px 11px; font-size: 12px; }
+
+    .masthead-top {
+    padding: 8px 16px;
+    font-size: 11.5px;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .apex-counter-hub {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+
+  .nav-editorias { padding: 0 14px 10px; }
+  .nav-chip { padding: 6px 11px; font-size: 12px; }
+
+  .layout { padding: 18px 14px 60px; gap: 22px; }
+  .feed-toolbar h2 { font-size: 17px; }
+  .feed-toolbar { gap: 8px; }
+
+  .scope-toggle button { padding: 5px 7px; font-size: 11.5px; }
+  .view-toggle button { padding: 4px 8px; font-size: 11.5px; }
+
+  /* Feed row: thumb menor, stats embaixo */
+  .hit-row {
+    grid-template-columns: 72px 1fr;
+    gap: 12px;
+    padding: 14px 0;
+  }
+  .hit-thumb { width: 72px; height: 54px; font-size: 9px; }
+  .hit-title { font-size: 15.5px; }
+  .hit-summary { font-size: 12.5px; -webkit-line-clamp: 3; }
+  .hit-stats {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+  }
+  .hit-stats span { font-size: 11px; }
+
+  .expiry-tag { font-size: 10px; }
+  .tag { font-size: 10px; padding: 2px 7px; }
+
+  .admin-wrap { padding: 16px 14px 60px; }
+  .admin-menu {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 4px;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+  }
+  .admin-menu::-webkit-scrollbar { display: none; }
+  .admin-menu button {
+    white-space: nowrap;
+    margin-bottom: 0;
+    width: auto;
+    flex-shrink: 0;
+  }
+  .admin-panel h2 { font-size: 18px; margin-bottom: 14px; }
+
+  .stat-cards { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat-card { padding: 12px; }
+  .stat-card .num { font-size: 22px; }
+
+  .admin-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+  .admin-table { min-width: 640px; font-size: 12px; }
+  .admin-table th, .admin-table td { padding: 8px; }
+  .row-actions button { padding: 4px 7px; font-size: 11px; }
+
+  .modal-box { padding: 20px; width: min(340px, 92vw); max-height: 90vh; overflow-y: auto; }
+
+  .footer-container { gap: 12px; }
+  .pix-whatsapp-btn {
+    padding: 8px 12px;
+    font-size: 11.5px;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .support-pix-box { flex-direction: column; align-items: flex-start; gap: 8px; }
+
+  .toast-stack { bottom: 14px; right: 14px; left: 14px; }
+  .toast { font-size: 12px; padding: 10px 12px; }
+
+  /* Janela flutuante: tela cheia */
+  .floating-window {
+    left: 0 !important;
+    top: 0 !important;
+    width: 100%;
+    max-height: 100vh;
+    height: 100vh;
+    border-radius: 0;
+    transform: translateY(12px);
+  }
+  .floating-window.is-open { transform: translateY(0); }
+  .window-titlebar { border-radius: 0; padding: 10px 12px; }
+  .window-nav-actions button { width: 36px; height: 36px; font-size: 16px; }
+  .window-body { padding: 18px 16px 26px; }
+  .win-article-title { font-size: 22px; }
+  .win-article-body { font-size: 15px; }
+  .comment-form { flex-wrap: wrap; }
+  .comment-form input { min-width: 0; }
+  .comment-form input[name="userName"] { flex-basis: 100%; }
+  .comment-form input[name="text"] { flex-basis: 100%; }
+  .comment-form button { flex-basis: 100%; }
+
+  /* Safe area para iPhone com notch */
+  .app-footer { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+  .masthead-top { padding-top: calc(8px + env(safe-area-inset-top)); }
+}
+.cover-preview{margin-top:8px;width:100%;max-height:180px;border-radius:6px;border:1px dashed var(--border-strong);background:var(--paper);display:none;object-fit:cover}
+.cover-preview.show{display:block}
+.cover-auto-hint{font-size:11.5px;color:var(--text-secondary);margin-top:6px}
+.ia-card{
+  width:100%;
+  max-width:100%;
+  background:#fff8f0;
+  border:2px solid #c0392b;
+  border-radius:12px;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  box-sizing:border-box;
+}
+.ia-card h4{margin:0 0 8px 0;font-size:14px;}
+.ia-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;width:100%;}
+.ia-row select,.ia-row input{flex:1;min-width:140px;padding:10px;border-radius:8px;border:1px solid var(--border-strong);font-size:14px;}
+.ia-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;width:100%;}
+.ia-actions .btn{flex:1;min-width:120px;justify-content:center;}
+.ia-row select,.ia-row input{flex:1;min-width:120px;padding:8px;border-radius:6px;border:1px solid var(--border-strong)}
+.ia-prompt-box{
+  width:100%;
+  min-height:140px;
+  max-height:400px;
+  overflow:auto;
+  font-family:monospace;
+  font-size:12px;
+  padding:10px;
+  border-radius:6px;
+  border:1px solid var(--border-strong);
+  background:var(--paper);
+  white-space:pre-wrap;
+  box-sizing:border-box;
+}
+.ia-actions{display:flex;gap:8px;margin-top:8px}
+
+/* HUD Contador - HPHits - Invisible-Zero-Error */
+.apex-counter-hub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-align: center;
+    color: #f59e0b;
+    background: rgba(0,0,0,0.4);
+    padding: 6px 14px;
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.1);
+    line-height: 1.3;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+.apex-counter-hub b { color: #fff; }
+
+/* ADD 6 - Ticker Letreiro + Welcome Card 24h */
+.ticker-bar {
+  background: #171A21;
+  color: #F4F0E6;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  height: 28px;
+  line-height: 28px;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  width: 100%;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.ticker-track {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+  animation: ticker-scroll 30s linear infinite;
+}
+.ticker-track > span {
+  padding-right: 3rem;
+  flex-shrink: 0;
+}
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.welcome-card {
+  background: linear-gradient(135deg, #FFF8E1 0%, #FFFFFF 100%);
+  border: 2px solid #B8912B;
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(184,145,43,0.15);
+}
+.welcome-card .welcome-meta { font-size: 11px; color: #8C6B20; margin-bottom: 8px; }
+.welcome-card p { font-size: 13.5px; line-height: 1.6; margin: 0; color: #5A4210; }
+
+[data-theme="dark"] .welcome-card {
+  background: linear-gradient(135deg, #2A2410 0%, #1C2027 100%);
+  border-color: #D8B44C;
+}
+[data-theme="dark"] .welcome-card h2 { color: #FFE8A0; }
+[data-theme="dark"] .welcome-card .welcome-meta { color: #D8B44C; }
+[data-theme="dark"] .welcome-card p { color: #F4E0B0; }
+.welcome-card h2 { font-family: var(--font-serif); font-size: 19px; margin: 0 0 6px; }
+.welcome-card .welcome-meta { font-size: 11px; color: var(--text-secondary); margin-bottom: 8px; }
+
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "firebase/app": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js",
+    "firebase/firestore": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-top">
+    <span class="live-pill"><span class="live-dot"></span> AO VIVO — curadoria por IA ativa</span>
+
+<div class="apex-counter-hub" title="Contador resiliente - sem API externa">
+    🌐 LEITORES: <b id="gCount">...</b> | 👤 VOCÊ: <b id="lCount">0</b>
+</div>
+    <span class="clock" id="clockDisplay">--:--:--</span>
+  </div>
+ <div class="ticker-bar" id="tickerBar">
+  <div class="ticker-track" id="tickerTrack">Carregando avisos do HiperHits...</div>
+</div>
+  <div class="masthead-main">
+    <div class="brand">
+      <div class="brand-title">
+        <span class="hits">JN -</span><span class="hiper">Hiper</span><span class="hits">Hits</span><span class="year">2026</span>
+      </div>
+      <div class="brand-editor">
+        Chefe de Redação: <strong>Gastão Visgueira</strong>
+      </div>
+    </div>
+    <div class="masthead-controls">
+      <button class="icon-btn" id="themeToggleBtn" title="Alternar tema" aria-label="Alternar tema claro/escuro">
+        <svg id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+      </button>
+      <button class="icon-btn" id="exportBtn" title="Exportar JSON" aria-label="Exportar dados">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"></path></svg>
+      </button>
+      <button class="icon-btn" id="importBtn" title="Importar JSON" aria-label="Importar dados">
+        <svg viewBox="0 0 24 24"><path d="M12 15V3m0 0l-4 4m4-4l4 4M4 19h16"></path></svg>
+      </button>
+      <input type="file" id="importFileInput" accept="application/json" class="visually-hidden">
+      <button class="btn btn-ghost" id="adminEntryBtn">Painel do jornalista</button>
+    </div>
+  </div>
+  <nav class="nav-editorias" id="editoriaNav"></nav>
+</header>
+
+<main class="layout">
+  <section class="feed-column">
+    <div class="feed-toolbar">
+      <h2 id="feedTitle">Últimas notícias</h2>
+      <div class="feed-toolbar-right">
+        <div class="view-toggle" id="viewToggle">
+          <button data-view="ativas" class="active" title="Matérias ativas">
+            <svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"></path></svg>
+            Ativas
+          </button>
+          <button data-view="arquivadas" title="Arquivo histórico">
+            <svg viewBox="0 0 24 24"><path d="M3 7h18v13H3zM3 7l2-3h14l2 3M10 12h4"></path></svg>
+            Arquivo
+          </button>
+        </div>
+        <div class="scope-toggle" id="scopeToggle">
+          <button data-scope="TODOS" class="active">Todos</button>
+          <button data-scope="LOCAL">Local</button>
+          <button data-scope="NACIONAL">Nacional</button>
+          <button data-scope="INTERNACIONAL">Internacional</button>
+        </div>
+      </div>
+    </div>
+<div id="welcomeCardMount"></div>
+    <div id="feedList"></div>
+  </section>
+  <aside class="sidebar">
+    <div class="side-card">
+      <h3>Em alta agora</h3>
+      <div id="trendingList"></div>
+    </div>
+        <div class="side-card">
+      <h3>Sobre o Hiper Hits</h3>
+      <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.6;margin:0;">
+        Cobertura independente com curadoria assistida por IA, atualizada em tempo real direto da redação.
+      </p>
+    </div>
+    <div class="side-card">
+      <h3>Super Classificados SAD/BR</h3>
+      <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.6;margin:0;">
+        Anuncie no Super Classificados SAD/BR, parceiro oficial do JN - Hiper Hits.
+        <a href="https://khareis159.github.io/classificados-df/" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:700;text-decoration:none;">Confira aqui →</a>
+      </p>
+    </div>
+  </aside>
+</main>
+
+<footer class="app-footer">
+  <div class="footer-container">
+    <div class="copyright-notice">
+      <p>&copy; 2026 Carlos Alberto Reis — Todos os direitos reservados.</p>
+    </div>
+    <div class="support-pix-box">
+      <span>Apoie o Jornalismo Independente:</span>
+      <a href="https://wa.me/5561999487649?text=Ol%C3%A1%2C%20gostaria%20de%20enviar%20um%20comprovante%20de%20apoio%20PIX!"
+         target="_blank" rel="noopener noreferrer" class="pix-whatsapp-btn">
+         💚 Chave PIX / WhatsApp: <strong>(61) 99948-7649</strong>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- Camada de janelas flutuantes -->
+<div class="window-overlay-layer" id="windowLayer"></div>
+
+<!-- Modal de login administrativo -->
+<div class="modal-scrim" id="loginModal">
+  <form class="modal-box" id="loginForm">
+    <h3>Acesso restrito</h3>
+    <p class="hint">Informe a credencial de editor para acessar o painel do jornalista.</p>
+    <div class="field">
+      <label for="adminKeyInput">Chave de acesso</label>
+      <input type="password" id="adminKeyInput" autocomplete="off" placeholder="••••••••">
+      <div class="field-error" id="loginError">Chave inválida. Tente novamente.</div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="loginCancelBtn">Cancelar</button>
+      <button type="submit" class="btn" id="loginSubmitBtn">Entrar</button>
+    </div>
+  </form>
+</div>
+
+<!-- Modal de confirmação genérico -->
+<div class="modal-scrim" id="confirmModal">
+  <div class="modal-box">
+    <h3 id="confirmTitle">Confirmar ação</h3>
+    <p class="hint" id="confirmBody">Tem certeza?</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="confirmCancelBtn">Cancelar</button>
+      <button class="btn btn-danger" id="confirmOkBtn">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<!-- ===================== PAINEL ADMIN / CMS ===================== -->
+<div class="admin-shell" id="adminShell">
+  <div class="admin-topbar">
+    <div class="admin-brand">Hiper<span>Hits</span> — Painel do Jornalista</div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-ghost" id="adminBackBtn">← Voltar ao site</button>
+      <button class="btn btn-danger" id="adminLogoutBtn">Sair</button>
+    </div>
+  </div>
+  <div class="admin-wrap">
+    <nav class="admin-menu">
+      <button data-panel="dashboard" class="active">Painel geral</button>
+      <button data-panel="articles">Notícias</button>
+      <button data-panel="editor">Nova / Editar</button>
+      <button data-panel="comments">Comentários</button>
+      <button data-panel="data">Importar / Exportar</button>
+      <button data-panel="ticker">🔔 Letreiro & Boas-Vindas</button> 
+  </nav>
+
+    <div class="admin-content">
+      <!-- Dashboard -->
+      <section class="admin-panel active" id="panel-dashboard">
+        <h2>Painel geral</h2>
+        <div class="stat-cards" id="statCards"></div>
+        <h3 style="font-family:var(--font-serif);font-size:15px;margin-bottom:10px;">Mais relevantes agora (IA)</h3>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="dashboardHotTable">
+            <thead><tr><th>Título</th><th>Categoria</th><th>Score IA</th><th>Views</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Lista de notícias -->
+      <section class="admin-panel" id="panel-articles">
+        <h2>Todas as notícias</h2>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="articlesTable">
+            <thead><tr><th>Título</th><th>Categoria</th><th>Escopo</th><th>Status</th><th>Expira em</th><th>Views</th><th>Ações</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+    </section>   <!-- CERTO AGORA -->
+  <!-- PAINEL NOVO AQUI ↓ -->
+  <section class="admin-panel" id="panel-ticker">
+    <h2>🔔 Letreiro Marquee + Card de Boas-Vindas</h2>
+    <div class="editor-grid">
+      <div class="span-2">
+        <label>Mensagens do Letreiro (separe por | )</label>
+        <textarea id="tickerInput" rows="3" style="width:100%;padding:10px;border-radius:6px;border:1px solid var(--border-strong);">🌐 Apoie o jornalismo local - PIX: (61) 99948-7649 | ⭐ Editorial do Dia: nova crônica toda manhã às 6h em COLUNAS | 📢 Anuncie no HiperHits | 🔭 Ufologia, Astrologia e Ciência agora em COLUNAS & Mistérios</textarea>
+        <div style="font-size:11px;color:var(--text-secondary);margin-top:6px;">Ex: Use | para separar. Expira sozinho? Não, fica até você trocar. Salvo no navegador.</div>
+      </div>
+      <div class="span-2">
+        <button class="btn" id="saveTickerBtn">💾 Salvar Letreiro</button>
+        <button class="btn btn-ghost" id="clearTickerBtn">Limpar</button>
+      </div>
+      <div class="span-2" style="border-top:1px dashed var(--border);padding-top:14px;margin-top:10px;">
+        <h4>⭐ Editorial do Dia (Card 24h)</h4>
+        <p style="font-size:12.5px;color:var(--text-secondary);">No formulário de Nova Matéria, marque: <b>Categoria = COLUNAS + Pinado + Editorial do Dia</b>. Ela sobe automaticamente pro card e some em 24h.</p>
+      </div>
+    </div>
+  </section>
+
+       <!-- Editor de notícia -->
+      <section class="admin-panel" id="panel-editor">
+        <h2 id="editorHeading">Nova notícia</h2>
+        <input type="hidden" id="editorArticleId">
+        <div class="editor-grid">
+          <div class="field span-2">
+            <label for="fieldTitle">Título</label>
+            <input type="text" id="fieldTitle" placeholder="Título da matéria">
+          </div>
+          <div class="field span-2">
+            <label for="fieldSummary">Resumo (chamada)</label>
+            <textarea id="fieldSummary" style="min-height:60px;" placeholder="Resumo curto para o feed"></textarea>
+          </div>
+          <div class="field span-2">
+            <label for="fieldContent">Conteúdo completo</label>
+            <textarea id="fieldContent" style="min-height:200px;" placeholder="Texto completo da notícia"></textarea>
+          </div>
+          <div class="field">
+            <label for="fieldCategory">Categoria</label>
+            <select id="fieldCategory">
+              <option value="ESPORTE">Esporte</option>
+              <option value="ARTE">Arte</option>
+              <option value="CINEMA">Cinema</option>
+              <option value="POLICIAL">Policial</option>
+              <option value="ECONOMIA">Economia</option>
+              <option value="POLITICA">Política</option>
+              <option value="TECNOLOGIA">Tecnologia</option>
+              <option value="COLUNAS">Colunas & Mistérios</option>
+            </select>
+          </div>
+ 
+          <label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:13px;"><input type="checkbox" id="aIsWelcome"> ⭐ Marcar como Editorial do Dia (Card 24h - COLUNAS)</label>
+          <label style="display:flex;gap:8px;align-items:center;margin-top:4px;font-size:13px;"><input type="checkbox" id="aIsPinned"> 📌 Pinado no topo</label>  
+
+       <div class="field">
+            <label for="fieldScope">Abrangência</label>
+            <select id="fieldScope">
+              <option value="LOCAL">Local</option>
+              <option value="NACIONAL">Nacional</option>
+              <option value="INTERNACIONAL">Internacional</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fieldLifetime">Tempo de exibição</label>
+            <select id="fieldLifetime">
+              <option value="1">1 hora</option>
+              <option value="6">6 horas</option>
+              <option value="24">24 horas</option>
+              <option value="48" selected>48 horas</option>
+              <option value="72">72 horas</option>
+              <option value="168">7 dias</option>
+              <option value="720">30 dias</option>
+              <option value="never">Sem expiração</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fieldAuthorName">Autor</label>
+            <input type="text" id="fieldAuthorName" placeholder="Nome do jornalista">
+          </div>
+          <div class="field">
+            <label for="fieldCoverImage">URL da imagem de capa</label>
+            <input type="text" id="fieldCoverImage" placeholder="https://...">
+          </div>
+          <div class="field">
+            <label for="fieldSourceUrl">Link da fonte (opcional)</label>
+            <input type="url" id="fieldSourceUrl" placeholder="https://...">
+          </div>
+          <div class="field span-2" id="resetLifetimeWrap" style="display:none;">
+            <label class="field-checkbox">
+              <input type="checkbox" id="fieldResetLifetime">
+              Reiniciar contagem de expiração a partir de agora
+            </label>
+          </div>
+        </div>
+        <div class="modal-actions" style="justify-content:flex-start;margin-top:18px; max-width:1000px;">
+          <button class="btn" id="saveArticleBtn">Salvar notícia</button>
+          <button class="btn btn-ghost" id="clearEditorBtn">Limpar formulário</button>
+        </div>
+
+      <!-- IA - Gerador de Prompt Mestre v2.5.1 -->
+     <div id="panel-ia" style="display:block; margin-top:40px; width:100%; max-width:100%; padding:0; border-top:2px solid #c0392b; padding-top:20px;">
+        <div class="ia-card" id="iaGeneratorCard">
+          <h4>🤖 IA - Gerador de Prompt Mestre</h4>
+          <div class="ia-row">
+            <select id="iaCategory">
+              <option value="TECNOLOGIA">TECNOLOGIA</option>
+              <option value="ESPORTE">ESPORTE</option>
+              <option value="POLITICA">POLITICA</option>
+              <option value="ECONOMIA">ECONOMIA</option>
+              <option value="POLICIAL">POLICIAL</option>
+              <option value="ARTE">ARTE</option>
+              <option value="CINEMA">CINEMA</option>
+              <option value="COLUNAS">COLUNAS</option>
+            </select>
+            <select id="iaQty"><option value="2">2 notícias</option><option value="3">3 notícias</option><option value="5" selected>5 notícias</option><option value="7">7 notícias</option><option value="10">10 notícias</option></select>
+            <select id="iaScope"><option value="NACIONAL">NACIONAL</option><option value="LOCAL">LOCAL</option><option value="INTERNACIONAL">INTERNACIONAL</option></select>
+          </div>
+          <div class="ia-row"><input id="iaTopic" type="text" placeholder="Assunto focado (opcional) ex: Campeonato Brasileiro"></div>
+          <div class="ia-actions">
+            <button type="button" id="btnGeneratePrompt" class="btn btn-primary">Gerar Prompt Mestre</button>
+            <button type="button" id="btnCopyPrompt" class="btn">Copiar Prompt</button>
+          </div>
+          <textarea id="iaPromptBox" class="ia-prompt-box" readonly placeholder="Clique em Gerar Prompt Mestre..."></textarea>
+          <div class="paste-hint">Cole o prompt no ChatGPT / Gemini, copie o JSON que voltar e use em Importar JSON.</div>
+
+          <div style="margin-top:12px; border-top:1px dashed var(--border); padding-top:12px;">
+            <label style="font-size:12px; font-weight:bold;">Ou cole o JSON sujo/limpo da IA aqui e importe direto:</label>
+            <textarea id="iaJsonPaste" class="ia-prompt-box" style="min-height:120px; margin-top:6px;" placeholder="Cole aqui o JSON que veio do ChatGPT (pode vir com [ 1, { 1...)"></textarea>
+            <div class="ia-actions">
+              <button type="button" id="btnImportPasted" class="btn btn-primary">📥 Importar JSON Colado (limpa sujo)</button>
+              <button type="button" id="btnClearPasted" class="btn">Limpar</button>
+            </div>
+          </div>
+
+        </div>
+  </div>
+     </section>
+
+      <!-- Comentários -->
+      <section class="admin-panel" id="panel-comments">
+        <h2>Moderação de comentários</h2>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="commentsTable">
+            <thead><tr><th>Notícia</th><th>Usuário</th><th>Comentário</th><th>Ações</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Importar/Exportar -->
+      <section class="admin-panel" id="panel-data">
+        <h2>Importar / Exportar dados</h2>
+        <p class="hint" style="margin-bottom:16px;">Exporte todo o acervo em JSON estruturado (schema do Hit) ou importe um lote de notícias.</p>
+        <div style="display:flex;gap:10px;">
+          <button class="btn" id="adminExportBtn">Exportar tudo (.json)</button>
+          <button class="btn btn-ghost" id="adminImportBtn">Importar arquivo (.json)</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+/* --------------------------------------------------------------------------
+   js/config/firebase-config.js
+   -------------------------------------------------------------------------
+   Modo Cloud ativado. As credenciais abaixo identificam o projeto Firebase
+   hp-hits. O DataStore detecta a config e opera em Firestore. Sem config,
+   o app roda em modo Local (localStorage).
+   -------------------------------------------------------------------------- */
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyAjKB3XlELL3v5r7oObrnXWbNLsfnrACt4",
+  authDomain: "hp-hits.firebaseapp.com",
+  projectId: "hp-hits",
+  storageBucket: "hp-hits.firebasestorage.app",
+  messagingSenderId: "730623868511",
+  appId: "1:730623868511:web:6fb0d34a1a2974d945a5ea"
+};
+
+// Modo Cloud é determinado pela presença de credenciais válidas
+const CLOUD_MODE_ENABLED = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
+
+let firestoreDb = null;
+let firestoreFns = null;
+
+async function initFirebaseIfConfigured() {
+  if (!CLOUD_MODE_ENABLED) return false;
+  try {
+      const [appMod, firestoreMod] = await Promise.all([
+      import("firebase/app"),
+      import("firebase/firestore")
+    ]);
+    const app = appMod.initializeApp(firebaseConfig);
+    firestoreDb = firestoreMod.getFirestore(app);
+    firestoreFns = firestoreMod;
+    console.info("[HiperHits] Firebase inicializado com sucesso. Projeto:", firebaseConfig.projectId);
+    return true;
+  } catch (err) {
+    console.warn("[HiperHits] Falha ao inicializar Firebase — mantendo modo Local.", err);
+    return false;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   DataStore — camada de persistência (Storage & Cache Manager)
+   Abstrai Firestore (Cloud) e localStorage (Local/fallback) atrás da mesma
+   interface assíncrona, para que o resto do app nunca precise saber qual
+   backend está ativo.
+   -------------------------------------------------------------------------- */
+const LOCAL_DB_KEY = "hiperhits_articles_v1";
+const LOCAL_META_KEY = "hiperhits_meta_v1";
+
+class DataStore {
+  constructor() {
+    this.cloudReady = false;
+    this.listeners = new Set();
+  }
+
+  async init() {
+    this.cloudReady = await initFirebaseIfConfigured();
+    return this.cloudReady ? "cloud" : "local";
+  }
+
+  _readLocal() {
+    try {
+      const raw = localStorage.getItem(LOCAL_DB_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (err) {
+      console.error("[HiperHits] Falha ao ler base local, reiniciando cache.", err);
+      return [];
+    }
+  }
+
+  _writeLocal(list) {
+    localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(list));
+    this.listeners.forEach(fn => fn(list));
+  }
+
+  onChange(fn) {
+    this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
+  }
+
+  async getAll() {
+    if (this.cloudReady) {
+      const { collection, getDocs } = firestoreFns;
+      const snap = await getDocs(collection(firestoreDb, "hits"));
+      return snap.docs.map(d => d.data());
+    }
+    return this._readLocal();
+  }
+
+  async upsert(article) {
+    if (this.cloudReady) {
+      const { doc, setDoc } = firestoreFns;
+      await setDoc(doc(firestoreDb, "hits", article.id), article, { merge: true });
+      return article;
+    }
+    const list = this._readLocal();
+    const idx = list.findIndex(a => a.id === article.id);
+    if (idx >= 0) list[idx] = article; else list.unshift(article);
+    this._writeLocal(list);
+    return article;
+  }
+
+  async remove(articleId) {
+    if (this.cloudReady) {
+      const { doc, deleteDoc } = firestoreFns;
+      await deleteDoc(doc(firestoreDb, "hits", articleId));
+      return;
+    }
+    const list = this._readLocal().filter(a => a.id !== articleId);
+    this._writeLocal(list);
+  }
+
+  async incrementGlobalStat(articleId, field, amount) {
+    if (this.cloudReady) {
+      const { doc, updateDoc, increment } = firestoreFns;
+      await updateDoc(doc(firestoreDb, "hits", articleId), { [field]: increment(amount) });
+      return true;
+    }
+    const list = this._readLocal();
+    const article = list.find(a => a.id === articleId);
+    if (!article) return false;
+    const path = field.split(".");
+    let target = article;
+    for (let i = 0; i < path.length - 1; i++) target = target[path[i]] = target[path[i]] || {};
+    target[path[path.length - 1]] = (target[path[path.length - 1]] || 0) + amount;
+    this._writeLocal(list);
+    return true;
+  }
+
+  subscribeRealtime(callback) {
+    if (this.cloudReady) {
+      const { collection, onSnapshot } = firestoreFns;
+      return onSnapshot(collection(firestoreDb, "hits"), snap => {
+        callback(snap.docs.map(d => d.data()));
+      });
+    }
+    const unsubscribeLocal = this.onChange(callback);
+    const storageHandler = (e) => {
+      if (e.key === LOCAL_DB_KEY) callback(this._readLocal());
+    };
+    window.addEventListener("storage", storageHandler);
+    return () => { unsubscribeLocal(); window.removeEventListener("storage", storageHandler); };
+  }
+}
+
+const store = new DataStore();
+
+/* --------------------------------------------------------------------------
+   js/modules/auth.js — AuthManager
+   ------------------------------------------------------------------------- */
+class AuthManager {
+  static ADMIN_KEY_HASH = "30aef35464fc491d97e4be03c3a10f091bf4e9b0ee3675f3a7be9b135a306ea2";
+  static MAX_ATTEMPTS = 5;
+  static LOCKOUT_MS = 30000;
+
+  static async _sha256(text) {
+    const data = new TextEncoder().encode(text);
+    const buf = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  static _attemptsKey = "hiperhits_admin_attempts";
+
+  static _getAttemptState() {
+    try { return JSON.parse(sessionStorage.getItem(this._attemptsKey) || '{"count":0,"lockedUntil":0}'); }
+    catch { return { count: 0, lockedUntil: 0 }; }
+  }
+
+  static _setAttemptState(state) {
+    sessionStorage.setItem(this._attemptsKey, JSON.stringify(state));
+  }
+
+  static isLockedOut() {
+    const state = this._getAttemptState();
+    return Date.now() < state.lockedUntil;
+  }
+
+  static lockoutRemainingSeconds() {
+    const state = this._getAttemptState();
+    return Math.max(0, Math.ceil((state.lockedUntil - Date.now()) / 1000));
+  }
+
+  static async validateAdmin(keyInput) {
+    if (this.isLockedOut()) return false;
+    const inputHash = await this._sha256(keyInput || "");
+    const knownHash = this.ADMIN_KEY_HASH;
+    const ok = inputHash === knownHash;
+    const state = this._getAttemptState();
+    if (ok) {
+      this._setAttemptState({ count: 0, lockedUntil: 0 });
+      sessionStorage.setItem("isAdminAuthenticated", "true");
+      sessionStorage.setItem("adminAuthAt", String(Date.now()));
+      return true;
+    }
+    const count = state.count + 1;
+    const lockedUntil = count >= this.MAX_ATTEMPTS ? Date.now() + this.LOCKOUT_MS : 0;
+    this._setAttemptState({ count: lockedUntil ? 0 : count, lockedUntil });
+    return false;
+  }
+
+  static isAuthed() {
+    return sessionStorage.getItem("isAdminAuthenticated") === "true";
+  }
+
+  static logout() {
+    sessionStorage.removeItem("isAdminAuthenticated");
+    sessionStorage.removeItem("adminAuthAt");
+  }
+}
+
+/* --------------------------------------------------------------------------
+   js/modules/window-manager.js — WindowManager
+   ------------------------------------------------------------------------- */
+class WindowManager {
+  constructor(layerEl) {
+    this.layer = layerEl;
+    this.stack = [];
+    this.zCounter = 100;
+    this.history = [];
+  }
+
+  open(article, { renderBody, onNavigate } = {}) {
+    const existing = this.stack.find(w => w.articleId === article.id);
+    if (existing) { this._bringToFront(existing.el); return; }
+
+    const win = document.createElement("div");
+    win.className = "floating-window";
+    const isMobile = window.matchMedia("(max-width: 719px)").matches;
+    if (isMobile) {
+      win.style.left = "0px";
+      win.style.top = "0px";
+    } else {
+      const maxLeft = Math.max(0, window.innerWidth - 720);
+      win.style.left = `${Math.min(60 + this.stack.length * 26, maxLeft)}px`;
+      win.style.top = `${Math.max(70, 90 + this.stack.length * 22)}px`;
+    }
+    win.style.zIndex = String(++this.zCounter);
+
+    win.innerHTML = `
+      <div class="window-titlebar" data-drag-handle>
+        <span class="win-title">Leitura — Hiper Hits</span>
+        <div class="window-nav-actions">
+          <button data-action="up" title="Notícia anterior">↑</button>
+          <button data-action="down" title="Próxima notícia">↓</button>
+          <button data-action="close" class="win-close" title="Fechar">✕</button>
+        </div>
+      </div>
+      <div class="window-body" data-body></div>
+    `;
+
+    const bodyEl = win.querySelector("[data-body]");
+    bodyEl.innerHTML = renderBody(article);
+
+    win.querySelector('[data-action="close"]').addEventListener("click", () => this.close(article.id));
+    win.querySelector('[data-action="up"]').addEventListener("click", () => onNavigate?.(article, -1));
+    win.querySelector('[data-action="down"]').addEventListener("click", () => onNavigate?.(article, 1));
+
+    this._enableDrag(win);
+    win.addEventListener("mousedown", () => this._bringToFront(win));
+
+    this.layer.appendChild(win);
+    this.stack.push({ articleId: article.id, el: win });
+    this.history.push(article.id);
+    requestAnimationFrame(() => win.classList.add("is-open"));
+    return { el: win, bodyEl };
+  }
+
+  updateBody(articleId, html) {
+    const w = this.stack.find(w => w.articleId === articleId);
+    if (!w) return;
+    w.el.querySelector("[data-body]").innerHTML = html;
+  }
+
+  close(articleId) {
+    const idx = this.stack.findIndex(w => w.articleId === articleId);
+    if (idx === -1) return;
+    const { el } = this.stack[idx];
+    el.classList.add("is-closing");
+    el.classList.remove("is-open");
+    setTimeout(() => el.remove(), 260);
+    this.stack.splice(idx, 1);
+  }
+
+  closeAll() {
+    [...this.stack].forEach(w => this.close(w.articleId));
+  }
+
+  _bringToFront(el) {
+    el.style.zIndex = String(++this.zCounter);
+  }
+
+  _enableDrag(win) {
+    const handle = win.querySelector("[data-drag-handle]");
+    let dragging = false, offsetX = 0, offsetY = 0;
+
+    // Em mobile (janela em tela cheia), o drag é desabilitado —
+    // só faz sentido em desktop, onde a janela é flutuante e menor que a viewport.
+    const isMobile = () => window.matchMedia("(max-width: 719px)").matches;
+
+    const start = (clientX, clientY) => {
+      if (isMobile()) return;
+      dragging = true;
+      const rect = win.getBoundingClientRect();
+      offsetX = clientX - rect.left;
+      offsetY = clientY - rect.top;
+      this._bringToFront(win);
+    };
+    const move = (clientX, clientY) => {
+      if (!dragging) return;
+      win.style.left = `${Math.max(0, Math.min(window.innerWidth - win.offsetWidth, clientX - offsetX))}px`;
+      win.style.top = `${Math.max(0, Math.min(window.innerHeight - 40, clientY - offsetY))}px`;
+    };
+    const end = () => { dragging = false; };
+
+    handle.addEventListener("mousedown", (e) => { if (e.button === 0) start(e.clientX, e.clientY); });
+    window.addEventListener("mousemove", (e) => move(e.clientX, e.clientY));
+    window.addEventListener("mouseup", end);
+
+    handle.addEventListener("touchstart", (e) => {
+      const t = e.touches[0];
+      if (t) start(t.clientX, t.clientY);
+    }, { passive: true });
+    window.addEventListener("touchmove", (e) => {
+      if (!dragging) return;
+      const t = e.touches[0];
+      if (t) move(t.clientX, t.clientY);
+    }, { passive: true });
+    window.addEventListener("touchend", end);
+    window.addEventListener("touchcancel", end);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   js/modules/counter-engine.js — CounterEngine
+   ------------------------------------------------------------------------- */
+class CounterEngine {
+  static RETRY_QUEUE_KEY = "hiperhits_counter_retry_queue";
+  static SESSION_SEEN_KEY = "hiperhits_session_views";
+
+  static _hasSeenThisSession(articleId) {
+    const seen = JSON.parse(sessionStorage.getItem(this.SESSION_SEEN_KEY) || "[]");
+    return seen.includes(articleId);
+  }
+
+  static _markSeenThisSession(articleId) {
+    const seen = JSON.parse(sessionStorage.getItem(this.SESSION_SEEN_KEY) || "[]");
+    if (!seen.includes(articleId)) {
+      seen.push(articleId);
+      sessionStorage.setItem(this.SESSION_SEEN_KEY, JSON.stringify(seen));
+    }
+  }
+
+  static _pushToRetryQueue(articleId) {
+    const queue = JSON.parse(localStorage.getItem(this.RETRY_QUEUE_KEY) || "[]");
+    queue.push({ articleId, ts: Date.now() });
+    localStorage.setItem(this.RETRY_QUEUE_KEY, JSON.stringify(queue));
+  }
+
+  static async flushRetryQueue(dataStore) {
+    const queue = JSON.parse(localStorage.getItem(this.RETRY_QUEUE_KEY) || "[]");
+    if (!queue.length) return;
+    const remaining = [];
+    for (const item of queue) {
+      try {
+        await dataStore.incrementGlobalStat(item.articleId, "stats.viewsGlobal", 1);
+      } catch (err) {
+        remaining.push(item);
+      }
+    }
+    localStorage.setItem(this.RETRY_QUEUE_KEY, JSON.stringify(remaining));
+  }
+
+  static async incrementHitView(articleId, dataStore) {
+    if (this._hasSeenThisSession(articleId)) return { counted: false };
+    this._markSeenThisSession(articleId);
+
+    const localKey = `hit_views_${articleId}`;
+    const localViews = parseInt(localStorage.getItem(localKey) || "0", 10) + 1;
+    localStorage.setItem(localKey, String(localViews));
+
+    try {
+      await dataStore.incrementGlobalStat(articleId, "stats.viewsGlobal", 1);
+      return { counted: true, synced: true };
+    } catch (error) {
+      console.warn("[HiperHits] Falha no sync global, enfileirando para retry:", error);
+      this._pushToRetryQueue(articleId);
+      return { counted: true, synced: false };
+    }
+  }
+
+  static async incrementShare(articleId, dataStore) {
+    try {
+      await dataStore.incrementGlobalStat(articleId, "stats.shares", 1);
+    } catch (err) {
+      this._pushToRetryQueue(articleId);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   js/modules/ai-curator.js — AICuratorEngine
+   ------------------------------------------------------------------------- */
+class AICuratorEngine {
+  static WEIGHTS = { views: 0.4, comments: 0.4, shares: 0.2 };
+  static HALF_LIFE_HOURS = 12;
+  static HOT_THRESHOLD = 100;
+
+  static calculateRelevance(article) {
+    const now = new Date();
+    const publishedAt = new Date(article.createdAt);
+    const ageInHours = Math.max(0, (now - publishedAt) / (1000 * 60 * 60));
+    const decayFactor = Math.pow(0.5, ageInHours / this.HALF_LIFE_HOURS);
+
+    const views = article.stats?.viewsGlobal || 0;
+    const comments = (article.comments || []).length;
+    const shares = article.stats?.shares || 0;
+
+    const rawScore =
+      (views * this.WEIGHTS.views) +
+      (comments * 10 * this.WEIGHTS.comments) +
+      (shares * 5 * this.WEIGHTS.shares);
+
+    const finalScore = rawScore * decayFactor;
+
+    return {
+      score: parseFloat(finalScore.toFixed(2)),
+      isHot: finalScore > this.HOT_THRESHOLD,
+      ageInHours: parseFloat(ageInHours.toFixed(1))
+    };
+  }
+
+  static rankArticles(articles) {
+    return [...articles]
+      .map(a => ({ article: a, relevance: this.calculateRelevance(a) }))
+      .sort((x, y) => y.relevance.score - x.relevance.score);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   js/modules/io-manager.js — IOManager
+   ------------------------------------------------------------------------- */
+class IOManager {
+  static REQUIRED_FIELDS = ["id", "title", "scope", "category", "author", "createdAt"];
+
+  static validate(article) {
+    const missing = this.REQUIRED_FIELDS.filter(f => article[f] === undefined || article[f] === null || article[f] === "");
+    return { valid: missing.length === 0, missing };
+  }
+
+  static exportAll(articles, filename = "hiper-hits-export.json") {
+    const payload = {
+      $schema: "http://json-schema.org/draft-07/schema#",
+      exportedAt: new Date().toISOString(),
+      count: articles.length,
+      items: articles
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  static async importFromFile(file) {
+    const text = await file.text();
+    let parsed;
+    try {
+      parsed = JSON.parse(text);
+    } catch (err) {
+      throw new Error("Arquivo JSON inválido: " + err.message);
+    }
+    const items = Array.isArray(parsed) ? parsed : (parsed.items || []);
+    const results = { imported: [], rejected: [] };
+    for (let raw of items) {
+      const item = { ...raw };
+      if (!item.id) item.id = 'hit_' + Date.now() + '_' + Math.floor(Math.random()*10000);
+      if (!item.slug && item.title) item.slug = item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60);
+      if (!item.author) item.author = { name: "Redação IA", id: "author_ia", avatar: "", bio: "" };
+      if (typeof item.author === 'string') item.author = { name: item.author, id: "author_ia", avatar: "", bio: "" };
+      if (!item.createdAt) item.createdAt = new Date().toISOString();
+      if (!item.summary) item.summary = (item.content||"").slice(0,180);
+      if (!item.content) item.content = item.summary||"";
+      const { valid, missing } = this.validate(item);
+      if (valid) {
+        // Aplicar defaults para os campos novos, quando ausentes
+        if (!item.media) item.media = { images: [], videos: [], attachments: [] };
+        if (!item.media.images) item.media.images = [];
+        if (!item.media.images[0]) { item.media.images[0] = getAutoCoverForCategory(item.category || 'TECNOLOGIA'); } else { item.media.images[0] = normalizeCoverImage(item.media.images[0], item.category); }
+        if (item.lifetimeHours === undefined) item.lifetimeHours = 48;
+        if (item.lifetimeHours !== null && isNaN(Number(item.lifetimeHours))) item.lifetimeHours = 48;
+        if (item.expiresAt === undefined) {
+          item.expiresAt = item.lifetimeHours === null
+            ? null
+            : new Date(new Date(item.createdAt).getTime() + Number(item.lifetimeHours) * 3600 * 1000).toISOString();
+        }
+        if (item.sourceUrl === undefined) item.sourceUrl = "";
+        results.imported.push(item);
+      } else {
+        results.rejected.push({ item, missing });
+      }
+    }
+    return results;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   js/modules/live-updater.js — LiveUpdater
+   ------------------------------------------------------------------------- */
+class LiveUpdater {
+  constructor(dataStore, onUpdate) {
+    this.store = dataStore;
+    this.onUpdate = onUpdate;
+    this._unsubscribe = null;
+    this._pulseTimer = null;
+    this._expiryPulse = null;
+  }
+
+  start() {
+    this._unsubscribe = this.store.subscribeRealtime((articles) => this.onUpdate(articles));
+    this._pulseTimer = setInterval(async () => {
+      await CounterEngine.flushRetryQueue(this.store);
+    }, 15000);
+    this._expiryPulse = setInterval(() => {
+      // Re-render periódico local para refletir transições feed → arquivo
+      // sem depender de nova escrita no Firestore.
+      this.onUpdate(null);
+    }, 60000);
+  }
+
+  stop() {
+    this._unsubscribe?.();
+    clearInterval(this._pulseTimer);
+    clearInterval(this._expiryPulse);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   js/app.js — Controlador principal da aplicação (Event Loop / UI)
+   -------------------------------------------------------------------------- */
+
+const CATEGORIES = ["ESPORTE", "ARTE", "CINEMA", "POLICIAL", "ECONOMIA", "POLITICA", "TECNOLOGIA", "COLUNAS"];
+const CATEGORY_LABELS = {
+  ESPORTE: "Esporte", ARTE: "Arte", CINEMA: "Cinema", POLICIAL: "Policial",
+  ECONOMIA: "Economia", POLITICA: "Política", TECNOLOGIA: "Tecnologia", COLUNAS: "Colunas & Mistérios"
+};
+
+const COVER_FALLBACK_BY_CATEGORY={ESPORTE:"https://picsum.photos/seed/hiperhits-esporte/800/450",ARTE:"https://picsum.photos/seed/hiperhits-arte/800/450",CINEMA:"https://picsum.photos/seed/hiperhits-cinema/800/450",POLICIAL:"https://picsum.photos/seed/hiperhits-policial/800/450",ECONOMIA:"https://picsum.photos/seed/hiperhits-economia/800/450",POLITICA:"https://picsum.photos/seed/hiperhits-politica/800/450",TECNOLOGIA:"https://picsum.photos/seed/hiperhits-tecnologia/800/450",COLUNAS:"https://picsum.photos/seed/hiperhits-colunas/800/450"};
+function getAutoCoverForCategory(c){return COVER_FALLBACK_BY_CATEGORY[c]||COVER_FALLBACK_BY_CATEGORY.TECNOLOGIA;}
+function normalizeCoverImage(u,c){const t=(u||"").trim();if(!t)return getAutoCoverForCategory(c);if(/^https?:\/\//i.test(t)||/^data:image\//i.test(t))return t;return getAutoCoverForCategory(c);}
+
+const LIFETIME_OPTIONS = {
+  "1": "1 hora",
+  "6": "6 horas",
+  "24": "24 horas",
+  "48": "48 horas",
+  "72": "72 horas",
+  "168": "7 dias",
+  "720": "30 dias",
+  "never": "Sem expiração"
+};
+
+function uid(prefix = "hit") {
+  return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function escapeHtml(str = "") {
+  return String(str)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+}
+
+function timeAgo(iso) {
+  const diffMs = Date.now() - new Date(iso).getTime();
+  const mins = Math.floor(diffMs / 60000);
+  if (mins < 1) return "agora mesmo";
+  if (mins < 60) return `há ${mins} min`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `há ${hours}h`;
+  const days = Math.floor(hours / 24);
+  return `há ${days}d`;
+}
+
+function formatDateTime(iso) {
+  try {
+    return new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+  } catch { return iso; }
+}
+
+/* ---- Utilidades de expiração ---- */
+function isExpired(article) {
+  if (!article || !article.expiresAt) return false;
+  return new Date(article.expiresAt).getTime() < Date.now();
+}
+
+function formatLifetime(hours) {
+  if (hours === null || hours === undefined) return "Sem expiração";
+  const key = String(hours);
+  return LIFETIME_OPTIONS[key] || `${hours}h`;
+}
+
+function formatExpiresIn(expiresAt) {
+  if (!expiresAt) return "Sem expiração";
+  const diffMs = new Date(expiresAt).getTime() - Date.now();
+  if (diffMs <= 0) {
+    const past = Math.abs(diffMs);
+    const h = Math.floor(past / 3600000);
+    if (h < 24) return `expirada há ${h || 1}h`;
+    const d = Math.floor(h / 24);
+    return `expirada há ${d}d`;
+  }
+  const mins = Math.floor(diffMs / 60000);
+  if (mins < 60) return `expira em ${mins} min`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `expira em ${hours}h`;
+  const days = Math.floor(hours / 24);
+  return `expira em ${days}d`;
+}
+
+/* ---- Dados de exemplo (seed) — usados apenas quando o acervo está vazio ---- */
+function buildSeedArticles() {
+  const now = Date.now();
+  const hoursAgo = (h) => new Date(now - h * 3600 * 1000).toISOString();
+  const seeds = [
+    {
+      title: "Seleção garante vaga na final após vitória dramática nos pênaltis",
+      summary: "Time nacional supera adversário em disputa acirrada e avança à decisão do torneio continental.",
+      content: "A partida, disputada em estádio lotado, terminou empatada no tempo regulamentar e foi decidida nos pênaltis. O técnico destacou a resiliência do grupo e projetou a final como 'a mais importante da década'. Torcedores já organizam caravanas para acompanhar a decisão.\n\nA comissão técnica avalia o desgaste físico dos titulares antes de definir a escalação para o próximo confronto.",
+      category: "ESPORTE", scope: "NACIONAL", hours: 2,
+      author: "Marina Costa", views: 1450, comments: 6, shares: 40,
+      lifetimeHours: 24, sourceUrl: ""
+    },
+    {
+      title: "Prefeitura anuncia reforma completa da praça central do bairro",
+      summary: "Obras devem começar no próximo mês e incluem nova iluminação, quadra poliesportiva e área de convivência.",
+      content: "Segundo a administração municipal, o investimento faz parte de um pacote de revitalização de espaços públicos. Moradores relatam expectativa após anos de pedidos por melhorias na região.\n\nA previsão de entrega é de seis meses, com fiscalização acompanhada por conselho comunitário.",
+      category: "POLITICA", scope: "LOCAL", hours: 5,
+      author: "Diego Almeida", views: 320, comments: 2, shares: 5,
+      lifetimeHours: 72, sourceUrl: ""
+    },
+    {
+      title: "Exposição de arte contemporânea reúne artistas locais em galeria histórica",
+      summary: "Mostra gratuita fica em cartaz por três semanas e reúne mais de 40 obras inéditas.",
+      content: "A curadoria buscou valorizar produções da própria cidade, com destaque para técnicas mistas e instalações interativas. A abertura reuniu público além do esperado pelos organizadores.",
+      category: "ARTE", scope: "LOCAL", hours: 10,
+      author: "Renata Souza", views: 210, comments: 1, shares: 3,
+      lifetimeHours: 168, sourceUrl: ""
+    },
+    {
+      title: "Banco central internacional sinaliza ajuste em taxa de juros globais",
+      summary: "Decisão pode impactar mercados emergentes e o custo de crédito no país nos próximos meses.",
+      content: "Analistas dividem opiniões sobre o alcance da medida. Alguns economistas apontam efeito moderado sobre o câmbio, enquanto outros preveem volatilidade de curto prazo em bolsas de valores.",
+      category: "ECONOMIA", scope: "INTERNACIONAL", hours: 1,
+      author: "Paulo Vidal", views: 2100, comments: 9, shares: 60,
+      lifetimeHours: 6, sourceUrl: "https://www.bis.org/"
+    },
+    {
+      title: "Nova lei de proteção de dados entra em vigor com regras mais rígidas",
+      summary: "Empresas terão 180 dias para adequação; multas podem chegar a percentual do faturamento.",
+      content: "A medida amplia direitos de titulares de dados e cria novos mecanismos de fiscalização. Especialistas recomendam que empresas revisem contratos com fornecedores de tecnologia o quanto antes.",
+      category: "TECNOLOGIA", scope: "NACIONAL", hours: 20,
+      author: "Camila Fontes", views: 980, comments: 4, shares: 22,
+      lifetimeHours: 48, sourceUrl: ""
+    },
+    {
+      title: "Polícia prende suspeitos de fraude em licitação pública na região",
+      summary: "Operação conjunta apura desvio de recursos destinados a obras de infraestrutura.",
+      content: "Segundo investigadores, o esquema durava mais de dois anos e envolvia superfaturamento de contratos. Os envolvidos responderão em liberdade até conclusão do inquérito.",
+      category: "POLICIAL", scope: "LOCAL", hours: 30,
+      author: "Bruno Tavares", views: 540, comments: 3, shares: 8,
+      lifetimeHours: 1, sourceUrl: ""
+    },
+    {
+      title: "Filme nacional é selecionado para mostra competitiva em festival europeu",
+      summary: "Produção rodada quase inteiramente com elenco local disputa prêmio principal.",
+      content: "A equipe de produção comemorou a seleção como reconhecimento ao cinema regional. Estreia comercial está prevista para o segundo semestre.",
+      category: "CINEMA", scope: "INTERNACIONAL", hours: 45,
+      author: "Marina Costa", views: 670, comments: 2, shares: 14,
+      lifetimeHours: null, sourceUrl: ""
+    }
+  ];
+
+  return seeds.map((s, i) => ({
+    id: uid(),
+    title: s.title,
+    slug: s.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60),
+    summary: s.summary,
+    content: s.content,
+    author: { name: s.author, id: uid("author"), avatar: "", bio: "" },
+    scope: s.scope,
+    category: s.category,
+    media: { images: [], videos: [], attachments: [] },
+    aiMetrics: { relevanceScore: 0, trendingTopic: false, aiSummary: "" },
+    stats: { viewsGlobal: s.views, shares: s.shares },
+    comments: Array.from({ length: s.comments }).map((_, ci) => ({
+      commentId: uid("cm"),
+      userName: ["Leitor Anônimo", "João P.", "Ana L.", "Sérgio M."][ci % 4],
+      text: "Ótima matéria, acompanhando os desdobramentos.",
+      createdAt: hoursAgo(s.hours - ci * 0.3 >= 0 ? s.hours - ci * 0.3 : 0.1)
+    })),
+    lifetimeHours: s.lifetimeHours,
+    expiresAt: s.lifetimeHours === null
+      ? null
+      : new Date(new Date(hoursAgo(s.hours)).getTime() + s.lifetimeHours * 3600 * 1000).toISOString(),
+    sourceUrl: s.sourceUrl,
+    copyright: "Copyright para Carlos Alberto Reis 2026",
+    createdAt: hoursAgo(s.hours),
+    updatedAt: hoursAgo(s.hours)
+  }));
+}
+/* ---- Estado da aplicação ---- */
+const AppState = {
+  articles: [],
+  currentScope: "TODOS",
+  currentCategory: "TODAS",
+  viewMode: "ativas"
+};
+const windowManager = new WindowManager(document.getElementById("windowLayer"));
+/* ---- Toasts ---- */
+function showToast(message, type = "info") {
+  const stack = document.getElementById("toastStack");
+  const el = document.createElement("div");
+  el.className = `toast ${type}`;
+  el.textContent = message;
+  stack.appendChild(el);
+  requestAnimationFrame(() => el.classList.add("show"));
+  setTimeout(() => {
+    el.classList.remove("show");
+    setTimeout(() => el.remove(), 300);
+  }, 3200);
+}
+/* ---- Confirmação genérica ---- */
+function confirmAction(title, body) {
+  return new Promise((resolve) => {
+    const modal = document.getElementById("confirmModal");
+    document.getElementById("confirmTitle").textContent = title;
+    document.getElementById("confirmBody").textContent = body;
+    modal.classList.add("is-open");
+    const okBtn = document.getElementById("confirmOkBtn");
+    const cancelBtn = document.getElementById("confirmCancelBtn");
+    const cleanup = (result) => {
+      modal.classList.remove("is-open");
+      okBtn.removeEventListener("click", onOk);
+      cancelBtn.removeEventListener("click", onCancel);
+      resolve(result);
+    };
+    const onOk = () => cleanup(true);
+    const onCancel = () => cleanup(false);
+    okBtn.addEventListener("click", onOk);
+    cancelBtn.addEventListener("click", onCancel);
+  });
+}
+/* ---- Filtragem ---- */
+function getFilteredArticles() {
+  const wantExpired = AppState.viewMode === "arquivadas";
+  return AppState.articles.filter(a => {
+    const scopeOk = AppState.currentScope === "TODOS" || a.scope === AppState.currentScope;
+    const catOk = AppState.currentCategory === "TODAS" || a.category === AppState.currentCategory;
+    const expired = isExpired(a);
+    const viewOk = wantExpired ? expired : !expired;
+    return scopeOk && catOk && viewOk;
+  }).sort((a, b) => {
+    if (wantExpired) {
+      // arquivadas: mais recentemente expiradas primeiro
+      const ax = a.expiresAt ? new Date(a.expiresAt).getTime() : 0;
+      const bx = b.expiresAt ? new Date(b.expiresAt).getTime() : 0;
+      return bx - ax;
+    }
+    const pinDiff = (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0);
+    if (pinDiff !== 0) return pinDiff;
+    return new Date(b.createdAt) - new Date(a.createdAt);
+  });
+}
+/* ---- Navegação de editorias ---- */
+function renderEditoriaNav() {
+  const nav = document.getElementById("editoriaNav");
+  const wantExpired = AppState.viewMode === "arquivadas";
+  const pool = AppState.articles.filter(a => (wantExpired ? isExpired(a) : !isExpired(a)));
+  const counts = CATEGORIES.reduce((acc, c) => {
+    acc[c] = pool.filter(a => a.category === c).length;
+    return acc;
+  }, {});
+  const chips = [`<button class="nav-chip ${AppState.currentCategory === "TODAS" ? "active" : ""}" data-cat="TODAS">Todas as editorias</button>`]
+    .concat(CATEGORIES.map(c => `
+      <button class="nav-chip ${AppState.currentCategory === c ? "active" : ""}" data-cat="${c}">
+        ${CATEGORY_LABELS[c]}<span class="count">${counts[c] || 0}</span>
+      </button>
+    `));
+  nav.innerHTML = chips.join("");
+  nav.querySelectorAll(".nav-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      AppState.currentCategory = btn.dataset.cat;
+      renderEditoriaNav();
+      renderFeed();
+    });
+  });
+}
+/* ---- Feed principal ---- */
+function renderFeed() {
+  const list = document.getElementById("feedList");
+  const items = getFilteredArticles();
+  const isArchive = AppState.viewMode === "arquivadas";
+  const titleMap = {
+    TODOS: isArchive ? "Arquivo — todas as matérias" : "Últimas notícias",
+    LOCAL: isArchive ? "Arquivo — local" : "Cobertura local",
+    NACIONAL: isArchive ? "Arquivo — nacional" : "Cobertura nacional",
+    INTERNACIONAL: isArchive ? "Arquivo — internacional" : "Cobertura internacional"
+  };
+  document.getElementById("feedTitle").textContent = titleMap[AppState.currentScope] || (isArchive ? "Arquivo" : "Últimas notícias");
+  if (!items.length) {
+    list.innerHTML = isArchive
+      ? `<div class="empty-state"><strong>Nenhuma matéria no arquivo ainda</strong>Matérias expiradas aparecem aqui automaticamente.</div>`
+      : `<div class="empty-state"><strong>Nenhuma notícia por aqui ainda</strong>Ajuste os filtros ou publique a primeira matéria desta editoria.</div>`;
+    return;
+  }
+  list.innerHTML = items.map(a => {
+    const relevance = AICuratorEngine.calculateRelevance(a);
+    const expired = isExpired(a);
+    const expireMs = a.expiresAt ? new Date(a.expiresAt).getTime() - Date.now() : Infinity;
+    const soon = !expired && expireMs < 3600 * 1000;
+    const expiryClass = expired ? "expired" : (soon ? "soon" : "");
+    const expiryText = a.expiresAt ? formatExpiresIn(a.expiresAt) : "";
+    const sourceDomain = a.sourceUrl ? (() => {
+      try { return new URL(a.sourceUrl).hostname.replace(/^www\./, ""); } catch { return ""; }
+    })() : "";
+    return `
+    <article class="hit-row ${expired ? "is-archived" : ""}" data-id="${a.id}">
+      <div class="hit-thumb">${a.media?.images?.[0] ? `<img src="${escapeHtml(a.media.images[0])}" alt="" onerror="this.onerror=null;this.src='${escapeHtml(getAutoCoverForCategory(a.category))}';">` : "Hiper Hits"}</div>
+      <div class="hit-body">
+        <div class="hit-meta-row">
+          <span class="tag tag-cat">${CATEGORY_LABELS[a.category] || a.category}</span>
+          ${expired ? '<span class="tag tag-archived">Arquivada</span>' : (relevance.isHot ? '<span class="tag tag-hot">Em alta</span>' : "")}
+          ${sourceDomain ? `<span class="tag tag-source">🔗 ${escapeHtml(sourceDomain)}</span>` : ""}
+          <span class="tag-scope">${a.scope} · ${timeAgo(a.createdAt)}</span>
+          ${expiryText ? `<span class="expiry-tag ${expiryClass}">⏱ ${expiryText}</span>` : ""}
+        </div>
+        <h3 class="hit-title">${escapeHtml(a.title)}</h3>
+        <p class="hit-summary">${escapeHtml(a.summary || "")}</p>
+      </div>
+      <div class="hit-stats">
+        <span>👁 ${(a.stats?.viewsGlobal || 0).toLocaleString("pt-BR")}</span>
+        <span>💬 ${(a.comments || []).length}</span>
+        <span>↗ ${a.stats?.shares || 0}</span>
+      </div>
+    </article>`;
+  }).join("");
+
+  list.querySelectorAll(".hit-row").forEach(row => {
+    row.addEventListener("click", () => openArticleWindow(row.dataset.id));
+  });
+}
+/* ---- Sidebar: em alta ---- */
+function renderTrending() {
+  const activeArticles = AppState.articles.filter(a => !isExpired(a));
+  const ranked = AICuratorEngine.rankArticles(activeArticles).slice(0, 5);
+  const el = document.getElementById("trendingList");
+  if (!ranked.length) { el.innerHTML = `<p style="font-size:12.5px;color:var(--text-secondary);">Sem dados suficientes ainda.</p>`; return; }
+  el.innerHTML = ranked.map((r, i) => `
+    <div class="trending-item" data-id="${r.article.id}">
+      <span class="trending-rank">${i + 1}</span>
+      <span class="trending-title">${escapeHtml(r.article.title)}</span>
+    </div>
+  `).join("");
+  el.querySelectorAll(".trending-item").forEach(item => {
+    item.addEventListener("click", () => openArticleWindow(item.dataset.id));
+  });
+}
+/* ---- Janela de leitura de artigo ---- */
+function renderArticleWindowBody(article) {
+  const relevance = AICuratorEngine.calculateRelevance(article);
+  const expired = isExpired(article);
+   let raw = (article.content || "").trim().replace(/^\s*\[\s*/, "").replace(/\s*\]\s*$/, "");
+  let paragraphs;
+  if (raw.includes("<p>") || raw.includes("<h3>") || raw.includes("</p>")) {
+    let c = raw.replace(/^(\s*<\/p>\s*)+/i, "").replace(/(\s*<p>\s*)+$/i, "").trim();
+    paragraphs = c;
+  } else {
+    paragraphs = raw.split(/\n+/).filter(Boolean).map(p => `<p>${escapeHtml(p)}</p>`).join("");
+  }
+  const commentsHtml = (article.comments || []).map(c => `
+    <div class="comment-item">
+      <span class="c-name">${escapeHtml(c.userName)}</span>
+      <span class="c-time">${formatDateTime(c.createdAt)}</span>
+      <div>${escapeHtml(c.text)}</div>
+    </div>
+  `).join("") || `<p style="color:var(--text-secondary);font-size:13px;">Seja o primeiro a comentar.</p>`;
+  const archivedNotice = expired
+    ? `<div class="win-article-archived-notice">📁 Matéria arquivada — ${formatExpiresIn(article.expiresAt)}.</div>`
+    : "";
+  const sourceLine = article.sourceUrl
+    ? `<div class="win-article-source">Fonte: <a href="${escapeHtml(article.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(article.sourceUrl)}</a></div>`
+    : "";
+  return `
+    <div class="win-article-tag-row">
+      <span class="tag tag-cat">${CATEGORY_LABELS[article.category] || article.category}</span>
+      ${expired ? '<span class="tag tag-archived">Arquivada</span>' : (relevance.isHot ? '<span class="tag tag-hot">Em alta</span>' : "")}
+      <span class="tag-scope">${article.scope}</span>
+    </div>
+    <h1 class="win-article-title">${escapeHtml(article.title)}</h1>
+    <div class="win-article-byline">
+      <span>Por ${escapeHtml(article.author?.name || "Redação")}</span>
+      <span>${formatDateTime(article.createdAt)}</span>
+      <span>👁 ${(article.stats?.viewsGlobal || 0).toLocaleString("pt-BR")}</span>
+      <button class="icon-btn" data-share style="width:auto;height:auto;padding:4px 10px;">↗ Compartilhar</button>
+    </div>
+    ${archivedNotice}
+    ${article.media?.images?.[0] ? `<img class="win-article-cover" src="${escapeHtml(article.media.images[0])}" alt="" onerror="this.onerror=null;this.src='${escapeHtml(getAutoCoverForCategory(article.category))}';">` : ""}
+    <div class="win-article-body">${paragraphs || "<p>Conteúdo em edição.</p>"}</div>
+    ${sourceLine}
+    <div class="win-comments">
+      <h4>Comentários (${(article.comments || []).length})</h4>
+      <div data-comments-list>${commentsHtml}</div>
+      <form class="comment-form" data-comment-form>
+        <input type="text" name="userName" placeholder="Seu nome" required>
+        <input type="text" name="text" placeholder="Escreva um comentário" required style="flex:2;">
+        <button class="btn" type="submit">Enviar</button>
+      </form>
+    </div>
+  `;
+}
+async function openArticleWindow(articleId) {
+  const article = AppState.articles.find(a => a.id === articleId);
+  if (!article) return;
+
+  windowManager.open(article, {
+    renderBody: renderArticleWindowBody,
+    onNavigate: (current, direction) => navigateArticleWindow(current, direction)
+  });
+  wireArticleWindowEvents(article);
+  const counted = await CounterEngine.incrementHitView(articleId, store);
+  if (counted.counted) {
+    const fresh = AppState.articles.find(a => a.id === articleId);
+    if (fresh) fresh.stats.viewsGlobal = (fresh.stats.viewsGlobal || 0) + 1;
+    renderFeed(); renderTrending();
+  }
+}
+function wireArticleWindowEvents(article) {
+  setTimeout(() => {
+    const winEntry = windowManager.stack.find(w => w.articleId === article.id);
+    if (!winEntry) return;
+    const el = winEntry.el;
+    el.querySelector("[data-share]")?.addEventListener("click", async () => {
+      await CounterEngine.incrementShare(article.id, store);
+      const fresh = AppState.articles.find(a => a.id === article.id);
+      if (fresh) fresh.stats.shares = (fresh.stats.shares || 0) + 1;
+      const shareUrl = `${location.origin}${location.pathname}#hit=${encodeURIComponent(article.slug || article.id)}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast("Link copiado! Cole onde quiser compartilhar.", "success");
+      } catch (err) {
+        showToast("Não deu pra copiar automaticamente. Link: " + shareUrl, "warning");
+      }
+      renderFeed(); renderTrending();
+    });
+    const form = el.querySelector("[data-comment-form]");
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const userName = (fd.get("userName") || "").toString().trim();
+      const text = (fd.get("text") || "").toString().trim();
+      if (!userName || !text) return;
+      const fresh = AppState.articles.find(a => a.id === article.id);
+      fresh.comments = fresh.comments || [];
+      fresh.comments.push({ commentId: uid("cm"), userName, text, createdAt: new Date().toISOString() });
+      await store.upsert(fresh);
+      form.reset();
+      windowManager.updateBody(article.id, renderArticleWindowBody(fresh));
+      wireArticleWindowEvents(fresh);
+      renderFeed();
+      showToast("Comentário publicado.", "success");
+    });
+  }, 0);
+}
+function navigateArticleWindow(currentArticle, direction) {
+  const ordered = getFilteredArticles();
+  const idx = ordered.findIndex(a => a.id === currentArticle.id);
+  if (idx === -1) return;
+  const nextIdx = idx + direction;
+  if (nextIdx < 0 || nextIdx >= ordered.length) {
+    showToast(direction < 0 ? "Você já está na notícia mais recente." : "Fim do feed atual.", "info");
+    return;
+  }
+  windowManager.close(currentArticle.id);
+  openArticleWindow(ordered[nextIdx].id);
+}
+/* ==========================================================================
+   PAINEL ADMIN — renderização e ações
+   ========================================================================== */
+function renderAdminDashboard() {
+  const total = AppState.articles.length;
+  const totalViews = AppState.articles.reduce((s, a) => s + (a.stats?.viewsGlobal || 0), 0);
+  const totalComments = AppState.articles.reduce((s, a) => s + (a.comments || []).length, 0);
+  const activeArticles = AppState.articles.filter(a => !isExpired(a));
+  const ranked = AICuratorEngine.rankArticles(activeArticles);
+  const hotCount = ranked.filter(r => r.relevance.isHot).length;
+  document.getElementById("statCards").innerHTML = `
+    <div class="stat-card"><div class="num">${total}</div><div class="label">Notícias publicadas</div></div>
+    <div class="stat-card"><div class="num">${totalViews.toLocaleString("pt-BR")}</div><div class="label">Visualizações totais</div></div>
+    <div class="stat-card"><div class="num">${totalComments}</div><div class="label">Comentários recebidos</div></div>
+    <div class="stat-card"><div class="num">${hotCount}</div><div class="label">Em alta pela IA agora</div></div>
+  `;
+  const tbody = document.querySelector("#dashboardHotTable tbody");
+  tbody.innerHTML = ranked.slice(0, 8).map(r => `
+    <tr>
+      <td>${escapeHtml(r.article.title)}</td>
+      <td>${CATEGORY_LABELS[r.article.category] || r.article.category}</td>
+      <td>${r.relevance.score}${r.relevance.isHot ? ' <span class="status-badge hot">quente</span>' : ""}</td>
+      <td>${(r.article.stats?.viewsGlobal || 0).toLocaleString("pt-BR")}</td>
+    </tr>
+  `).join("") || `<tr><td colspan="4" style="color:var(--text-secondary);">Sem notícias cadastradas.</td></tr>`;
+}
+function renderAdminArticlesTable() {
+  const tbody = document.querySelector("#articlesTable tbody");
+  const sorted = [...AppState.articles].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  tbody.innerHTML = sorted.map(a => {
+    const relevance = AICuratorEngine.calculateRelevance(a);
+    const expired = isExpired(a);
+    let statusBadge;
+    if (expired) statusBadge = '<span class="status-badge archived">Arquivada</span>';
+    else if (relevance.isHot) statusBadge = '<span class="status-badge hot">Em alta</span>';
+    else statusBadge = '<span class="status-badge ok">Normal</span>';
+    const expireText = formatExpiresIn(a.expiresAt);
+    return `
+    <tr data-id="${a.id}">
+      <td>${escapeHtml(a.title)}</td>
+      <td>${CATEGORY_LABELS[a.category] || a.category}</td>
+      <td>${a.scope}</td>
+      <td>${statusBadge}</td>
+      <td>${expireText}</td>
+      <td>${(a.stats?.viewsGlobal || 0).toLocaleString("pt-BR")}</td>
+      <td class="row-actions">
+        <button data-edit="${a.id}">Editar</button>
+        ${expired ? `<button data-reactivate="${a.id}" class="reactivate">Reativar</button>` : ""}
+        <button data-delete="${a.id}" class="danger">Excluir</button>
+      </td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="7" style="color:var(--text-secondary);">Nenhuma notícia cadastrada ainda.</td></tr>`;
+  tbody.querySelectorAll("[data-edit]").forEach(btn => btn.addEventListener("click", () => loadArticleIntoEditor(btn.dataset.edit)));
+  tbody.querySelectorAll("[data-delete]").forEach(btn => btn.addEventListener("click", () => deleteArticleFlow(btn.dataset.delete)));
+  tbody.querySelectorAll("[data-reactivate]").forEach(btn => btn.addEventListener("click", () => reactivateArticleFlow(btn.dataset.reactivate)));
+}
+function renderCommentsAdminTable() {
+  const tbody = document.querySelector("#commentsTable tbody");
+  const rows = [];
+  AppState.articles.forEach(a => {
+    (a.comments || []).forEach(c => rows.push({ articleId: a.id, articleTitle: a.title, ...c }));
+  });
+  rows.sort((x, y) => new Date(y.createdAt) - new Date(x.createdAt));
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td>${escapeHtml(r.articleTitle)}</td>
+      <td>${escapeHtml(r.userName)}</td>
+      <td>${escapeHtml(r.text)}</td>
+      <td class="row-actions"><button data-del-comment="${r.articleId}|${r.commentId}" class="danger">Remover</button></td>
+    </tr>
+  `).join("") || `<tr><td colspan="4" style="color:var(--text-secondary);">Nenhum comentário recebido ainda.</td></tr>`;
+  tbody.querySelectorAll("[data-del-comment]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const [articleId, commentId] = btn.dataset.delComment.split("|");
+      const article = AppState.articles.find(a => a.id === articleId);
+      if (!article) return;
+      const ok = await confirmAction("Remover comentário", "Esta ação não pode ser desfeita.");
+      if (!ok) return;
+      article.comments = (article.comments || []).filter(c => c.commentId !== commentId);
+      await store.upsert(article);
+      renderCommentsAdminTable();
+      renderAdminDashboard();
+      showToast("Comentário removido.", "success");
+    });
+  });
+}
+function loadArticleIntoEditor(articleId) {
+  const a = AppState.articles.find(x => x.id === articleId);
+  if (!a) return;
+  document.getElementById("editorHeading").textContent = "Editar notícia";
+  document.getElementById("editorArticleId").value = a.id;
+  document.getElementById("fieldTitle").value = a.title || "";
+  document.getElementById("fieldSummary").value = a.summary || "";
+  document.getElementById("fieldContent").value = a.content || "";
+  document.getElementById("fieldCategory").value = a.category || "TECNOLOGIA";
+  document.getElementById("fieldScope").value = a.scope || "LOCAL";
+  document.getElementById("fieldAuthorName").value = a.author?.name || "";
+  document.getElementById("fieldCoverImage").value = a.media?.images?.[0] || "";
+  document.getElementById("fieldSourceUrl").value = a.sourceUrl || "";
+  document.getElementById("aIsWelcome").checked = !!a.isWelcome;
+  document.getElementById("aIsPinned").checked  = !!a.isPinned;
+  const lifetimeValue = (a.lifetimeHours === null || a.lifetimeHours === undefined) ? "never" : String(a.lifetimeHours);
+  const lifetimeSelect = document.getElementById("fieldLifetime");
+  // Fallback: se por algum motivo a opção não existir, usa 48
+  const optionExists = Array.from(lifetimeSelect.options).some(o => o.value === lifetimeValue);
+  lifetimeSelect.value = optionExists ? lifetimeValue : "48";
+  document.getElementById("fieldResetLifetime").checked = false;
+  document.getElementById("resetLifetimeWrap").style.display = "";
+  switchAdminPanel("editor");
+}
+function clearEditorForm() {
+  document.getElementById("editorHeading").textContent = "Nova notícia";
+  document.getElementById("editorArticleId").value = "";
+  ["fieldTitle", "fieldSummary", "fieldContent", "fieldAuthorName", "fieldCoverImage", "fieldSourceUrl"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("fieldCategory").value = "TECNOLOGIA";
+  document.getElementById("fieldScope").value = "LOCAL";
+  document.getElementById("fieldLifetime").value = "48";
+  document.getElementById("fieldResetLifetime").checked = false;
+  document.getElementById("resetLifetimeWrap").style.display = "none";
+  document.getElementById("aIsWelcome").checked = false;
+  document.getElementById("aIsPinned").checked  = false;
+}
+async function saveArticleFromEditor() {
+  const id = document.getElementById("editorArticleId").value || uid();
+  const title = document.getElementById("fieldTitle").value.trim();
+  if (!title) { showToast("O título é obrigatório.", "error"); return; }
+  const sourceUrlRaw = document.getElementById("fieldSourceUrl").value.trim();
+  if (sourceUrlRaw && !/^https?:\/\//i.test(sourceUrlRaw)) {
+    showToast("O link da fonte deve começar com http:// ou https://", "error");
+    return;
+  }
+  const lifetimeValue = document.getElementById("fieldLifetime").value;
+  const lifetimeHours = lifetimeValue === "never" ? null : Number(lifetimeValue);
+  const resetLifetime = document.getElementById("fieldResetLifetime").checked;
+  const existing = AppState.articles.find(a => a.id === id);
+  const now = new Date().toISOString();
+  const baseForExpiry = (existing && !resetLifetime) ? existing.createdAt : now;
+  const expiresAt = lifetimeHours === null
+    ? null
+    : new Date(new Date(baseForExpiry).getTime() + lifetimeHours * 3600 * 1000).toISOString();
+  const article = {
+    id,
+    title,
+    slug: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60),
+    summary: document.getElementById("fieldSummary").value.trim(),
+    content: document.getElementById("fieldContent").value.trim(),
+    author: { name: document.getElementById("fieldAuthorName").value.trim() || "Redação", id: existing?.author?.id || uid("author"), avatar: "", bio: "" },
+    scope: document.getElementById("fieldScope").value,
+    category: document.getElementById("fieldCategory").value,
+    media: { images: [normalizeCoverImage(document.getElementById("fieldCoverImage").value.trim(), document.getElementById("fieldCategory").value)], videos: [], attachments: [] },
+    aiMetrics: existing?.aiMetrics || { relevanceScore: 0, trendingTopic: false, aiSummary: "" },
+    stats: existing?.stats || { viewsGlobal: 0, shares: 0 },
+    comments: existing?.comments || [],
+    lifetimeHours,
+    expiresAt,
+    sourceUrl: sourceUrlRaw,
+    copyright: "Copyright para Carlos Alberto Reis 2026",
+    createdAt: existing?.createdAt || now,
+    updatedAt: now,
+// ADD 7 — flags de Editorial do Dia / Pinado ↓
+    isWelcome: document.getElementById("aIsWelcome")?.checked || false,
+    isPinned: document.getElementById("aIsPinned")?.checked || false
+  };
+  if (article.isWelcome) { article.category = 'COLUNAS'; article.lifetimeHours = 24;
+    article.expiresAt = new Date(Date.now() + 24 * 3600 * 1000).toISOString();
+  }
+  const { valid, missing } = IOManager.validate(article);
+  if (!valid) { showToast("Campos obrigatórios ausentes: " + missing.join(", "), "error"); return; }
+
+  await store.upsert(article);
+  clearEditorForm();
+  switchAdminPanel("articles");
+  showToast(existing ? "Notícia atualizada." : "Notícia publicada.", "success");
+}
+async function deleteArticleFlow(articleId) {
+  const article = AppState.articles.find(a => a.id === articleId);
+  if (!article) return;
+  const ok = await confirmAction("Excluir notícia", `Remover "${article.title}" permanentemente?`);
+  if (!ok) return;
+  await store.remove(articleId);
+  showToast("Notícia excluída.", "success");
+}
+async function reactivateArticleFlow(articleId) {
+  const article = AppState.articles.find(a => a.id === articleId);
+  if (!article) return;
+  const ok = await confirmAction(
+    "Reativar notícia",
+    `Estender a exibição de "${article.title}" por mais ${formatLifetime(article.lifetimeHours ?? 48)} a partir de agora?`
+  );
+  if (!ok) return;
+  const hours = (article.lifetimeHours === null || article.lifetimeHours === undefined) ? 48 : article.lifetimeHours;
+  article.lifetimeHours = hours;
+  article.expiresAt = new Date(Date.now() + hours * 3600 * 1000).toISOString();
+  article.updatedAt = new Date().toISOString();
+  await store.upsert(article);
+  renderAdminArticlesTable();
+  showToast("Notícia reativada.", "success");
+}
+function switchAdminPanel(panelName) {
+  document.querySelectorAll(".admin-menu button").forEach(b => b.classList.toggle("active", b.dataset.panel === panelName));
+  document.querySelectorAll(".admin-panel").forEach(p => p.classList.toggle("active", p.id === `panel-${panelName}`));
+  if (panelName === "dashboard") renderAdminDashboard();
+  if (panelName === "articles") renderAdminArticlesTable();
+  if (panelName === "comments") renderCommentsAdminTable();
+}
+function refreshAdminViewsIfOpen() {
+  if (!document.getElementById("adminShell").classList.contains("is-open")) return;
+  const activePanel = document.querySelector(".admin-menu button.active")?.dataset.panel || "dashboard";
+  switchAdminPanel(activePanel);
+}
+/* ==========================================================================
+   TEMA CLARO/ESCURO
+   ========================================================================== */
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("hiperhits_theme", theme);
+  const icon = document.getElementById("themeIcon");
+  icon.innerHTML = theme === "dark"
+    ? '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>'
+    : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>';
+
+  // Atualiza a barra de status do navegador (Android/iOS PWA) com o tema atual
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute("content", theme === "dark" ? "#14171D" : "#F4F0E6");
+  }
+}
+function initCoverPreview(){const i=document.getElementById("fieldCoverImage");const c=document.getElementById("fieldCategory");if(!i)return;let p=document.getElementById("coverPreviewImg");if(!p){p=document.createElement("img");p.id="coverPreviewImg";p.className="cover-preview";i.insertAdjacentElement('afterend',p);const hint=document.createElement("div");hint.className="paste-hint";hint.textContent="Dica: de um Ctrl+V aqui com um print copiado — funciona!";p.insertAdjacentElement('afterend',hint);}const u=()=>{const v=i.value.trim();if(!v){p.src=getAutoCoverForCategory(c?c.value:"TECNOLOGIA");}else if(/^data:image\//i.test(v)||/^https?:\/\//i.test(v)){p.src=v;}else{p.src=getAutoCoverForCategory(c?c.value:"TECNOLOGIA");}p.classList.add("show");};i.addEventListener("input",u);if(c)c.addEventListener("change",u);i.addEventListener("paste",(e)=>{const items=e.clipboardData&&e.clipboardData.items;if(!items)return;for(let k=0;k<items.length;k++){const it=items[k];if(it.type.indexOf("image")!== -1){const file=it.getAsFile();if(!file)continue;e.preventDefault();const reader=new FileReader();reader.onload=(ev)=>{i.value=ev.target.result;u();showToast("Print colado! Pronto pra salvar.","success");};reader.readAsDataURL(file);break;}}});u();}
+
+function initIAPromptGenerator(){
+  const cat=document.getElementById("iaCategory");
+  const qty=document.getElementById("iaQty");
+  const scope=document.getElementById("iaScope");
+  const topic=document.getElementById("iaTopic");
+  const box=document.getElementById("iaPromptBox");
+  const btnGen=document.getElementById("btnGeneratePrompt");
+  const btnCopy=document.getElementById("btnCopyPrompt");
+  if(!btnGen ||!cat ||!qty ||!scope ||!box){ console.warn("IA Generator: elementos não encontrados"); return; }
+   btnGen.addEventListener("click",()=>{
+    try{
+      const c=cat.value||"TECNOLOGIA";const q=qty.value||"5";const s=scope.value||"NACIONAL";const t=(topic.value||"").trim();
+      const todayISO = new Date().toISOString().slice(0,10);
+      const today = new Date().toLocaleDateString("pt-BR") + " (" + todayISO + ")";
+      const cover=getAutoCoverForCategory(c);
+      const prompt=`Você é REDATOR-CHEFE do portal HiperHits, data ${today}. Gere EXATAMENTE ${q} notícias REAIS, ATUAIS de hoje (${today}) sobre ${c}, escopo ${s}${t?`, FOCO: ${t}`:""}. SAÍDA: APENAS array JSON puro, sem markdown. Cada objeto: {"title":"90 chars máx","summary":"160-200 chars","content":"<p>Lead</p><h3>Sub</h3><p>450+ palavras, só <p> e <h3></p>","category":"${c}","scope":"${s}","lifetimeHours":48,"media":{"images":["URL Unsplash real sobre o tema, se não achar use ${cover}"]},"sourceUrl":""}. Nunca deixe media vazio. Estilo imparcial HiperHits. RETORNE SÓ JSON.`;
+      box.value=prompt;
+      box.focus();
+      if(typeof showToast==="function") showToast("Prompt Mestre gerado!","success");
+       }catch(err){ console.error(err); showToast("Erro ao gerar prompt: " + err.message, "error"); }
+  });
+    btnCopy?.addEventListener("click", async () => {
+    if(!box.value){ if(typeof showToast==="function") showToast("Gere primeiro","warning"); return; }
+    try{ await navigator.clipboard.writeText(box.value); if(typeof showToast==="function") showToast("Copiado! Cole no ChatGPT.","success"); }catch(e){ box.select(); document.execCommand("copy"); }
+  });
+  const pasteBox=document.getElementById("iaJsonPaste");
+  const btnImportPasted=document.getElementById("btnImportPasted");
+  const btnClearPasted=document.getElementById("btnClearPasted");
+  if(btnImportPasted){
+    btnClearPasted?.addEventListener("click",()=>{pasteBox.value="";});
+    btnImportPasted.addEventListener("click", async()=>{
+      let raw = pasteBox.value.trim();
+      if(!raw){ showToast("Cole o JSON da IA primeiro","warning"); return; }
+      try{
+        raw = raw.replace(/^\s*Pergunta respondida.*$/gm, "");
+        raw = raw.replace(/^\s*\[\s*\d+\s*/m, "[");
+        raw = raw.replace(/\{\s*\d+\s*\n\s*"/g, '{"');
+        raw = raw.replace(/"\s*\}\s*,\s*\d+\s*\n/g, '"},');
+        raw = raw.replace(/"\s*\}\s*,\s*\d+\s*\{\s*\d+/g, '"},{');
+        raw = raw.replace(/^\s*\d+\s*$/gm, "");
+        const firstBracket = raw.indexOf('[');
+        const lastBracket = raw.lastIndexOf(']');
+        if(firstBracket!==-1 && lastBracket!==-1) raw = raw.substring(firstBracket, lastBracket+1);
+        let parsed = JSON.parse(raw);
+        const items = Array.isArray(parsed)? parsed : (parsed.items || []);
+        let ok=0, fail=0;
+        for(let r of items){
+          let item = {...r};
+          if(!item.title ||!item.content) { fail++; continue; }
+          if(!item.id) item.id = 'hit_' + Date.now() + '_' + Math.floor(Math.random()*10000);
+          if(!item.slug && item.title) item.slug = item.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,60);
+          if(!item.author) item.author = { name: "Redação IA", id: "author_ia", avatar:"", bio:"" };
+          if(typeof item.author==='string') item.author = { name: item.author, id:"author_ia", avatar:"", bio:"" };
+          if(!item.createdAt) item.createdAt = new Date().toISOString();
+          if(!item.summary) item.summary = (item.content||"").slice(0,180);
+          if(!item.media) item.media = { images: [] };
+          if(!item.media.images?.[0]) item.media.images = [getAutoCoverForCategory(item.category||'TECNOLOGIA')];
+          if(item.lifetimeHours===undefined) item.lifetimeHours=48;
+          if(item.lifetimeHours!==null && isNaN(Number(item.lifetimeHours))) item.lifetimeHours=48;
+          if(item.expiresAt===undefined) item.expiresAt = item.lifetimeHours===null?null:new Date(new Date(item.createdAt).getTime()+Number(item.lifetimeHours)*3600*1000).toISOString();
+          await store.upsert(item);
+          ok++;
+        }
+        showToast(`${ok} notícia(s) importada(s) direto da IA! ${fail?`, ${fail} falharam`:''}`, ok?"success":"error");
+        if(ok) { pasteBox.value=""; renderFeed(); refreshAdminViewsIfOpen(); }
+      }catch(e){
+        console.error(e);
+        showToast("JSON ainda inválido: "+e.message+" - tente usar o limpo","error");
+      }
+    });
+  }
+}
+function initTheme() {
+  const saved = localStorage.getItem("hiperhits_theme") ||
+    (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  applyTheme(saved);
+  document.getElementById("themeToggleBtn").addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    applyTheme(current === "dark" ? "light" : "dark");
+  });
+}
+/* ==========================================================================
+   RELÓGIO DO MASTHEAD
+   ========================================================================== */
+function initClock() {
+  const el = document.getElementById("clockDisplay");
+  const tick = () => { el.textContent = new Date().toLocaleTimeString("pt-BR"); };
+  tick();
+  setInterval(tick, 1000);
+}
+/* ==========================================================================
+   FILTRO DE ESCOPO (Local/Nacional/Internacional)
+   ========================================================================== */
+function initScopeToggle() {
+  const wrap = document.getElementById("scopeToggle");
+  wrap.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      wrap.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      AppState.currentScope = btn.dataset.scope;
+      renderFeed();
+    });
+  });
+}
+/* ==========================================================================
+   TOGGLE ATIVAS / ARQUIVO
+   ========================================================================== */
+function initViewToggle() {
+  const wrap = document.getElementById("viewToggle");
+  wrap.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      wrap.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      AppState.viewMode = btn.dataset.view;
+      renderEditoriaNav();
+      renderFeed();
+    });
+  });
+}
+/* ==========================================================================
+   LOGIN / PAINEL ADMIN
+   ========================================================================== */
+function openAdminShellDirect() {
+  document.getElementById("adminShell").classList.add("is-open");
+  switchAdminPanel("dashboard");
+}
+function initAdminAccessFlow() {
+  const loginModal = document.getElementById("loginModal");
+  const keyInput = document.getElementById("adminKeyInput");
+  const errorEl = document.getElementById("loginError");
+  document.getElementById("adminEntryBtn").addEventListener("click", () => {
+    if (AuthManager.isAuthed()) { openAdminShellDirect(); return; }
+    keyInput.value = "";
+    errorEl.classList.remove("show");
+    loginModal.classList.add("is-open");
+    setTimeout(() => keyInput.focus(), 50);
+  });
+  document.getElementById("loginCancelBtn").addEventListener("click", () => loginModal.classList.remove("is-open"));
+  const submitLogin = async () => {
+    if (AuthManager.isLockedOut()) {
+      errorEl.textContent = `Muitas tentativas. Aguarde ${AuthManager.lockoutRemainingSeconds()}s.`;
+      errorEl.classList.add("show");
+      return;
+    }
+    const ok = await AuthManager.validateAdmin(keyInput.value);
+    if (ok) {
+      loginModal.classList.remove("is-open");
+      openAdminShellDirect();
+      showToast("Bem-vindo(a) ao painel do jornalista.", "success");
+    } else {
+      errorEl.textContent = AuthManager.isLockedOut()
+        ? `Muitas tentativas. Aguarde ${AuthManager.lockoutRemainingSeconds()}s.`
+        : "Chave inválida. Tente novamente.";
+      errorEl.classList.add("show");
+    }
+  };
+   document.getElementById("loginForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    submitLogin();
+  });
+  document.getElementById("adminBackBtn").addEventListener("click", () => {
+    document.getElementById("adminShell").classList.remove("is-open");
+  });
+  document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
+    const ok = await confirmAction("Sair do painel", "Deseja encerrar a sessão administrativa?");
+    if (!ok) return;
+    AuthManager.logout();
+    document.getElementById("adminShell").classList.remove("is-open");
+    showToast("Sessão encerrada.", "info");
+  });
+  document.querySelectorAll(".admin-menu button").forEach(btn => {
+    btn.addEventListener("click", () => switchAdminPanel(btn.dataset.panel));
+  });
+  document.getElementById("saveArticleBtn").addEventListener("click", saveArticleFromEditor);
+  document.getElementById("clearEditorBtn").addEventListener("click", clearEditorForm);
+  document.getElementById("adminExportBtn")?.addEventListener("click", () => IOManager.exportAll(AppState.articles));
+  document.getElementById("adminImportBtn")?.addEventListener("click", () => triggerImportFlow());
+}
+/* ==========================================================================
+   IMPORTAR / EXPORTAR (barra superior)
+   ========================================================================== */
+function triggerImportFlow() {
+  const inp = document.getElementById("importFileInput");
+  if (!inp) { showToast("Input de import não encontrado", "error"); return; }
+  inp.click();
+}
+function initImportExportTopbar() {
+  document.getElementById("exportBtn")?.addEventListener("click", () => IOManager.exportAll(AppState.articles));
+  document.getElementById("importBtn")?.addEventListener("click", () => triggerImportFlow());
+
+  document.getElementById("importFileInput").addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      const { imported, rejected } = await IOManager.importFromFile(file);
+      for (const item of imported) await store.upsert(item);
+      showToast(`${imported.length} notícia(s) importada(s)${rejected.length ? `, ${rejected.length} rejeitada(s)` : ""}.`, imported.length ? "success" : "error");
+    } catch (err) {
+      showToast("Falha ao importar: " + err.message, "error");
+    }
+  });
+}
+/* ==========================================================================
+   TICKER EDITÁVEL + WELCOME CARD
+   ========================================================================== */
+function getTickerMessages() {
+  const saved = localStorage.getItem('hphits_ticker_v1');
+  if (saved) {
+    const arr = saved.split('|').map(s => s.trim()).filter(Boolean);
+    if (arr.length) return arr;
+  }
+  return [
+    "🌐 Apoie o jornalismo local - PIX: (61) 99948-7649",
+    "⭐ Editorial do Dia: nova crônica toda manhã às 6h em COLUNAS",
+    "📢 Anuncie no HiperHits - fale com a redação",
+    "🔭 Ufologia, Astrologia e Ciência agora em COLUNAS & Mistérios"
+  ];
+}
+let TICKER_MESSAGES = getTickerMessages();
+
+function initTicker() {
+  const track = document.getElementById('tickerTrack');
+  if (!track) return;
+  const text = TICKER_MESSAGES.join(" • ") + " • ";
+  // Duas cópias idênticas → loop contínuo perfeito
+  track.innerHTML = `<span>${escapeHtml(text)}</span><span>${escapeHtml(text)}</span>`;
+}
+
+function saveTickerMessages() {
+  const input = document.getElementById('tickerInput');
+  if (!input) return;
+  localStorage.setItem('hphits_ticker_v1', input.value);
+  TICKER_MESSAGES = getTickerMessages();
+  initTicker();
+  showToast('Letreiro salvo! Já está rodando.', 'success');
+}
+
+function initTickerPanel() {
+  const inp = document.getElementById('tickerInput');
+  const saveBtn = document.getElementById('saveTickerBtn');
+  const clearBtn = document.getElementById('clearTickerBtn');
+  if (inp) inp.value = (localStorage.getItem('hphits_ticker_v1') || TICKER_MESSAGES.join(' | '));
+  saveBtn?.addEventListener('click', saveTickerMessages);
+  clearBtn?.addEventListener('click', () => {
+    localStorage.removeItem('hphits_ticker_v1');
+    TICKER_MESSAGES = getTickerMessages();
+    initTicker();
+    if (inp) inp.value = TICKER_MESSAGES.join(' | ');
+    showToast('Letreiro restaurado ao padrão.', 'info');
+  });
+}
+function renderWelcomeCard() {
+  const mount = document.getElementById('welcomeCardMount');
+  if (!mount) return;
+  const welcome = AppState.articles
+    .filter(a => !isExpired(a) && a.isWelcome)
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))[0];
+  if (!welcome) {
+    mount.innerHTML = `<div class="welcome-card"><h2>👋 Bem-vindo ao HiperHits 2026</h2><div class="welcome-meta">Editorial diário às 6h - Chefe de Redação: Gastão Visgueira</div><p style="font-size:13.5px;line-height:1.6;margin:0;">Cobertura independente do Entorno do DF, com crônicas, ciência e mistérios. Toda manhã uma reflexão nova aqui neste espaço.</p></div>`;
+    return;
+  }
+  mount.innerHTML = `
+    <div class="welcome-card" data-id="${welcome.id}" style="cursor:pointer;">
+      <h2>⭐ ${escapeHtml(welcome.title)}</h2>
+      <div class="welcome-meta">Editorial do Dia • ${timeAgo(welcome.createdAt)} • ${escapeHtml(welcome.author?.name || 'Redação')}</div>
+      <p style="font-size:13.5px;line-height:1.6;margin:0;">${escapeHtml((welcome.summary || '').slice(0,160))}... clique para ler</p>
+    </div>`;
+  mount.querySelector('.welcome-card')?.addEventListener('click', () => openArticleWindow(welcome.id));
+}
+/* ==========================================================================
+   BOOTSTRAP DA APLICAÇÃO
+   ========================================================================== */
+function openArticleFromHash() {
+  const raw = decodeURIComponent((location.hash || "").replace(/^#hit=/, ""));
+  if (!raw) return;
+  const article = AppState.articles.find(a => a.id === raw || a.slug === raw);
+  if (article) openArticleWindow(article.id);
+}
+function handleArticlesUpdate(articles) {
+  if (articles === null) {
+    // Pulso de expiração: apenas re-renderiza com o estado atual
+    renderFeed();
+    renderTrending();
+    renderWelcomeCard();
+    refreshAdminViewsIfOpen();
+    return;
+  }
+  AppState.articles = articles || [];
+  renderEditoriaNav();
+  renderFeed();
+  renderTrending();
+  renderWelcomeCard();
+  refreshAdminViewsIfOpen();
+}
+async function bootstrap() {
+  initTheme();
+  initClock();
+  initScopeToggle();
+  initViewToggle();
+  initAdminAccessFlow();
+  initImportExportTopbar();
+  initApexCounter({
+    storageKey: 'hphits_global_v1',
+    baseValue: 18450,
+    growthRate: 23,
+    startDate: '2026-09-01'
+  });
+  const mode = await store.init();
+  console.info(`[HiperHits] DataStore inicializado em modo: ${mode.toUpperCase()}`);
+  let current = await store.getAll();
+  if (!current.length) {
+    const seeds = buildSeedArticles();
+    for (const article of seeds) await store.upsert(article);
+    current = await store.getAll();
+  }
+  handleArticlesUpdate(current);
+  openArticleFromHash();
+  const liveUpdater = new LiveUpdater(store, handleArticlesUpdate);
+  liveUpdater.start();
+  await CounterEngine.flushRetryQueue(store);
+  initCoverPreview();
+  initIAPromptGenerator();
+  initTicker();
+  initTickerPanel();
+  window.addEventListener("beforeunload", () => liveUpdater.stop());
+}
+bootstrap();
+// Contador Invisible-Zero-Error - HPHits - NÃO interfere no Classificados
+function initApexCounter(config) {
+    const { storageKey, baseValue, growthRate, startDate } = config;
+    let local = parseInt(localStorage.getItem(storageKey)) || 0;
+    local++;
+    localStorage.setItem(storageKey, local);
+    const lElem = document.getElementById('lCount');
+    if (lElem) lElem.textContent = local;
+    const launch = new Date(startDate).getTime();
+    const now = new Date().getTime();
+    const daysPassed = Math.floor((now - launch) / (1000 * 60 * 60 * 24));
+    const safeDays = daysPassed > 0 ? daysPassed : 0;
+    const simulatedGlobal = baseValue + (safeDays * growthRate) + local;
+    const gElem = document.getElementById('gCount');
+    if (gElem) gElem.textContent = simulatedGlobal.toLocaleString('pt-BR');
+}
+</script>
+</body>
+</html>
+
